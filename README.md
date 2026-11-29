@@ -89,7 +89,9 @@ Three repo names exist under more than one owner (`baloo2-variable`, `signika`, 
 
 ## Plain-language guide
 
-The website at <https://pehoejifont.github.io/> (`index.html` and the pages next to it) explains the findings for non-specialists, with pictures drawn from the real fonts by `tools/poj_guide_svg.py`.
+The website at <https://pehoejifont.github.io/> starts with a plain-language homepage (`index.html`): a short history of POJ, why its letters break, and what this project does. [`maintainers.html`](maintainers.html) is the page upstream pull requests link to. It explains what a PR changes, what it leaves alone, and how it was tested. The pages next to them hold the technical detail, with pictures drawn from the real fonts by `tools/poj_guide_svg.py`. Every page has a Traditional Chinese version under `zh-tw/`.
+
+Upstream pull requests use the body in [`docs/upstream-pr-template.md`](docs/upstream-pr-template.md).
 
 ## Research notes
 
@@ -120,3 +122,7 @@ tools/
 ```
 
 The scripts were written for a single run, and their input and output paths are hard-coded relative to the working directory.
+
+## Sample text copyright
+
+© Tân Lûi (陳雷). Permission to use this POJ and Han-Lo sample was granted only to Tá-káu Tâi-gí-bûn Chhiok-chìn Hia̍p-hōe (打狗台語文促進協會). The passage is not free to reuse. If you fork this repository, remove `sample-text.txt` and any copies of the passage. [Original copyright notice](https://github.com/PehoejiKesi/PehoejiLayoutScript/blob/layout-script-0.9.0/README.md#sample-text-copyright)

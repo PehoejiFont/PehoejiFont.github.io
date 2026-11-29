@@ -631,14 +631,14 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "BIZ UDPGothic POJ";
+  font-family: "BIZ UDGothic POJ";
   src: url("fonts/poj/BIZUDGothic-Regular.woff2") format("woff2"), url("fonts/poj/BIZUDGothic-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "BIZ UDPMincho POJ";
+  font-family: "BIZ UDMincho POJ";
   src: url("fonts/poj/BIZUDMincho-Regular.woff2") format("woff2"), url("fonts/poj/BIZUDMincho-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;

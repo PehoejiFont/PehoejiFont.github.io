@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About our pull request — PehoejiFont</title>
+<meta name="description" content="For font maintainers who received a PehoejiFont pull request: what it adds so your font can write Taigi in Pe̍h-ōe-jī (POJ), what it leaves alone, how it was tested, and how we can help you review it.">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" hreflang="zh-Hant-TW" href="zh-tw/maintainers.html">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
+    <a class="brand" href="./">
+      <span class="brand-mark poj">o͘</span>
+      <span>PehoejiFont</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <div class="topbar-spacer"></div>
+    <button class="search-trigger" id="search-trigger" type="button">
+      <span>⌕</span>
+      <span class="search-label">Search docs…</span>
+      <span class="kbd">⌘K</span>
+    </button>
+    <a class="icon-btn lang-switch" href="zh-tw/maintainers.html" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
+    <button class="icon-btn" id="theme-toggle" type="button">☾ Dark</button>
+    <a class="icon-btn gh-link" href="https://github.com/PehoejiFont/PehoejiFont.github.io">GitHub</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="doc-shell">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Start here</div>
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="maintainers.html" aria-current="page">For font maintainers</a></li>
+        <li><a href="showcase.html">87 POJ Fonts Showcase</a></li>
+        <li><a href="test.html">Live POJ Test Bench</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Core Concepts</div>
+      <ul>
+        <li><a href="letters.html">Unicode &amp; Encoding</a></li>
+        <li><a href="fonts.html">How Fonts Implement POJ</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Font Directory &amp; Data</div>
+      <ul>
+        <li><a href="choose.html">24-Font Audit &amp; Specimens</a></li>
+        <li><a href="catalog.html">Google Fonts Survey &amp; Forks</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">Practical Guides</div>
+      <ul>
+        <li><a href="problems.html">Troubleshooting &amp; Platforms</a></li>
+        <li><a href="makers.html">Font Maker’s Guide</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="breadcrumb"><a href="./">Home</a> › <span>For font maintainers</span></div>
+    <h1>About our pull request</h1>
+    <p class="lead">If a pull request from the PehoejiFont project brought you here, thank you for taking a look. This page explains what the change does to your font, why we made it, how we tested it, and how we can make it easier to review.</p>
+
+    <div class="callout info">
+      <span class="callout-title">The short version</span>
+      <ul>
+        <li>The change lets your font write Taigi in <span class="poj">Pe̍h-ōe-jī</span> (POJ), a Latin-script orthography used in Taiwan since 1865.</li>
+        <li>It <strong>adds</strong> up to four characters and 32 to 41 glyphs, plus rules in <code>ccmp</code>, <code>mark</code> and <code>mkmk</code>.</li>
+        <li>It <strong>does not touch</strong> your existing letters, widths, kerning, vertical metrics, font name or version.</li>
+        <li>Every font passes our 26 POJ shaping tests in both NFC and NFD, and has a rendered specimen you can check by eye.</li>
+        <li>If you’d rather receive the change in your source files, or want anything adjusted, tell us in the pull request.</li>
+      </ul>
+    </div>
+
+    <h2 id="what-is-poj">What is Pe̍h-ōe-jī?</h2>
+    <p><span class="poj">Pe̍h-ōe-jī</span> (白話字, “vernacular writing”) is the Latin-script orthography of Taigi, spoken by most people in Taiwan. Introduced to Taiwan in 1865, it printed Taiwan’s first newspaper in 1885, carried nearly a thousand books and periodicals across medicine, education and literature, and is still used every day by churches, writers, dictionaries and language teachers.</p>
+    <p>Our <a href="./#history">homepage</a> has a short illustrated history for readers who are new to POJ.</p>
+
+    <h2 id="why">Why your font needs a change</h2>
+    <p>POJ is mostly ordinary Latin letters with familiar tone marks (acute, grave, circumflex, macron, breve). It adds three characters that most Latin fonts lack:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Character</th><th>Code point</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td class="poj big">o͘</td><td><code>U+0358</code> combining dot above right</td><td>The vowel <span class="poj">o͘</span>, distinct from plain <span class="poj">o</span>. It stacks with tone marks: <span class="poj">ó͘ ō͘ ô͘</span>.</td></tr>
+        <tr><td class="poj big">a̍</td><td><code>U+030D</code> combining vertical line above</td><td>The 8th tone, on any vowel and on syllabic <span class="poj">m</span> and <span class="poj">ng</span>. On <span class="poj">i</span> the dot must be removed first.</td></tr>
+        <tr><td class="poj big">iⁿ</td><td><code>U+207F</code> superscript n, and <code>U+1D3A</code> ᴺ for all-caps text</td><td>Nasal vowels, as in <span class="poj">thiⁿ</span> (sky).</td></tr>
+      </tbody>
+    </table></div>
+    <p>Mapping the characters is not enough on its own. Without anchors, text engines guess where the marks go, and each engine guesses differently:</p>
+    <div class="examples">
+      <div class="ex good">
+        <div class="label"><span class="tag good">Correct</span><b>GenYo Min</b> with complete POJ support</div>
+        <img src="assets/img/sample-genyo.svg" alt="O͘-á hō͘ chia̍h thiⁿ n̂g drawn correctly in GenYo Min">
+      </div>
+      <div class="ex bad">
+        <div class="label"><span class="tag bad">Dot in wrong place</span><b>Arial</b> has a <code>mark</code> table but no anchor for <code>U+0358</code></div>
+        <img src="assets/img/sample-arial.svg" alt="The same words in Arial: the dot of hō͘ sits far to the right">
+      </div>
+      <div class="ex bad">
+        <div class="label"><span class="tag bad">Missing glyph</span><b>EB Garamond</b> has no <code>U+0358</code> at all</div>
+        <img src="assets/img/sample-ebgaramond.svg" alt="The same words in EB Garamond: empty boxes instead of the dot">
+      </div>
+    </div>
+    <p>Of the 1,471 openly licensed Google Fonts families with sources on GitHub, 1,393 are missing at least one of these characters. That is why we are sending pull requests to so many projects rather than asking readers to switch fonts.</p>
+
+    <h2 id="changes">What the pull request changes</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Area</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td><code>cmap</code></td><td>Adds whichever of <code>U+0358</code>, <code>U+030D</code>, <code>U+207F</code> and <code>U+1D3A</code> your font lacks. A few fonts also get <span class="poj">Ō ō Ŏ ŏ Ő ő</span> (<code>U+014C</code>–<code>U+0151</code>) when those were missing.</td></tr>
+        <tr><td>Glyphs</td><td>32 to 41 new glyphs, such as <code>o_uni0358</code>, <code>omacron_uni0358</code>, <code>a_uni030D</code>, <code>i_uni030D</code> (dotless) and their capitals. They are built from your font’s own <span class="poj">o</span>, tone marks and dot, so stroke weight and terminals match your design.</td></tr>
+        <tr><td class="nowrap"><code>GSUB ccmp</code></td><td>Composes each POJ cluster into a single glyph, whichever way the text was typed: precomposed (NFC), decomposed (NFD) or with the marks in the opposite order. The rules live in <code>ccmp</code>, which cannot be turned off, so they still work with letter-spacing applied.</td></tr>
+        <tr><td class="nowrap"><code>GPOS mark</code><br><code>mkmk</code></td><td>Anchors that place the dot and the vertical line on letters not covered by a ready-made glyph, and stack them with other marks.</td></tr>
+        <tr><td><code>GDEF</code></td><td>Classifies the new marks as marks and the new glyphs as bases.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="unchanged">What it leaves alone</h3>
+    <ul>
+      <li>Outlines and advance widths of every existing glyph.</li>
+      <li>Kerning, vertical metrics, hinting settings, font names, version strings and license text.</li>
+      <li>Any OpenType feature other than the ones listed above.</li>
+    </ul>
+    <div class="callout warn">
+      <span class="callout-title">One exception</span>
+      <p>In a few fonts, <code>ⁿ</code>, <code>U+0358</code> or <code>U+030D</code> already existed but were drawn or spaced in a way that breaks POJ text, such as an ⁿ sized for footnotes. In those fonts we redrew that glyph, and the pull request description names every existing glyph it touches.</p>
+    </div>
+
+    <h2 id="testing">How we tested it</h2>
+    <ol>
+      <li><strong>Shaping test.</strong> HarfBuzz shapes 26 POJ test clusters, including <span class="poj">o͘</span> with each tone, the 8th-tone line on vowels and on syllabic <span class="poj">m̍</span> and <span class="poj">n̍g</span>, capitals and <span class="poj">ⁿ</span>, in both NFC and NFD. Both forms must produce the same glyphs and positions, with no missing glyphs and no stray marks. All submitted fonts pass all 26.</li>
+      <li><strong>Visual specimen.</strong> We render every letter, every capital and full sentences with double hyphens and punctuation, and check spacing and collisions by eye.</li>
+      <li><strong>Other engines.</strong> Because the clusters become single glyphs in <code>ccmp</code>, the result does not depend on a text engine’s fallback mark positioning, which differs between HarfBuzz, macOS CoreText and Windows DirectWrite.</li>
+    </ol>
+    <figure class="specimen-fig">
+      <img src="docs/img/first10/Alice-Regular.png" alt="POJ specimen of Alice: every vowel and tone, capitals, nasals and full sentences, in NFC and NFD rows" loading="lazy">
+      <figcaption>The specimen for <strong>Alice</strong>, one of the first fonts we fixed. NFC and NFD rows must match exactly. Every font has one on the <a href="showcase.html">showcase page</a>.</figcaption>
+    </figure>
+    <p>You can try your font yourself: download it from the <a href="showcase.html">showcase</a>, or paste any POJ text into the <a href="test.html">test bench</a>.</p>
+
+    <h2 id="license">Licensing</h2>
+    <p>We only send pull requests to fonts under the SIL Open Font License 1.1 or Apache 2.0, and only to fonts with no Reserved Font Name. Our contribution is offered under your font’s existing license. If you merge it, your font keeps its name, its authorship and its license. Nothing is added to your copyright notice unless you would like us to be credited.</p>
+
+    <h2 id="sources">If you build from sources</h2>
+    <p>Most of our pull requests update the compiled font files in your repository, because that is what Google Fonts and most users download. We know many projects build their fonts from <code>.glyphs</code>, <code>.ufo</code> or <code>.designspace</code> files, and a binary-only change will be lost on your next build. If that applies to you, any of these works for us:</p>
+    <ul>
+      <li>Tell us in the pull request and we will port the change into your source files.</li>
+      <li>Take the glyph list and feature code from our <a href="makers.html">Font maker’s guide</a> and add them in your own way.</li>
+      <li>Close the pull request and keep the issue open as a request. We understand.</li>
+    </ul>
+
+    <h2 id="why-it-matters">Why it matters</h2>
+    <p>Taigi readers use whatever font a website, an app or a document happens to ship with. When those fonts draw POJ wrong, writers fall back to workarounds like <span class="poj">o·</span>, <span class="poj">ơ</span> or <span class="poj">oo</span>, and text becomes harder to search, copy and read. Each font that gets fixed upstream fixes POJ for every site and every person using it, without anyone having to know about this project.</p>
+    <p>Adding these characters to Google Fonts’ own Latin glyph set has been requested since 2020 in <a href="https://github.com/googlefonts/glyphsets/issues/5">googlefonts/glyphsets#5</a>. Until that happens, fonts gain POJ one pull request at a time.</p>
+
+    <h2 id="contact">Questions</h2>
+    <p>Reply in the pull request, or open an issue at <a href="https://github.com/PehoejiFont/PehoejiFont.github.io/issues">PehoejiFont/PehoejiFont.github.io</a>. We are glad to adjust the design of a mark, change how the change is packaged, or explain anything on this page in more detail.</p>
+
+    <nav class="doc-pager" aria-label="Pagination">
+      <a class="pager-link prev" href="./">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">Home</span>
+      </a>
+      <a class="pager-link next" href="test.html">
+        <span class="pager-dir">Next →</span>
+        <span class="pager-title">Live POJ Test Bench</span>
+      </a>
+    </nav>
+
+    <footer class="doc-footer">
+      PehoejiFont project · Text is set in <a href="https://github.com/ButTaiwan/genyo-font">源樣明體 GenYo Min</a> by But Ko (<a href="assets/fonts/GenYo-OFL.txt">SIL Open Font License</a>) · <a href="https://github.com/PehoejiFont/PehoejiFont.github.io">Source on GitHub</a>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ul id="toc-list"></ul>
+  </aside>
+</div>
+
+<script src="assets/docs.js"></script>
+</body>
+</html>

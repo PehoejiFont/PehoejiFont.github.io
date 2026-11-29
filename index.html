@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POJ Font Documentation — PehoejiFont</title>
-<meta name="description" content="Complete technical documentation for Taigi Pe̍h-ōe-jī (POJ) fonts: Unicode encoding, OpenType shaping, 24-font audit, Google Fonts survey, and font implementation guide.">
+<title>PehoejiFont — Fonts that can write Taigi</title>
+<meta name="description" content="Pe̍h-ōe-jī (POJ) has been used to write Taigi in Taiwan since 1865, but most fonts still draw its letters wrong. We add the missing letters to open-source fonts and send the fixes back to their designers.">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
 <link rel="alternate" hreflang="zh-Hant-TW" href="zh-tw/">
 </head>
-<body>
+<body class="home">
 <header class="topbar">
   <div class="topbar-inner">
-    <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
     <a class="brand" href="./">
       <span class="brand-mark poj">o͘</span>
       <span>PehoejiFont</span>
-      <span class="brand-badge">Docs</span>
     </a>
+    <nav class="home-nav" aria-label="Sections">
+      <a href="#history">History</a>
+      <a href="#why">Why letters break</a>
+      <a href="#work">What we’re doing</a>
+      <a href="#maintainers">For font makers</a>
+      <a href="#deeper">Technical docs</a>
+    </nav>
     <div class="topbar-spacer"></div>
     <button class="search-trigger" id="search-trigger" type="button">
       <span>⌕</span>
-      <span class="search-label">Search docs…</span>
+      <span class="search-label">Search…</span>
       <span class="kbd">⌘K</span>
     </button>
     <a class="icon-btn lang-switch" href="zh-tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a>
@@ -29,176 +35,194 @@
   </div>
 </header>
 
-<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-
-<div class="doc-shell">
-  <aside class="sidebar" aria-label="Documentation navigation">
-    <div class="sidebar-group">
-      <div class="sidebar-heading">Getting Started</div>
-      <ul>
-        <li><a href="./" aria-current="page">Overview</a></li>
-        <li><a href="test.html">Live POJ Test Bench</a></li>
-        <li><a href="showcase.html">87 POJ Fonts Showcase</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <div class="sidebar-heading">Core Concepts</div>
-      <ul>
-        <li><a href="letters.html">Unicode &amp; Encoding</a></li>
-        <li><a href="fonts.html">How Fonts Implement POJ</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <div class="sidebar-heading">Font Directory &amp; Data</div>
-      <ul>
-        <li><a href="choose.html">24-Font Audit &amp; Specimens</a></li>
-        <li><a href="catalog.html">Google Fonts Survey &amp; Forks</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <div class="sidebar-heading">Practical Guides</div>
-      <ul>
-        <li><a href="problems.html">Troubleshooting &amp; Platforms</a></li>
-        <li><a href="makers.html">Font Maker’s Guide</a></li>
-      </ul>
-    </div>
-  </aside>
-
-  <main class="doc-main">
-    <div class="breadcrumb"><span>Getting Started</span> › <span>Overview</span></div>
-    <h1>Taigi <span class="poj">Pe̍h-ōe-jī</span> (POJ) Font Documentation</h1>
-    <p class="lead">Complete guide and technical reference for writing Taigi (台語) in <span class="poj">Pe̍h-ōe-jī</span> (白話字, POJ) on computers, phones, and the web — plus our open-source survey and upstream effort across the Google Fonts catalog.</p>
-
-    <div style="background:var(--surface); border:1px solid var(--accent-border); border-left:4px solid var(--accent); border-radius:8px; padding:12px 18px; margin:20px 0 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+<main>
+  <section class="hero">
+    <div class="wrap">
       <div>
-        <strong style="color:var(--accent); font-size:15px;">🎉 Milestone: First 10 Fonts Upgraded</strong>
-        <p style="margin:2px 0 0; font-size:13.5px; color:var(--muted);">10 popular Google Fonts families (Alata, Alatsi, Alice, Aboreto, Afacad, Amatic SC, Andada Pro, Alan Sans, Baskervville, Anta) now feature full native POJ support.</p>
+        <h1>Taigi has been written in these letters for over 150 years. Most fonts still can’t spell them.</h1>
+        <p class="lead"><span class="poj">Pe̍h-ōe-jī</span> (白話字, POJ) is the Latin-letter way of writing Taigi, used in Taiwan in newspapers, Bibles, novels and letters home since 1865. On today’s screens its letters often break: the dot of <span class="poj">o͘</span> drifts away, tone marks collide, or empty boxes appear. We’re fixing that, one open-source font at a time, and giving every fix back to the people who made the font.</p>
+        <div class="hero-actions">
+          <a class="hbtn solid" href="showcase.html">See the 87 fixed fonts</a>
+          <a class="hbtn line" href="maintainers.html">I maintain a font</a>
+        </div>
       </div>
-      <a class="btn primary" href="showcase.html" style="text-decoration:none; white-space:nowrap;">View 87 Fonts Showcase →</a>
+      <figure class="plate" id="plate" aria-live="polite">
+        <div class="plate-word poj" lang="nan-Latn">hō͘</div>
+        <div class="plate-gloss"><span class="poj">hō͘</span> means “rain” (雨). The dot belongs at the top right of the o.</div>
+        <div class="plate-line poj" lang="nan-Latn"><span class="nowrap">Chhù-piⁿ</span> <span class="nowrap">tńg--khì-o͘h,</span> <span class="nowrap">saⁿ-koan</span> lóng <span class="nowrap">hó-sè,</span> <span class="nowrap">kiⁿ-á-ji̍t</span> chin <span class="nowrap">hoaⁿ-hí!</span></div>
+        <figcaption class="plate-foot">
+          <span>Set live in <b data-font-name>Alice</b>, one of the fonts we fixed</span>
+          <button class="plate-next" type="button">Next font</button>
+        </figcaption>
+      </figure>
     </div>
+  </section>
 
-    <div class="meta-row">
-      <span class="meta-pill">24 fonts audited letter-by-letter</span>
-      <span class="meta-pill">2,067 Google Fonts families surveyed</span>
-      <span class="meta-pill">989 upstream GitHub forks</span>
-      <span class="meta-pill">Research date: Nov 2026</span>
+  <section class="band" id="history">
+    <div class="wrap">
+      <h2>Over 150 years of writing in Taiwan</h2>
+      <p class="intro"><span class="poj">Pe̍h-ōe-jī</span> means “vernacular writing”: writing Taigi the way people actually speak it. Learning classical Chinese characters took years; these letters could be learned in weeks. For generations of Taiwanese families, they were the first way to read and write their own language.</p>
+      <ol class="timeline">
+        <li>
+          <span class="t-year">1865</span>
+          <div><h3>POJ arrives in Taiwan</h3><p>Dr James Laidlaw Maxwell (馬雅各), the first missionary the English Presbyterian Church sent to Taiwan, arrives and brings this way of writing with him.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1870</span>
+          <div><h3>The first lessons</h3><p>In April 1870, Maxwell and his wife teach the women of <span class="poj"><span class="nowrap">Ba̍k-sa</span></span> (木柵, Kaohsiung) to read POJ, six hours a day. At the time almost no women and only about one man in ten could read Chinese characters.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1885</span>
+          <div><h3>Taiwan’s first newspaper</h3><p>Thomas Barclay (巴克禮) learned typesetting in Glasgow and started Taiwan’s first modern printing press in Tainan on 24 May 1884. On 12 July 1885 it prints the first issue of <span class="poj"><span class="nowrap">Tâi-oân-hú-siâⁿ</span> <span class="nowrap">Kàu-hōe-pò</span></span> (臺灣府城教會報), a monthly written entirely in POJ. Its first editorial asks everyone, young and old, to learn the letters.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1910s</span>
+          <div><h3>Everyday reading</h3><p>POJ Bibles outsell Chinese-character Bibles about four to one, and by 1923 more than 7,000 church members can read POJ. Over the next years its press also prints a dictionary (1913), a nursing textbook (1917), plays and letter-writing guides.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1920s</span>
+          <div><h3>Beyond the church</h3><p>Chhòa Pōe-hóe (蔡培火) makes spreading POJ part of the Taiwan Cultural Association’s work, publishes <span class="poj"><span class="nowrap">Cha̍p-hāng</span> <span class="nowrap">Kóan-kiàn</span></span> (十項管見, 1925) and runs POJ classes in Tainan. In 1926, Tēⁿ Khe-phoàn’s (鄭溪泮) <span class="poj">Chhut <span class="nowrap">Sí-sòaⁿ</span></span> (出死線) becomes the first full-length novel written in POJ.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1942</span>
+          <div><h3>Silenced in wartime</h3><p>The colonial government refused to allow a public POJ campaign in 1935. From 1937 church schools have to teach in Japanese, and in March 1942 the church paper is forced to stop. It restarts in POJ after the war, in December 1945.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1969</span>
+          <div><h3>Banned</h3><p>The post-war government restricts POJ from 1953, and in October 1957 bans POJ Bibles and preaching in Taiwanese languages. The church paper prints its last POJ issue in March 1969 and returns in 1970 in Chinese only. Between 1885 and 1969, close to a thousand books and periodicals were published in POJ.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1987</span>
+          <div><h3>Coming back</h3><p>After martial law ends in 1987, writers and the movement to write Taigi return to POJ. New magazines and dictionaries carry it far beyond the church.</p></div>
+        </li>
+        <li>
+          <span class="t-year">1991</span>
+          <div><h3>Characters and letters together</h3><p>Tēⁿ Liông-kong (鄭良光) founds the magazine <span class="poj"><span class="nowrap">Tâi-bûn</span> <span class="nowrap">Thong-sìn</span></span> (台文通訊). It writes Taigi in <em class="nowrap">Han-Lo</em> (漢羅): Chinese characters where they fit, POJ for words that have no good character. With <span class="poj"><span class="nowrap">Tâi-bûn</span> Bong-pò</span> (台文Bong報, 1996) following, <span class="nowrap">Han-Lo</span> becomes the way most Taigi writers write today, next to all-POJ writing. Either way, the POJ letters are still needed.</p></div>
+        </li>
+        <li class="now">
+          <span class="t-year">Today</span>
+          <div><h3>Still missing from most fonts</h3><p>Unicode added the dot of <span class="poj">o͘</span> (U+0358) in 2005, so every POJ letter can now be typed on any computer. Churches, writers, teachers and dictionaries use POJ every day, yet almost every font on the web still draws its letters wrong. That is the gap this project fills.</p></div>
+        </li>
+      </ol>
+      <p class="history-note">Source: 陳慕真 (Tân Bō͘-chin), <a href="https://www.ntl.edu.tw/public/ntl/4216/%E9%99%B3%E6%85%95%E7%9C%9F%E5%85%A8%E6%96%87.pdf">The Origins of Pe̍h-ōe-jī and Its Development in Taiwan</a> (白話字的起源與在台灣的發展), PhD thesis, National Taiwan Normal University, 2015.</p>
     </div>
+  </section>
 
-    <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-num">2,067</div>
-        <div class="stat-label">Google Fonts families surveyed for license &amp; RFN</div>
+  <section class="band alt" id="why">
+    <div class="wrap">
+      <h2>Why the letters break</h2>
+      <p class="intro">Most of POJ uses ordinary letters and accents that every font has. Three small pieces are different, and most fonts were never taught to draw them.</p>
+      <div class="chars">
+        <div class="char">
+          <div class="glyph poj">o͘<small>ô͘ ō͘</small></div>
+          <h3>The dot beside o</h3>
+          <p>Marks a different vowel from plain o. It must sit at the top right, even when a tone mark is on top.</p>
+          <span class="code">U+0358</span>
+        </div>
+        <div class="char">
+          <div class="glyph poj">a̍<small>i̍ m̍</small></div>
+          <h3>The 8th-tone line</h3>
+          <p>A short vertical line for the 8th tone. On <span class="poj">i</span>, the usual dot has to disappear first.</p>
+          <span class="code">U+030D</span>
+        </div>
+        <div class="char">
+          <div class="glyph poj">iⁿ<small>saⁿ</small></div>
+          <h3>The small raised n</h3>
+          <p>Shows that a vowel is spoken through the nose, as in <span class="poj">thiⁿ</span> (天, sky).</p>
+          <span class="code">U+207F</span>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">1,471</div>
-        <div class="stat-label">Open-licensed, non-RFN GitHub families shortlisted</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">55</div>
-        <div class="stat-label">Shortlisted families that already map all POJ marks</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">989</div>
-        <div class="stat-label">Unique upstream repos forked into <span class="mono">PehoejiFont</span></div>
+
+      <h3>The same five words in three fonts</h3>
+      <p class="compare-note" style="margin:0 0 14px">These pictures come from the real fonts, drawn by the same text engine Chrome, Android and Firefox use.</p>
+      <div class="compare">
+        <figure class="ok">
+          <figcaption><b>Drawn correctly</b><span>GenYo Min, a font that knows POJ</span></figcaption>
+          <img src="assets/img/sample-genyo.svg" alt="O͘-á hō͘ chia̍h thiⁿ n̂g drawn correctly in GenYo Min">
+        </figure>
+        <figure class="broken">
+          <figcaption><b>Dot in the wrong place</b><span>Arial: the dot lands after the letter</span></figcaption>
+          <img src="assets/img/sample-arial.svg" alt="The same words in Arial: the dot of hō͘ sits far to the right">
+        </figure>
+        <figure class="broken">
+          <figcaption><b>Empty boxes</b><span>EB Garamond: the dot is missing from the font</span></figcaption>
+          <img src="assets/img/sample-ebgaramond.svg" alt="The same words in EB Garamond: empty boxes instead of the dot">
+        </figure>
       </div>
     </div>
+  </section>
 
-    <h2 id="problem-in-one-picture">The problem in one picture</h2>
-    <p>Here are the same five Taigi words rendered in five fonts through HarfBuzz (the text engine in Chrome, Firefox, Android, LibreOffice, and Linux): <span class="poj">O͘-á</span>, <span class="poj">hō͘</span> (雨, rain), <span class="poj">chia̍h</span> (食, eat), <span class="poj">thiⁿ</span> (天, sky), and <span class="poj">n̂g</span> (黃, yellow).</p>
-
-    <div class="examples">
-      <div class="ex good">
-        <div class="label"><span class="tag good">Correct</span><b>Lesson One</b> — free OFL font using <code>ccmp</code> precomposed glyphs + <code>mark</code> anchors (Ways A + B)</div>
-        <img src="assets/img/sample-lessonone.svg" alt="O͘-á hō͘ chia̍h thiⁿ n̂g drawn correctly in Lesson One">
-      </div>
-      <div class="ex bad">
-        <div class="label"><span class="tag bad">Dot in wrong place</span><b>Arial</b> — has a <code>mark</code> table but no anchor for <code>U+0358</code>, so HarfBuzz gives it no fallback and the dot lands after the letter</div>
-        <img src="assets/img/sample-arial.svg" alt="The same words in Arial: the dot of hō͘ sits far to the right">
-      </div>
-      <div class="ex bad">
-        <div class="label"><span class="tag bad">Dot floats away</span><b>Helvetica</b> — no <code>mark</code> table; HarfBuzz fallback lifts <code>U+0358</code> above the full ink box of capital O͘</div>
-        <img src="assets/img/sample-helvetica.svg" alt="The same words in Helvetica: dots float above the letters">
-      </div>
-      <div class="ex bad">
-        <div class="label"><span class="tag bad">Missing glyph</span><b>EB Garamond</b> — maps no <code>U+0358</code> at all, producing empty boxes (tofu)</div>
-        <img src="assets/img/sample-ebgaramond.svg" alt="The same words in EB Garamond: empty boxes instead of the dot">
-      </div>
-      <div class="ex good">
-        <div class="label"><span class="tag good">Correct</span><b>GenYo Min (源樣明體)</b> — the font of this site; ready-drawn <code>ccmp</code> glyphs with the dot drawn close to the o</div>
-        <img src="assets/img/sample-genyo.svg" alt="The same words in GenYo Min: the dot is close to the o">
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>What we’re doing about it</h2>
+      <p class="intro">Instead of asking people to switch to a handful of special fonts, we add POJ to the fonts people already use, and send the change to each font’s designers so it ships in the next official release.</p>
+      <ol class="steps">
+        <li><h3>Survey every font</h3><p>We checked all 2,067 font families on Google Fonts for their license and for each POJ letter.</p></li>
+        <li><h3>Pick the ones we can fix</h3><p>1,471 families have an open license and source code on GitHub. 1,393 of them are missing at least one POJ letter.</p></li>
+        <li><h3>Draw the missing pieces</h3><p>We add the dot, the 8th-tone line and the raised n in each font’s own style, then test every combination.</p></li>
+        <li><h3>Give it back</h3><p>We send each change to the font’s own project as a pull request, so the fix reaches everyone who uses that font.</p></li>
+      </ol>
+      <div class="progress">
+        <div class="progress-head"><strong>87 fonts fixed and tested</strong><span>out of 1,393 that need work</span></div>
+        <div class="bar" role="img" aria-label="87 of 1,393 fonts fixed"><i style="width:6.25%"></i></div>
+        <p>Every one passes all 26 POJ letter tests, however the text was typed. <a href="showcase.html">Try them with your own words</a>.</p>
       </div>
     </div>
-    <p class="legend">Diagrams show real HarfBuzz shaping positions and outlines from each font. macOS CoreText can differ for fonts without OpenType <code>mark</code> tables; see <a href="problems.html#platforms">Platform Differences</a>.</p>
+  </section>
 
-    <h2 id="why-it-happens">Why POJ breaks, in three principles</h2>
-    <ol>
-      <li><strong>Unicode has no ready-made <span class="poj">o͘</span> or 8th-tone letters.</strong> Computers store <span class="poj">o͘</span> as <span class="poj">o</span> + combining dot above right (<code>U+0358</code>) and <span class="poj">a̍</span> as <span class="poj">a</span> + combining vertical line above (<code>U+030D</code>). Together with superscript <span class="poj">ⁿ</span> (<code>U+207F</code>), most Latin fonts simply lack these characters. <a href="letters.html">Unicode &amp; Encoding →</a></li>
-      <li><strong>Mapping the codepoint is not enough.</strong> Fonts must position <code>U+0358</code> at the top right of every toned <span class="poj">o</span> (including precomposed <span class="poj">ó ò ô ō ŏ</span> and capitals), swap <span class="poj">i</span> to dotless <span class="poj">ı</span> before <code>U+030D</code>, and run composition in <code>ccmp</code> (never optional <code>liga</code>). <a href="fonts.html">How Fonts Implement POJ →</a></li>
-      <li><strong>The same visible syllable arrives in multiple Unicode sequences.</strong> NFC (<code>ó + U+0358</code>), NFD (<code>o + U+0301 + U+0358</code>), and non-canonical input order (<code>o + U+0358 + U+0301</code>) must all shape identically across HarfBuzz, CoreText, and DirectWrite. <a href="letters.html#canonical">Canonical Ordering →</a></li>
-    </ol>
-
-    <h2 id="quick-answers">Quick answers</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th>I want to…</th><th>Recommended action</th></tr></thead>
-      <tbody>
-        <tr><td>Write running POJ text</td><td>Use <strong>Lesson One</strong>, <strong>POJ Chhiu-ki</strong>, <strong>Charis / Doulos / Gentium (SIL)</strong>, or <strong>TASA Explorer / Orbiter</strong> (downloaded from GitHub, not Google Fonts). <a href="choose.html">Full picks →</a></td></tr>
-        <tr><td>Write Han characters + POJ together (漢羅)</td><td>Use <strong>jf open 粉圓 (Huninn)</strong>, <strong>芫荽 Iansui</strong>, or <strong>WD-XL Lubrifont 滑油字</strong> (all Ways A + B). <strong>源樣明體 GenYo Min</strong> and <strong>一點明體 I.Ming</strong> also work well. <a href="choose.html#hanlo">Compare →</a></td></tr>
-        <tr><td>Show POJ ruby above Han characters</td><td>Use ButTaiwan’s <strong>字咍 taigivs</strong> IVS fonts for ruby (<code>cmap</code> format 14), or HTML <code>&lt;ruby&gt;</code> for the web. <a href="letters.html#ivs">IVS details →</a></td></tr>
-        <tr><td>Load a POJ font on a website</td><td>Self-host the full font (or subset with all POJ codepoints and <code>ccmp/mark/mkmk</code> intact). Google Fonts’ <code>unicode-range</code> slices strip POJ marks from TASA Explorer and Source Sans 3. <a href="fonts.html#google-fonts">Google Fonts audit →</a></td></tr>
-        <tr><td>Test any font quickly</td><td>Paste or inspect text in our <a href="test.html">Live POJ Test Bench</a>, copying NFC, NFD, and reverse-order forms and toggling <code>letter-spacing</code>.</td></tr>
-        <tr><td>Diagnose broken text or search misses</td><td>Check the symptom-by-symptom guide in <a href="problems.html">Troubleshooting &amp; Platforms</a>.</td></tr>
-        <tr><td>Add POJ support to a font</td><td>Follow the full glyph, anchor, AFDKO/<code>feaLib</code> code, and QA recipe in <a href="makers.html">Font Maker’s Guide</a>.</td></tr>
-        <tr><td>Browse Google Fonts coverage &amp; forks</td><td>Search all 1,471 shortlisted families and 989 forked repositories in <a href="catalog.html">Google Fonts Survey &amp; Forks</a>.</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2 id="documentation-map">Documentation map</h2>
-    <div class="card-grid">
-      <a class="doc-card" href="letters.html">
-        <h3>1. Unicode &amp; Encoding</h3>
-        <p>Full POJ codepoint inventory, Unicode 17.0 precomposed matrix, ccc 230 vs 232 reordering, shaping engines, Soft_Dotted i/j, NFKC loss of ⁿ, legacy/PUA encodings, IVS ruby, and double hyphens.</p>
-      </a>
-      <a class="doc-card" href="fonts.html">
-        <h3>2. How Fonts Implement POJ</h3>
-        <p>The four implementation techniques (GPOS anchors, <code>ccmp</code> ligatures, SIL spacing dot, overstrike/fallback), GDEF classes, hidden <code>liga</code>/<code>case</code> switches, and the Google Fonts <code>unicode-range</code> audit.</p>
-      </a>
-      <a class="doc-card" href="choose.html">
-        <h3>3. 24-Font Audit &amp; Specimens</h3>
-        <p>Curated picks, live POJ test bench with codepoint inspector, full 24-font HarfBuzz audit table, interactive per-cluster shaping explorer, untested fonts, and high-res NFC vs NFD PNG specimens.</p>
-      </a>
-      <a class="doc-card" href="catalog.html">
-        <h3>4. Google Fonts Survey &amp; Forks</h3>
-        <p>License survey of all 2,067 Google Fonts families, 1,471-family interactive shortlist browser, all 55 ready families, 989 forked GitHub repositories, PR workflow, and upstream standards efforts.</p>
-      </a>
-      <a class="doc-card" href="problems.html">
-        <h3>5. Troubleshooting &amp; Platforms</h3>
-        <p>Ten common failure symptoms (tofu, floating dots, borrowed glyphs, dotted i̍, letter-spacing breakage, NFKC corruption, PDF issues) plus HarfBuzz vs macOS CoreText vs Windows DirectWrite.</p>
-      </a>
-      <a class="doc-card" href="makers.html">
-        <h3>6. Font Maker’s Guide</h3>
-        <p>Complete engineering recipe: glyphs &amp; <code>cmap</code>, anchors, copy-ready AFDKO/<code>feaLib</code> feature sketch, 8 OpenType rules, vertical metrics, CFF vs TTF, variable fonts, and visual QA.</p>
-      </a>
+  <section class="band alt" id="maintainers">
+    <div class="wrap maint">
+      <div>
+        <h2>Do you maintain one of these fonts?</h2>
+        <p>You may have received a pull request from us. Thank you for looking at it. It is a small, self-contained change that lets your font write Taigi in POJ, and it was made to match your design.</p>
+        <p>We know reviewing a stranger’s binary font change is a lot to ask, so we wrote down exactly what it does, how we tested it, and what we can do to make reviewing easier.</p>
+        <div class="cta"><a class="btn primary" href="maintainers.html">Read what the pull request changes</a></div>
+      </div>
+      <ul class="maint-list">
+        <li>Adds the characters POJ needs: <span class="poj">U+0358</span>, <span class="poj">U+030D</span>, <span class="poj">ⁿ</span> U+207F and <span class="poj">ᴺ</span> U+1D3A, if your font lacks them.</li>
+        <li>Adds 32 to 41 new glyphs, such as <span class="poj">ō͘</span> and <span class="poj">a̍</span>, drawn with your font’s own strokes.</li>
+        <li>Adds rules to your existing <code>ccmp</code>, <code>mark</code> and <code>mkmk</code> features so the marks sit in the right place.</li>
+        <li class="no">Leaves your existing letters, widths, kerning, line heights and font name as they were.</li>
+        <li class="no">Keeps your license. The change is offered under the same terms as your font.</li>
+      </ul>
     </div>
+  </section>
 
-    <nav class="doc-pager" aria-label="Pagination">
-      <span></span>
-      <a class="pager-link next" href="test.html">
-        <span class="pager-dir">Next →</span>
-        <span class="pager-title">Live POJ Test Bench</span>
-      </a>
-    </nav>
+  <section class="band" id="deeper">
+    <div class="wrap">
+      <h2>Dig deeper</h2>
+      <p class="intro">The full research is here for anyone who wants it: how computers store POJ, how fonts draw it, which fonts work today, and how to add it to a font yourself.</p>
+      <div class="deeper">
+        <a href="letters.html"><h3>How computers store POJ</h3><p>Unicode characters, combining marks, NFC and NFD, mark order, the dotless i, the raised n, legacy encodings and the double hyphen.</p></a>
+        <a href="fonts.html"><h3>How fonts draw POJ</h3><p>The four techniques fonts use, the OpenType features involved, and how Google Fonts’ web delivery can strip POJ marks.</p></a>
+        <a href="choose.html"><h3>24 fonts tested letter by letter</h3><p>Which fonts to use today for POJ and for Hanji mixed with POJ, with a full HarfBuzz audit and specimens.</p></a>
+        <a href="catalog.html"><h3>Google Fonts survey</h3><p>Licenses of all 2,067 families, the 1,471-family shortlist with POJ status, and the 989 repositories we forked.</p></a>
+        <a href="problems.html"><h3>Troubleshooting</h3><p>Empty boxes, floating dots, a dotted <span class="poj">i̍</span>, lost <span class="poj">ⁿ</span>, search misses, PDFs, and how macOS and Windows differ.</p></a>
+        <a href="makers.html"><h3>Font maker’s guide</h3><p>The complete recipe: glyphs, anchors, copy-ready OpenType feature code, metrics, variable fonts and visual checks.</p></a>
+        <a href="test.html"><h3>Test any font</h3><p>Type POJ, switch fonts, copy NFC, NFD and reordered text, and inspect every code point.</p></a>
+        <a href="https://github.com/PehoejiFont/PehoejiFont.github.io/blob/main/docs/poj-font-implementation.md"><h3>Research report</h3><p>The full write-up behind this site, with data files and the scripts that produced them, on GitHub.</p></a>
+      </div>
 
-    <footer class="doc-footer">
-      PehoejiFont project · Text is set in <a href="https://github.com/ButTaiwan/genyo-font">源樣明體 GenYo Min</a> by But Ko (<a href="assets/fonts/GenYo-OFL.txt">SIL Open Font License</a>) · <a href="https://github.com/PehoejiFont/PehoejiFont.github.io">Source on GitHub</a>
-    </footer>
-  </main>
+      <div class="quick">
+        <h3>Looking for a font to use right now?</h3>
+        <ul>
+          <li><b>For POJ text:</b> Lesson One, POJ Chhiu-ki, Charis SIL, Gentium, TASA Explorer, or any of <a href="showcase.html">our 87 fixed fonts</a>.</li>
+          <li><b>For Hanji mixed with POJ (漢羅):</b> jf open 粉圓 Huninn, 芫荽 Iansui, WD-XL Lubrifont, 源樣明體 GenYo Min or 一點明體 I.Ming. <a href="choose.html#hanlo">Compare them</a>.</li>
+          <li><b>For a website:</b> host the whole font yourself. Google Fonts’ split-up files can drop the POJ marks. <a href="fonts.html#google-fonts">Why</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <aside class="toc" aria-label="On this page">
-    <div class="toc-title">On this page</div>
-    <ul id="toc-list"></ul>
-  </aside>
-</div>
+<footer class="home-footer">
+  <div class="wrap">
+    <p>PehoejiFont is a project by <a href="https://linktr.ee/taibunkesimi" lang="nan-Latn">Tâi-bûn Ke-si Mī</a>. Body text is set in <a href="https://github.com/ButTaiwan/genyo-font">源樣明體 GenYo Min</a> by But Ko, and headings in our POJ build of <a href="https://github.com/indestructible-type/Besley">Besley</a> by The Besley Project Authors. Both fonts use the <a href="assets/fonts/GenYo-OFL.txt">SIL Open Font License</a>.</p>
+    <p><a href="https://github.com/PehoejiFont/PehoejiFont.github.io">Source and data on GitHub</a></p>
+  </div>
+</footer>
 
 <script src="assets/docs.js"></script>
+<script src="assets/home.js"></script>
 </body>
 </html>

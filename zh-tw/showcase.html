@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>首批支援 POJ 的 10 套開源字型展示 — PehoejiFont</title>
-<meta name="description" content="首批完成台語白話字（POJ）升級的 10 套 Google Fonts 開源字型家族互動展示頁（採用方式 B + A：ccmp 連字與 GPOS 錨點）。">
+<title>87 套支援 POJ 的開源字型展示 — PehoejiFont</title>
+<meta name="description" content="87 套完成台語白話字（POJ）原生支援升級的 Google Fonts 開源字型家族互動展示頁。">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="alternate" hreflang="en" href="../showcase.html">
 <style>
@@ -140,6 +140,34 @@
   @media (max-width: 360px) {
     .brand > span:nth-child(2) { display: none; }
   }
+  .showcase-section {
+    margin-top: 28px;
+  }
+  .showcase-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+  }
+  .showcase-section-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .showcase-section-desc {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .font-badge.poj-only {
+    background: var(--surface-alt);
+    color: var(--muted);
+    border-color: var(--line);
+  }
 </style>
 </head>
 <body>
@@ -166,40 +194,41 @@
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
 <div class="doc-shell">
-  <aside class="sidebar" aria-label="文件導覽選單">
+  <aside class="sidebar" aria-label="文件導覽">
     <div class="sidebar-group">
-      <div class="sidebar-heading">快速開始</div>
+      <div class="sidebar-heading">從這裡開始</div>
       <ul>
-        <li><a href="./">總覽簡介</a></li>
-        <li><a href="test.html">線上 POJ 測試台</a></li>
+        <li><a href="./">首頁</a></li>
+        <li><a href="maintainers.html">給字型維護者</a></li>
         <li><a href="showcase.html" aria-current="page">87 套 POJ 字型展示</a></li>
+        <li><a href="test.html">即時 POJ 測試台</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
-      <div class="sidebar-heading">核心概念</div>
+      <div class="sidebar-heading">核心原理</div>
       <ul>
-        <li><a href="letters.html">Unicode 與編碼規範</a></li>
-        <li><a href="fonts.html">字型如何實現 POJ</a></li>
+        <li><a href="letters.html">Unicode 與編碼結構</a></li>
+        <li><a href="fonts.html">字型如何實作 POJ</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
-      <div class="sidebar-heading">字型名錄與資料</div>
+      <div class="sidebar-heading">字型目錄與資料</div>
       <ul>
-        <li><a href="choose.html">24 套字型審查與樣張</a></li>
-        <li><a href="catalog.html">Google Fonts 調查與 Fork</a></li>
+        <li><a href="choose.html">24 款字型實測與樣張</a></li>
+        <li><a href="catalog.html">Google Fonts 普查與 Fork</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
-      <div class="sidebar-heading">實作指南</div>
+      <div class="sidebar-heading">實務指南</div>
       <ul>
-        <li><a href="problems.html">疑難排解與跨平台陷阱</a></li>
-        <li><a href="makers.html">字型設計師指南</a></li>
+        <li><a href="problems.html">疑難排解與跨平台差異</a></li>
+        <li><a href="makers.html">字型開發者實作指南</a></li>
       </ul>
     </div>
   </aside>
 
   <main class="doc-main">
-    <div class="breadcrumb"><a href="./">文件</a> › <span>快速開始</span> › <span>87 套 POJ 字型展示</span></div>
+    <div class="breadcrumb"><a href="./">首頁</a> › <span>快速開始</span> › <span>87 套 POJ 字型展示</span></div>
     <h1>87 套升級支援白話字（POJ）的開源字型</h1>
     <p class="lead">此頁面為本專案完成台語白話字（POJ）原生支援升級的87 套 Google Fonts 開源字型家族（共 9 批完成）。每套字型均嚴格依照本專案推薦的<strong>方式 B + A</strong>（<code>ccmp</code> 連字字形 + GPOS <code>mark</code> 錨點防護網）構建，並在 HarfBuzz 引擎下 100% 通過全套 26 組 POJ 壓力測試音節（包含 NFC 與 NFD）。</p>
 
@@ -210,6 +239,7 @@
           <button class="btn" type="button" onclick="setSample('Pe̍h-ōe-jī sī Tâi-oân-ōe siāng chē lâng sú-iōng ê Lô-má-jī.')">台語格言</button>
           <button class="btn" type="button" onclick="setSample('Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!')">對話例句</button>
           <button class="btn" type="button" onclick="setSample('o͘ ó͘ ò͘ ô͘ ō͘ ŏ͘ ő͘ o̍͘ O͘ Ó͘ Ò͘ Ô͘ Ō͘ Ŏ͘ Ő͘ O̍͘ | a̍ e̍ i̍ o̍ u̍ m̍ n̍g A̍ I̍ M̍ N̍g | ḿ m̀ m̂ m̄ ǹ n̂ n̄ | iⁿ sⁿ Sⁿ o͘ⁿ o͘h i̋')">POJ 測試字集</button>
+          <button class="btn" type="button" onclick="setSample('台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！')">漢羅例句</button>
         </div>
       </div>
       <input type="text" id="showcase-text-input" class="showcase-input" value="Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!">
@@ -219,16 +249,24 @@
       </div>
     </div>
 
-    <div class="showcase-grid">
 
-      <!-- 1. Alata -->
-      <div class="font-card">
+    <section class="showcase-section" data-group="poj-only" id="section-poj-only">
+      <div class="showcase-section-header">
+        <div>
+          <h2>僅支援 POJ — 87 套</h2>
+          <p class="showcase-section-desc">所有字型皆僅以 POJ 白話字支援列出，均不含台灣標準字形漢字。BIZ UDGothic / BIZ UDMincho 所含為日本漢字（JIS 字形），不計為台灣漢字。漢羅混排時，請於 CSS <code>font-family</code> 將 POJ 字型置前、台灣繁體中文字型置後。</p>
+        </div>
+      </div>
+      <div class="showcase-grid">
+
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alata</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Sorkin Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -254,14 +292,14 @@
         </div>
       </div>
 
-      <!-- 2. Alatsi -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alatsi</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Sorkin Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -287,14 +325,14 @@
         </div>
       </div>
 
-      <!-- 3. Alice -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alice</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Cyreal 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -320,14 +358,14 @@
         </div>
       </div>
 
-      <!-- 4. Aboreto -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Aboreto</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Domi Janka 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -353,14 +391,14 @@
         </div>
       </div>
 
-      <!-- 5. Afacad -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Afacad</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Dicotype 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -386,14 +424,14 @@
         </div>
       </div>
 
-      <!-- 6. Amatic SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Amatic SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vernon Adams 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -419,14 +457,14 @@
         </div>
       </div>
 
-      <!-- 7. Andada Pro -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Andada Pro</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Huerta Tipográfica 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -452,14 +490,14 @@
         </div>
       </div>
 
-      <!-- 8. Alan Sans -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alan Sans</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Alan 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -485,14 +523,14 @@
         </div>
       </div>
 
-      <!-- 9. Baskervville -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Baskervville</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 ANRT 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -518,14 +556,14 @@
         </div>
       </div>
 
-      <!-- 10. Anta -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anta</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Typedesigners 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -551,14 +589,14 @@
         </div>
       </div>
 
-      <!-- 11. Aleo -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Aleo</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Alessio Laiso 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -584,14 +622,14 @@
         </div>
       </div>
 
-      <!-- 12. Alex Brush -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alex Brush</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 TypeSETit 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -617,14 +655,14 @@
         </div>
       </div>
 
-      <!-- 13. Archivo -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Archivo</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Omnibus-Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -650,14 +688,14 @@
         </div>
       </div>
 
-      <!-- 14. Archivo Black -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Archivo Black</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Omnibus-Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -683,14 +721,14 @@
         </div>
       </div>
 
-      <!-- 15. Atkinson Hyperlegible -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Atkinson Hyperlegible</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Braille Institute 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -716,14 +754,14 @@
         </div>
       </div>
 
-      <!-- 16. Bad Script -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bad Script</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Roman Shchyukin 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -749,14 +787,14 @@
         </div>
       </div>
 
-      <!-- 17. Bangers -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bangers</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vernon Adams 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -782,14 +820,14 @@
         </div>
       </div>
 
-      <!-- 18. Barlow -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Barlow</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Jeremy Tribby 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -815,14 +853,14 @@
         </div>
       </div>
 
-      <!-- 19. BioRhyme -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">BioRhyme</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Aoife Mooney 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -848,14 +886,14 @@
         </div>
       </div>
 
-      <!-- 20. Bricolage Grotesque -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bricolage Grotesque</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Mathieu Triay 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -881,14 +919,14 @@
         </div>
       </div>
 
-      <!-- 21. ADLaM Display -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">ADLaM Display</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Mark Jamra, Neil Patel, Andrew Footit 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -914,14 +952,14 @@
         </div>
       </div>
 
-      <!-- 22. Akaya Kanadaka -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akaya Kanadaka</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vaishnavi Murthy, Juan Luis Blanco 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -947,14 +985,14 @@
         </div>
       </div>
 
-      <!-- 23. Akaya Telivigala -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akaya Telivigala</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vaishnavi Murthy, Juan Luis Blanco 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -980,14 +1018,14 @@
         </div>
       </div>
 
-      <!-- 24. Alyamama -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alyamama</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Yazeed Omar 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1013,14 +1051,14 @@
         </div>
       </div>
 
-      <!-- 25. Alegreya Sans SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alegreya Sans SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Juan Pablo del Peral, HT Fonts 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1046,14 +1084,14 @@
         </div>
       </div>
 
-      <!-- 26. Alexandria -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alexandria</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Mohamed Gaber, Julieta Ulanovsky 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1079,14 +1117,14 @@
         </div>
       </div>
 
-      <!-- 27. Alien Block -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alien Block</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Kensuke Uchida 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1112,14 +1150,14 @@
         </div>
       </div>
 
-      <!-- 28. Amarna -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Amarna</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Ishtār van Looy 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1145,14 +1183,14 @@
         </div>
       </div>
 
-      <!-- 29. Amita -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Amita</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Eduardo Tunni, Brian Bonislawsky 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1178,14 +1216,14 @@
         </div>
       </div>
 
-      <!-- 30. Anton SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anton SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vernon Adams 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1211,14 +1249,14 @@
         </div>
       </div>
 
-      <!-- 31. Anybody -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anybody</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Tyler Finck 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1244,14 +1282,14 @@
         </div>
       </div>
 
-      <!-- 32. Archivo Narrow -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Archivo Narrow</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Omnibus-Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1277,14 +1315,14 @@
         </div>
       </div>
 
-      <!-- 33. Arima -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Arima</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Natanael Gama, Joana Correia, Rosalie Wagner 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1310,14 +1348,14 @@
         </div>
       </div>
 
-      <!-- 34. Arsenal SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Arsenal SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Andrij Shevchenko 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1343,14 +1381,14 @@
         </div>
       </div>
 
-      <!-- 35. Asap Condensed -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Asap Condensed</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Omnibus-Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1376,14 +1414,14 @@
         </div>
       </div>
 
-      <!-- 36. Asset -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Asset</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Riccardo De Franceschi, Eben Sorkin 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1409,14 +1447,14 @@
         </div>
       </div>
 
-      <!-- 37. Azeret Mono -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Azeret Mono</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Displaay, Martin Vácha 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">等寬字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1442,14 +1480,14 @@
         </div>
       </div>
 
-      <!-- 38. Badeen Display -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Badeen Display</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Hani Alasadi 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1475,14 +1513,14 @@
         </div>
       </div>
 
-      <!-- 39. Bahianita -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bahianita</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Omnibus-Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1508,14 +1546,14 @@
         </div>
       </div>
 
-      <!-- 40. Bai Jamjuree -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bai Jamjuree</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Cadson Demak 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1541,14 +1579,14 @@
         </div>
       </div>
 
-      <!-- 41. Ballet -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Ballet</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Omnibus-Type, Maximiliano Sproviero 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1574,14 +1612,14 @@
         </div>
       </div>
 
-      <!-- 42. Be Vietnam Pro -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Be Vietnam Pro</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Lâm Bảo, Tony Le, ViệtAnh Nguyễn 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1607,14 +1645,14 @@
         </div>
       </div>
 
-      <!-- 43. Bellota Text -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bellota Text</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Kemie Guaida 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1640,14 +1678,14 @@
         </div>
       </div>
 
-      <!-- 44. Besley -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Besley</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Owen Earl 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1673,14 +1711,14 @@
         </div>
       </div>
 
-      <!-- 45. Bevan -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bevan</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vernon Adams 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1706,14 +1744,14 @@
         </div>
       </div>
 
-      <!-- 46. Black Ops One -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Black Ops One</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 James Grieshaber, Eben Sorkin 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1739,14 +1777,14 @@
         </div>
       </div>
 
-      <!-- 47. Blaka Ink -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Blaka Ink</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Mohamed Gaber 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1772,14 +1810,14 @@
         </div>
       </div>
 
-      <!-- 48. Bodoni Moda SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bodoni Moda SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Owen Earl 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1805,14 +1843,14 @@
         </div>
       </div>
 
-      <!-- 49. Bona Nova SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bona Nova SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Capitalics, Mateusz Machalski, Andrzej Heidrich 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1838,14 +1876,14 @@
         </div>
       </div>
 
-      <!-- 50. Brawler -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Brawler</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Cyreal 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1871,14 +1909,14 @@
         </div>
       </div>
 
-      <!-- 51. Brygada 1918 -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Brygada 1918</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Capitalics, Mateusz Machalski, Borys Kosmynka, Ania Wieluńska, Przemysław Hoffer 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1904,14 +1942,14 @@
         </div>
       </div>
 
-      <!-- 52. Cabin Condensed -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Cabin Condensed</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Impallari Type 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1937,14 +1975,14 @@
         </div>
       </div>
 
-      <!-- 53. Calistoga -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Calistoga</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Yvonne Schüttler, Sorkin Type, Eben Sorkin 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -1970,14 +2008,14 @@
         </div>
       </div>
 
-      <!-- 54. Capriola -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Capriola</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Viktoriya Grabowska 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2003,14 +2041,14 @@
         </div>
       </div>
 
-      <!-- 55. Akshar -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akshar</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Tall Chai 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2036,14 +2074,14 @@
         </div>
       </div>
 
-      <!-- 56. Akt -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akt</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Dmitry Grenev 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2069,14 +2107,14 @@
         </div>
       </div>
 
-      <!-- 57. Allison -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Allison</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2102,14 +2140,14 @@
         </div>
       </div>
 
-      <!-- 58. Allura -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Allura</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2135,14 +2173,14 @@
         </div>
       </div>
 
-      <!-- 59. Alumni Sans SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2168,14 +2206,14 @@
         </div>
       </div>
 
-      <!-- 60. Alumni Sans Collegiate One SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans Collegiate One SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2201,14 +2239,14 @@
         </div>
       </div>
 
-      <!-- 61. Alumni Sans Inline One -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans Inline One</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2234,14 +2272,14 @@
         </div>
       </div>
 
-      <!-- 62. Alumni Sans Pinstripe -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans Pinstripe</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2267,14 +2305,14 @@
         </div>
       </div>
 
-      <!-- 63. Anaheim -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anaheim</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vernon Adams 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2300,14 +2338,14 @@
         </div>
       </div>
 
-      <!-- 64. Antonio -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Antonio</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Vernon Adams 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2333,14 +2371,14 @@
         </div>
       </div>
 
-      <!-- 65. AR One Sans -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">AR One Sans</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Niteesh Yadav 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2366,14 +2404,14 @@
         </div>
       </div>
 
-      <!-- 66. Are You Serious -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Are You Serious</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2399,14 +2437,14 @@
         </div>
       </div>
 
-      <!-- 67. Arizonia -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Arizonia</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2432,14 +2470,14 @@
         </div>
       </div>
 
-      <!-- 68. Asimovian -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Asimovian</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Carolina Short 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2465,14 +2503,14 @@
         </div>
       </div>
 
-      <!-- 69. Atkinson Hyperlegible Next -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Atkinson Hyperlegible Next</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Sweden 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2498,14 +2536,14 @@
         </div>
       </div>
 
-      <!-- 70. Atkinson Hyperlegible Mono -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Atkinson Hyperlegible Mono</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Sweden 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2531,14 +2569,14 @@
         </div>
       </div>
 
-      <!-- 71. Average -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Average</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Eduardo Tunni 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2564,14 +2602,14 @@
         </div>
       </div>
 
-      <!-- 72. Babylonica -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Babylonica</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2597,14 +2635,14 @@
         </div>
       </div>
 
-      <!-- 73. Beau Rivage -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Beau Rivage</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2630,14 +2668,14 @@
         </div>
       </div>
 
-      <!-- 74. Big Shoulders Text SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Big Shoulders Text SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Patric King 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2663,14 +2701,14 @@
         </div>
       </div>
 
-      <!-- 75. Bilbo -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bilbo</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2696,14 +2734,14 @@
         </div>
       </div>
 
-      <!-- 76. Birthstone -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Birthstone</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2729,14 +2767,14 @@
         </div>
       </div>
 
-      <!-- 77. Birthstone Bounce -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Birthstone Bounce</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2762,14 +2800,14 @@
         </div>
       </div>
 
-      <!-- 78. Boldonse -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Boldonse</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Universitype 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2795,14 +2833,14 @@
         </div>
       </div>
 
-      <!-- 79. Bonheur Royale -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bonheur Royale</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2828,14 +2866,14 @@
         </div>
       </div>
 
-      <!-- 80. Buenard -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Buenard</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Gustavo Ibarra 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2861,14 +2899,14 @@
         </div>
       </div>
 
-      <!-- 81. Caacupe One -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Caacupe One</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Magdalena Alonso Rebollo 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">展示字體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2894,14 +2932,14 @@
         </div>
       </div>
 
-      <!-- 82. Caladea -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Caladea</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 HT Fonts, Carolina Giovagnoli, Andrés Torresi 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2927,14 +2965,14 @@
         </div>
       </div>
 
-      <!-- 83. Caramel -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Caramel</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2960,14 +2998,14 @@
         </div>
       </div>
 
-      <!-- 84. Carattere -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Carattere</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Robert Leuschke 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">手寫體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -2993,14 +3031,14 @@
         </div>
       </div>
 
-      <!-- 85. Cal Sans -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Cal Sans</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Mark Davis, Cal.com Inc. 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
@@ -3026,26 +3064,27 @@
         </div>
       </div>
 
-      <!-- 86. BIZ UDPGothic -->
-      <div class="font-card">
+
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
-            <span class="font-title">BIZ UDPGothic</span>
+            <span class="font-title">BIZ UDGothic</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Type Bank Co., Morisawa Inc. 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">無襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
           </div>
         </div>
-        <div class="font-preview" id="prev-biz-udpgothic" style="font-family:'BIZ UDPGothic POJ', sans-serif; font-size:30px;">
+        <div class="font-preview" id="prev-biz-udgothic" style="font-family:'BIZ UDGothic POJ', sans-serif; font-size:30px;">
           Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
           <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
-            <img loading="lazy" src="../assets/img/batch9/BIZUDGothic-Regular.png" alt="HarfBuzz specimen for BIZ UDPGothic" style="max-width: 100%; height: auto; display: block;">
+            <img loading="lazy" src="../assets/img/batch9/BIZUDGothic-Regular.png" alt="HarfBuzz specimen for BIZ UDGothic" style="max-width: 100%; height: auto; display: block;">
           </div>
           <a class="specimen-link" href="../assets/img/batch9/BIZUDGothic-Regular.png" target="_blank" rel="noopener">在新分頁開啟完整樣張</a>
         </details>
@@ -3059,26 +3098,26 @@
         </div>
       </div>
 
-      <!-- 87. BIZ UDPMincho -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
-            <span class="font-title">BIZ UDPMincho</span>
+            <span class="font-title">BIZ UDMincho</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">由 Type Bank Co., Morisawa Inc. 設計</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">僅 POJ</span>
             <span class="font-badge">襯線體</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 組音節全數通過</span>
           </div>
         </div>
-        <div class="font-preview" id="prev-biz-udpmincho" style="font-family:'BIZ UDPMincho POJ', sans-serif; font-size:30px;">
+        <div class="font-preview" id="prev-biz-udmincho" style="font-family:'BIZ UDMincho POJ', sans-serif; font-size:30px;">
           Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
           <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
-            <img loading="lazy" src="../assets/img/batch9/BIZUDMincho-Regular.png" alt="HarfBuzz specimen for BIZ UDPMincho" style="max-width: 100%; height: auto; display: block;">
+            <img loading="lazy" src="../assets/img/batch9/BIZUDMincho-Regular.png" alt="HarfBuzz specimen for BIZ UDMincho" style="max-width: 100%; height: auto; display: block;">
           </div>
           <a class="specimen-link" href="../assets/img/batch9/BIZUDMincho-Regular.png" target="_blank" rel="noopener">在新分頁開啟完整樣張</a>
         </details>
@@ -3092,7 +3131,8 @@
         </div>
       </div>
 
-    </div>
+      </div>
+    </section>
 
     <nav class="doc-pager" aria-label="上下頁導覽">
       <a class="pager-link prev" href="test.html"><span class="pager-dir">← 上一頁</span><span class="pager-title">線上 POJ 測試台</span></a>
@@ -3143,6 +3183,7 @@
   textInput.addEventListener('input', updatePreviews);
   sizeSlider.addEventListener('input', updateSize);
   spacingToggle.addEventListener('change', updateSpacing);
+
 </script>
 </body>
 </html>

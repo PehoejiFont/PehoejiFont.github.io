@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>白話字（POJ）字型技術文件 — PehoejiFont</title>
-<meta name="description" content="台語白話字（Pe̍h-ōe-jī，POJ）字型完整技術文件：Unicode 編碼、OpenType 組字原理、24 款字型實測、Google Fonts 普查與字型開發指南。">
+<title>PehoejiFont — 會寫台語的字型</title>
+<meta name="description" content="白話字（Pe̍h-ōe-jī，POJ）自 1865 年傳入台灣以來就用來寫台語，但大部分字型到今天還是畫不好它的字母。我們替開源字型補上缺少的字母，再把修改送回給原作者。">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/home.css">
 <link rel="alternate" hreflang="en" href="../">
 </head>
-<body>
+<body class="home">
 <header class="topbar">
   <div class="topbar-inner">
-    <button class="menu-btn" id="menu-toggle" type="button" aria-label="開啟導覽選單">☰</button>
     <a class="brand" href="./">
       <span class="brand-mark poj">o͘</span>
       <span>PehoejiFont</span>
-      <span class="brand-badge">文件</span>
     </a>
+    <nav class="home-nav" aria-label="頁面段落">
+      <a href="#history">歷史</a>
+      <a href="#why">為什麼會破字</a>
+      <a href="#work">我們在做什麼</a>
+      <a href="#maintainers">給字型作者</a>
+      <a href="#deeper">技術文件</a>
+    </nav>
     <div class="topbar-spacer"></div>
     <button class="search-trigger" id="search-trigger" type="button">
       <span>⌕</span>
-      <span class="search-label">搜尋文件…</span>
+      <span class="search-label">搜尋…</span>
       <span class="kbd">⌘K</span>
     </button>
     <a class="icon-btn lang-switch" href="../" hreflang="en" lang="en">EN</a>
@@ -29,176 +35,194 @@
   </div>
 </header>
 
-<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-
-<div class="doc-shell">
-  <aside class="sidebar" aria-label="文件導覽">
-    <div class="sidebar-group">
-      <div class="sidebar-heading">開始使用</div>
-      <ul>
-        <li><a href="./" aria-current="page">總覽</a></li>
-        <li><a href="test.html">即時 POJ 測試台</a></li>
-        <li><a href="showcase.html">87 套 POJ 字型展示</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <div class="sidebar-heading">核心原理</div>
-      <ul>
-        <li><a href="letters.html">Unicode 與編碼結構</a></li>
-        <li><a href="fonts.html">字型如何實作 POJ</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <div class="sidebar-heading">字型目錄與資料</div>
-      <ul>
-        <li><a href="choose.html">24 款字型實測與樣張</a></li>
-        <li><a href="catalog.html">Google Fonts 普查與 Fork</a></li>
-      </ul>
-    </div>
-    <div class="sidebar-group">
-      <div class="sidebar-heading">實務指南</div>
-      <ul>
-        <li><a href="problems.html">疑難排解與跨平台差異</a></li>
-        <li><a href="makers.html">字型開發者實作指南</a></li>
-      </ul>
-    </div>
-  </aside>
-
-  <main class="doc-main">
-    <div class="breadcrumb"><span>開始使用</span> › <span>總覽</span></div>
-    <h1>台語<span class="poj">白話字（Pe̍h-ōe-jī，POJ）</span>字型技術文件</h1>
-    <p class="lead">在電腦、手機與網頁上正確顯示台語（Taigi）<span class="poj">白話字（Pe̍h-ōe-jī，POJ）</span>的完整技術手冊——同時記錄我們對整個 Google Fonts 開源字型庫的普查與上游貢獻計畫。</p>
-
-    <div style="background:var(--surface); border:1px solid var(--accent-border); border-left:4px solid var(--accent); border-radius:8px; padding:12px 18px; margin:20px 0 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+<main>
+  <section class="hero">
+    <div class="wrap">
       <div>
-        <strong style="color:var(--accent); font-size:15px;">🎉 里程碑：87 套開源字型升級完成（共 9 批）</strong>
-        <p style="margin:2px 0 0; font-size:13.5px; color:var(--muted);">10 套熱門 Google Fonts 開源家族（Alata、Alatsi、Alice、Aboreto、Afacad、Amatic SC、Andada Pro、Alan Sans、Baskervville、Anta）現已具備原生台語白話字（POJ）完整支援。</p>
+        <h1>台語用這套字母寫了一百五十多年，大部分的字型卻還拼不出來。</h1>
+        <p class="lead"><span class="poj">Pe̍h-ōe-jī</span>（白話字，POJ）是用羅馬字母書寫台語的文字，自 1865 年傳入台灣起就印在報紙、聖經、小說和家書裡。但在今天的螢幕上，它的字母常常破掉：<span class="poj">o͘</span> 右上角的點飄走、聲調符號疊在一起，或是直接變成空白方框。我們正在一套一套地修好開源字型，並把每一份修改送回給字型的原作者。</p>
+        <div class="hero-actions">
+          <a class="hbtn solid" href="showcase.html">看 87 套修好的字型</a>
+          <a class="hbtn line" href="maintainers.html">我是字型維護者</a>
+        </div>
       </div>
-      <a class="btn primary" href="showcase.html" style="text-decoration:none; white-space:nowrap;">前往 87 套字型展示頁 →</a>
+      <figure class="plate" id="plate" aria-live="polite">
+        <div class="plate-word poj" lang="nan-Latn">hō͘</div>
+        <div class="plate-gloss"><span class="poj">hō͘</span> 就是「雨」。那個點應該在 o 的右上角。</div>
+        <div class="plate-line poj" lang="nan-Latn"><span class="nowrap">Chhù-piⁿ</span> <span class="nowrap">tńg--khì-o͘h,</span> <span class="nowrap">saⁿ-koan</span> lóng <span class="nowrap">hó-sè,</span> <span class="nowrap">kiⁿ-á-ji̍t</span> chin <span class="nowrap">hoaⁿ-hí!</span></div>
+        <figcaption class="plate-foot">
+          <span>目前字型：<b data-font-name>Alice</b>，我們修好的字型之一</span>
+          <button class="plate-next" type="button">換一套字型</button>
+        </figcaption>
+      </figure>
     </div>
+  </section>
 
-    <div class="meta-row">
-      <span class="meta-pill">24 款字型逐字實測</span>
-      <span class="meta-pill">2,067 款 Google Fonts 家族普查</span>
-      <span class="meta-pill">989 個上游 GitHub Fork</span>
-      <span class="meta-pill">研究日期：2026 年 11 月</span>
+  <section class="band" id="history">
+    <div class="wrap">
+      <h2>在台灣寫了一百五十多年的文字</h2>
+      <p class="intro"><span class="poj">Pe̍h-ōe-jī</span> 的意思是「白話字」：照台語實際講的方式寫出來。學會漢文要花好幾年，學會這套字母只要幾個禮拜。對好幾代的台灣家庭來說，這是他們讀寫自己母語的第一種方式。</p>
+      <ol class="timeline">
+        <li>
+          <span class="t-year">1865</span>
+          <div><h3>白話字來到台灣</h3><p>英國長老教會派到台灣的第一位宣教師馬雅各醫師（James Laidlaw Maxwell）來台，也把這套文字帶進台灣。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1870</span>
+          <div><h3>最早的白話字課</h3><p>1870 年 4 月，馬雅各和妻子在高雄木柵（<span class="poj">Ba̍k-sa</span>）教當地婦女讀白話字，一天六個小時。當時的信徒中，婦女幾乎沒有人能讀漢文，男性也只有十分之一左右。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1885</span>
+          <div><h3>台灣第一份報紙</h3><p>巴克禮牧師（Thomas Barclay）到格拉斯哥學會排版印刷，1884 年 5 月 24 日在台南新樓啟動台灣第一台新式印刷機（聚珍堂，俗稱新樓書房）。1885 年 7 月 12 日，全白話字的月刊《<span class="poj"><span class="nowrap">Tâi-oân-hú-siâⁿ</span> <span class="nowrap">Kàu-hōe-pò</span></span>》（臺灣府城教會報）創刊，創刊號就呼籲男女老幼都來學白話字。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1910s</span>
+          <div><h3>走進日常讀寫</h3><p>白話字聖經的銷量約是漢文聖經的四倍，到了 1923 年，會讀白話字的信徒已超過七千人。之後書房也陸續出版字典（1913）、護理教科書（1917）、劇本和書信寫作指南。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1920s</span>
+          <div><h3>走出教會</h3><p>蔡培火把普及白話字納入台灣文化協會的工作，1925 年出版《<span class="poj"><span class="nowrap">Cha̍p-hāng</span> <span class="nowrap">Kóan-kiàn</span></span>》（十項管見），並在台南開辦白話字研究會。1926 年，鄭溪泮的《<span class="poj">Chhut <span class="nowrap">Sí-sòaⁿ</span></span>》（出死線）成為第一部白話字長篇小說。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1942</span>
+          <div><h3>戰時被迫沉寂</h3><p>1935 年，總督府拒絕許可公開推行白話字。1937 年起教會學校改用日語授課，1942 年 3 月教會報被迫停刊，直到 1945 年 12 月戰後才以白話字復刊。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1969</span>
+          <div><h3>遭到禁止</h3><p>戰後政府自 1953 年起限制白話字，1957 年 10 月禁止使用白話字聖經、禁止以台灣本土語言傳教。《台灣教會公報》1969 年 3 月出版最後一期白話字版，1970 年復刊後全面改用中文。1885 到 1969 年間，以白話字出版的書刊將近千冊。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1987</span>
+          <div><h3>重新回來</h3><p>1987 年解嚴後，作家與台語文運動者重新拾起白話字，新的刊物和字典把它帶到教會之外更廣的地方。</p></div>
+        </li>
+        <li>
+          <span class="t-year">1991</span>
+          <div><h3>漢字與白話字並用</h3><p>鄭良光創辦《台文通訊》（<span class="poj"><span class="nowrap">Tâi-bûn</span> <span class="nowrap">Thong-sìn</span></span>），以「漢羅」書寫台語：適合的地方用漢字，沒有適當漢字的詞用白話字。加上 1996 年創刊的《台文Bong報》，漢羅成為今天大多數台語文作家使用的書寫方式，與全羅白話字並行。不論哪一種寫法，都少不了白話字的字母。</p></div>
+        </li>
+        <li class="now">
+          <span class="t-year">今天</span>
+          <div><h3>大部分字型還是缺字</h3><p>Unicode 在 2005 年收錄了 <span class="poj">o͘</span> 的點（U+0358），從此每個白話字字母都能在電腦上輸入。教會、作家、老師和辭典每天都在用白話字，但網路上幾乎每一套字型還是畫不好它的字母。這就是這個專案要補上的缺口。</p></div>
+        </li>
+      </ol>
+      <p class="history-note">資料來源：陳慕真，<a href="https://www.ntl.edu.tw/public/ntl/4216/%E9%99%B3%E6%85%95%E7%9C%9F%E5%85%A8%E6%96%87.pdf">《白話字的起源與在台灣的發展》</a>，國立台灣師範大學台灣語文學系博士論文，2015 年。</p>
     </div>
+  </section>
 
-    <div class="stat-grid">
-      <div class="stat-card">
-        <div class="stat-num">2,067</div>
-        <div class="stat-label">完成授權與保留名稱（RFN）普查的 Google Fonts 家族</div>
+  <section class="band alt" id="why">
+    <div class="wrap">
+      <h2>為什麼字母會破掉</h2>
+      <p class="intro">白話字大部分用的是每套字型都有的普通字母和調號。只有三個小零件比較特別，而大多數字型從來沒學過怎麼畫它們。</p>
+      <div class="chars">
+        <div class="char">
+          <div class="glyph poj">o͘<small>ô͘ ō͘</small></div>
+          <h3>o 右上角的點</h3>
+          <p>代表和一般 o 不同的母音。就算上面還有聲調符號，這個點也必須待在右上角。</p>
+          <span class="code">U+0358</span>
+        </div>
+        <div class="char">
+          <div class="glyph poj">a̍<small>i̍ m̍</small></div>
+          <h3>第 8 聲的短直線</h3>
+          <p>表示第 8 聲的一小條直線。寫在 <span class="poj">i</span> 上時，原本的點要先拿掉。</p>
+          <span class="code">U+030D</span>
+        </div>
+        <div class="char">
+          <div class="glyph poj">iⁿ<small>saⁿ</small></div>
+          <h3>右上角的小 n</h3>
+          <p>表示這個母音要用鼻音念，例如 <span class="poj">thiⁿ</span>（天）。</p>
+          <span class="code">U+207F</span>
+        </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-num">1,471</div>
-        <div class="stat-label">符合開源、無 RFN 且原始碼位於 GitHub 的候選家族</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">55</div>
-        <div class="stat-label">候選清單中已收錄所有 POJ 字元的字型家族</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num">989</div>
-        <div class="stat-label">已 Fork 至 <span class="mono">PehoejiFont</span> 組織的獨立上游儲存庫</div>
+
+      <h3>同樣五個詞，三套字型</h3>
+      <p class="compare-note" style="margin:0 0 14px">以下圖片直接取自真實字型，用的是 Chrome、Android 和 Firefox 同一套文字排版引擎。</p>
+      <div class="compare">
+        <figure class="ok">
+          <figcaption><b>正確顯示</b><span>源樣明體：支援白話字的字型</span></figcaption>
+          <img src="../assets/img/sample-genyo.svg" alt="O͘-á hō͘ chia̍h thiⁿ n̂g 在源樣明體中正確顯示">
+        </figure>
+        <figure class="broken">
+          <figcaption><b>點跑錯位置</b><span>Arial：點落在字母後面</span></figcaption>
+          <img src="../assets/img/sample-arial.svg" alt="同樣的詞在 Arial 中：hō͘ 的點跑到右邊很遠">
+        </figure>
+        <figure class="broken">
+          <figcaption><b>空白方框</b><span>EB Garamond：字型裡根本沒有這個點</span></figcaption>
+          <img src="../assets/img/sample-ebgaramond.svg" alt="同樣的詞在 EB Garamond 中：點變成空白方框">
+        </figure>
       </div>
     </div>
+  </section>
 
-    <h2 id="problem-in-one-picture">一張圖看懂問題所在</h2>
-    <p>以下五個範例是相同的五個台語詞彙：<span class="poj">O͘-á</span>、<span class="poj">hō͘</span>（雨）、<span class="poj">chia̍h</span>（食）、<span class="poj">thiⁿ</span>（天）與 <span class="poj">n̂g</span>（黃），經由 HarfBuzz（Chrome、Firefox、Android、LibreOffice 與 Linux 所使用的文字整形引擎）在五款不同字型中的真實渲染結果：</p>
-
-    <div class="examples">
-      <div class="ex good">
-        <div class="label"><span class="tag good">正確</span><b>Lesson One</b> — 免費 OFL 字型，同時結合 <code>ccmp</code> 預繪字形與 <code>mark</code> 錨點（方式 A + B）</div>
-        <img src="../assets/img/sample-lessonone.svg" alt="Lesson One 正確顯示 O͘-á hō͘ chia̍h thiⁿ n̂g">
-      </div>
-      <div class="ex bad">
-        <div class="label"><span class="tag bad">圓點錯位</span><b>Arial</b> — 擁有 <code>mark</code> 表但缺乏 <code>U+0358</code> 錨點，導致 HarfBuzz 關閉備援定位，圓點掉到字母後方空白處</div>
-        <img src="../assets/img/sample-arial.svg" alt="Arial 中 hō͘ 的右點偏移到字母後方">
-      </div>
-      <div class="ex bad">
-        <div class="label"><span class="tag bad">圓點浮空</span><b>Helvetica</b> — 完全沒有 <code>mark</code> 表，HarfBuzz 備援計算把 <code>U+0358</code> 抬高到大寫 O͘ 整個筆畫外框之上</div>
-        <img src="../assets/img/sample-helvetica.svg" alt="Helvetica 中大寫 O͘ 的圓點高高浮在上方">
-      </div>
-      <div class="ex bad">
-        <div class="label"><span class="tag bad">缺字</span><b>EB Garamond</b> — 完全未收錄 <code>U+0358</code>，直接顯示空白方框（豆腐字）</div>
-        <img src="../assets/img/sample-ebgaramond.svg" alt="EB Garamond 因缺少 U+0358 而顯示空白方框">
-      </div>
-      <div class="ex good">
-        <div class="label"><span class="tag good">正確</span><b>源樣明體（GenYo Min）</b> — 本站採用的字型；以 <code>ccmp</code> 預繪字形呈現，右點緊貼字母 o</div>
-        <img src="../assets/img/sample-genyo.svg" alt="源樣明體正確顯示 O͘-á hō͘ chia̍h thiⁿ n̂g">
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>我們在做什麼</h2>
+      <p class="intro">與其要大家改用少數幾套特殊字型，我們直接替大家已經在用的字型加上白話字，再把修改送給每套字型的設計者，讓修正出現在下一次的正式版本裡。</p>
+      <ol class="steps">
+        <li><h3>普查所有字型</h3><p>我們檢查了 Google Fonts 上全部 2,067 個字型家族的授權，以及每一個白話字字母。</p></li>
+        <li><h3>挑出能修的字型</h3><p>其中 1,471 個家族採開放授權、原始碼放在 GitHub。這裡面有 1,393 個至少缺一個白話字字母。</p></li>
+        <li><h3>補畫缺少的零件</h3><p>我們依照每套字型自己的風格，補上右上點、第 8 聲直線和小 n，再測試每一種組合。</p></li>
+        <li><h3>送回原作者</h3><p>我們以 pull request 把修改送回每套字型的原專案，讓所有使用這套字型的人都能受益。</p></li>
+      </ol>
+      <div class="progress">
+        <div class="progress-head"><strong>87 套字型已修好並通過測試</strong><span>需要修改的字型共 1,393 套</span></div>
+        <div class="bar" role="img" aria-label="1,393 套中已修好 87 套"><i style="width:6.25%"></i></div>
+        <p>不論文字用哪一種方式輸入，每一套都通過全部 26 項白話字測試。<a href="showcase.html">用你自己的句子試試看</a>。</p>
       </div>
     </div>
-    <p class="legend">以上圖示皆依據 HarfBuzz 實際定位與各字型真實輪廓繪製。macOS CoreText 在缺乏 OpenType <code>mark</code> 表的字型上表現可能不同，詳見<a href="problems.html#platforms">跨平台差異</a>。</p>
+  </section>
 
-    <h2 id="why-it-happens">三個根本原因，看懂 POJ 為什麼常破版</h2>
-    <ol>
-      <li><strong>Unicode 沒有預組好的 <span class="poj">o͘</span> 與第八調字母。</strong>電腦是將 <span class="poj">o͘</span> 存成 <span class="poj">o</span> 加上「右上圓點」組合附加符號（<code>U+0358</code>），把 <span class="poj">a̍</span> 存成 <span class="poj">a</span> 加上「上方短豎線」（<code>U+030D</code>）。再加上鼻化上標 <span class="poj">ⁿ</span>（<code>U+207F</code>），多數歐文字型根本沒有這些字元。<a href="letters.html">深入了解 Unicode 編碼 →</a></li>
-      <li><strong>只補上字碼還不夠。</strong>字型必須知道如何把 <code>U+0358</code> 精準定位到每一個帶調的 <span class="poj">o</span> 右上方（包含預組的 <span class="poj">ó ò ô ō ŏ</span> 與大寫）、在 <code>U+030D</code> 下方把 <span class="poj">i</span> 換成無點 <span class="poj">ı</span>，而且所有組字規則都必須寫在必定啟用的 <code>ccmp</code>（絕不能放在可關閉的 <code>liga</code>）。<a href="fonts.html">字型實作方式 →</a></li>
-      <li><strong>同一個字面上的音節，背後可能有好幾種 Unicode 編碼順序。</strong>NFC（<code>ó + U+0358</code>）、NFD（<code>o + U+0301 + U+0358</code>）以及非正規順序（<code>o + U+0358 + U+0301</code>），在 HarfBuzz、CoreText 與 DirectWrite 上都必須呈現完全一致的外觀。<a href="letters.html#canonical">標準組合類別與順序 →</a></li>
-    </ol>
-
-    <h2 id="quick-answers">快速解答</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th>我想做的事…</th><th>建議做法</th></tr></thead>
-      <tbody>
-        <tr><td>書寫純白話字（POJ）文章</td><td>推薦使用 <strong>Lesson One</strong>、<strong>POJ Chhiu-ki</strong>、<strong>SIL Charis / Doulos / Gentium</strong>，或從 GitHub 下載的 <strong>TASA Explorer / Orbiter</strong>。<a href="choose.html">查看完整推薦 →</a></td></tr>
-        <tr><td>書寫漢羅混合文章（漢羅）</td><td>推薦使用 <strong>jf open 粉圓（Huninn）</strong>、<strong>芫荽 Iansui</strong> 或 <strong>WD-XL 滑油字</strong>（皆採方式 A + B）；<strong>源樣明體（GenYo Min）</strong>與<strong>一點明體（I.Ming）</strong>亦可良好顯示。<a href="choose.html#hanlo">比較清單 →</a></td></tr>
-        <tr><td>在漢字上方加註白話字注音（Ruby）</td><td>純文字環境可使用 ButTaiwan 的<strong>字咍 taigivs</strong> IVS 字型（<code>cmap</code> format 14），網頁環境建議使用 HTML <code>&lt;ruby&gt;</code>。<a href="letters.html#ivs">IVS 說明 →</a></td></tr>
-        <tr><td>在網站上載入 POJ 字型</td><td>請自行託管完整字型檔（或子集化時完整保留所有 POJ 字碼與 <code>ccmp/mark/mkmk</code>）。Google Fonts 的 <code>unicode-range</code> 切塊會將 TASA Explorer 與 Source Sans 3 的 POJ 調號直接刪掉。<a href="fonts.html#google-fonts">查看實測結果 →</a></td></tr>
-        <tr><td>快速檢測任何字型是否支援 POJ</td><td>使用本站的<a href="test.html">即時 POJ 測試台</a>，複製 NFC、NFD 與反向順序字串，並測試開啟 <code>letter-spacing</code>。</td></tr>
-        <tr><td>排除破版、亂碼或搜尋不到的問題</td><td>請查閱<a href="problems.html">疑難排解與跨平台差異</a>。</td></tr>
-        <tr><td>為字型加入 POJ 支援</td><td>請遵循<a href="makers.html">字型開發者實作指南</a>中的字形、錨點、AFDKO/<code>feaLib</code> 程式碼範本與目視驗收清單。</td></tr>
-        <tr><td>查詢 Google Fonts 普查與 989 個 Fork</td><td>在<a href="catalog.html">Google Fonts 普查與 Fork</a> 直接搜尋全部 1,471 款候選家族與 989 個上游專案。</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2 id="documentation-map">文件章節總覽</h2>
-    <div class="card-grid">
-      <a class="doc-card" href="letters.html">
-        <h3>1. Unicode 與編碼結構</h3>
-        <p>完整 POJ 字碼清單、Unicode 17.0 預組字表、ccc 230 與 232 排序機制、三大整形引擎、Soft_Dotted i/j、NFKC 破壞 ⁿ 的風險、舊式 PUA 編碼、IVS 注音與雙連字號。</p>
-      </a>
-      <a class="doc-card" href="fonts.html">
-        <h3>2. 字型如何實作 POJ</h3>
-        <p>詳解四種實作技術（GPOS 錨點、<code>ccmp</code> 預繪連字、SIL 佔位圓點、固定疊印／引擎備援）、GDEF 類別、<code>liga</code>/<code>case</code> 隱藏開關，以及 Google Fonts <code>unicode-range</code> 切塊實測。</p>
-      </a>
-      <a class="doc-card" href="choose.html">
-        <h3>3. 24 款字型實測與樣張</h3>
-        <p>精選開源字型推薦、即時 POJ 測試台與編碼檢視器、24 款字型完整對照表、HarfBuzz 互動檢驗器、未測試名單，以及高解析度 NFC vs NFD PNG 樣張。</p>
-      </a>
-      <a class="doc-card" href="catalog.html">
-        <h3>4. Google Fonts 普查與 Fork</h3>
-        <p>2,067 款家族授權分析、1,471 款互動篩選清單、55 款已有字元名單、989 個 GitHub Fork 目錄、上游 PR 工作流程，以及 Google Fonts 標準推動進度。</p>
-      </a>
-      <a class="doc-card" href="problems.html">
-        <h3>5. 疑難排解與跨平台差異</h3>
-        <p>11 種常見故障症狀診斷（豆腐字、浮動圓點、單字補字、i̍ 殘留點、字距破版、NFKC 遺失鼻化、PDF 複製亂碼）與 HarfBuzz / macOS CoreText / Windows DirectWrite 比較。</p>
-      </a>
-      <a class="doc-card" href="makers.html">
-        <h3>6. 字型開發者實作指南</h3>
-        <p>完整工程配方：字形與 <code>cmap</code>、錨點配置、可直接複製的 AFDKO/<code>feaLib</code> 功能碼範本、8 條 OpenType 規則、垂直度量、CFF 與 TrueType 差異、可變字型與目視檢查。</p>
-      </a>
+  <section class="band alt" id="maintainers">
+    <div class="wrap maint">
+      <div>
+        <h2>你維護其中一套字型嗎？</h2>
+        <p>你可能收到了我們送出的 pull request，謝謝你願意看看。這是一個範圍很小、獨立的修改，讓你的字型能用白話字書寫台語，而且是照著你的設計畫的。</p>
+        <p>我們知道審查陌生人對字型檔的修改並不輕鬆，所以把修改內容、測試方法，以及我們能怎麼讓審查更容易，都清楚寫下來了。</p>
+        <div class="cta"><a class="btn primary" href="maintainers.html">看 pull request 改了什麼</a></div>
+      </div>
+      <ul class="maint-list">
+        <li>補上白話字需要的字元：<span class="poj">U+0358</span>、<span class="poj">U+030D</span>、<span class="poj">ⁿ</span> U+207F 與 <span class="poj">ᴺ</span> U+1D3A（如果你的字型還沒有）。</li>
+        <li>新增 32 到 41 個字符，例如 <span class="poj">ō͘</span> 和 <span class="poj">a̍</span>，用你字型本身的筆畫畫成。</li>
+        <li>在既有的 <code>ccmp</code>、<code>mark</code> 和 <code>mkmk</code> 功能中加入規則，讓符號落在正確位置。</li>
+        <li class="no">不更動既有字母的外形、字寬、字距調整、行高和字型名稱。</li>
+        <li class="no">維持你原本的授權，修改以與你的字型相同的條款提供。</li>
+      </ul>
     </div>
+  </section>
 
-    <nav class="doc-pager" aria-label="上下頁導覽">
-      <span></span>
-      <a class="pager-link next" href="test.html">
-        <span class="pager-dir">下一頁 →</span>
-        <span class="pager-title">即時 POJ 測試台</span>
-      </a>
-    </nav>
+  <section class="band" id="deeper">
+    <div class="wrap">
+      <h2>深入了解</h2>
+      <p class="intro">完整的研究資料都在這裡：電腦怎麼儲存白話字、字型怎麼畫它、今天有哪些字型能用，以及如何自己替字型加上白話字。</p>
+      <div class="deeper">
+        <a href="letters.html"><h3>電腦怎麼儲存白話字</h3><p>Unicode 字元、組合附加符號、NFC 與 NFD、符號順序、無點 i、上標 n、舊式編碼和雙連字號。</p></a>
+        <a href="fonts.html"><h3>字型怎麼畫白話字</h3><p>字型實作的四種技術、相關的 OpenType 功能，以及 Google Fonts 網頁切塊為什麼會弄丟白話字符號。</p></a>
+        <a href="choose.html"><h3>24 套字型逐字實測</h3><p>今天寫白話字、寫漢羅該用哪些字型，附完整 HarfBuzz 檢驗與樣張。</p></a>
+        <a href="catalog.html"><h3>Google Fonts 普查</h3><p>全部 2,067 個家族的授權、1,471 個候選家族的白話字狀態，以及我們 fork 的 989 個儲存庫。</p></a>
+        <a href="problems.html"><h3>疑難排解</h3><p>空白方框、浮動的點、<span class="poj">i̍</span> 多一點、<span class="poj">ⁿ</span> 不見、搜尋不到、PDF 問題，以及 macOS 和 Windows 的差異。</p></a>
+        <a href="makers.html"><h3>字型開發者指南</h3><p>完整配方：字符、錨點、可直接複製的 OpenType 功能程式碼、度量、可變字型與視覺檢查。</p></a>
+        <a href="test.html"><h3>測試任何字型</h3><p>輸入白話字、切換字型，複製 NFC、NFD 與不同順序的文字，逐一檢視每個編碼。</p></a>
+        <a href="https://github.com/PehoejiFont/PehoejiFont.github.io/blob/main/docs/poj-font-implementation.md"><h3>研究報告</h3><p>本站背後的完整報告，以及產生資料的程式與資料檔，放在 GitHub 上（英文）。</p></a>
+      </div>
 
-    <footer class="doc-footer">
-      PehoejiFont 計畫 · 全站文字採用 But Ko 製作之 <a href="https://github.com/ButTaiwan/genyo-font">源樣明體（GenYo Min）</a>（<a href="../assets/fonts/GenYo-OFL.txt">SIL Open Font License</a>） · <a href="https://github.com/PehoejiFont/PehoejiFont.github.io">GitHub 原始碼</a>
-    </footer>
-  </main>
+      <div class="quick">
+        <h3>現在就想找字型來用？</h3>
+        <ul>
+          <li><b>純白話字：</b>Lesson One、POJ Chhiu-ki、Charis SIL、Gentium、TASA Explorer，或<a href="showcase.html">我們修好的 87 套字型</a>。</li>
+          <li><b>漢羅混寫：</b>jf open 粉圓、芫荽、WD-XL 滑油字、源樣明體或一點明體。<a href="choose.html#hanlo">比較看看</a>。</li>
+          <li><b>網站使用：</b>自己架設完整字型檔。Google Fonts 切塊後的檔案可能會弄丟白話字符號。<a href="fonts.html#google-fonts">原因</a>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <aside class="toc" aria-label="本頁目錄">
-    <div class="toc-title">本頁目錄</div>
-    <ul id="toc-list"></ul>
-  </aside>
-</div>
+<footer class="home-footer">
+  <div class="wrap">
+    <p>PehoejiFont 是 <a href="https://linktr.ee/taibunkesimi" lang="nan-Hani">台文雞絲麵</a> 的專案。內文使用 But Ko 的 <a href="https://github.com/ButTaiwan/genyo-font">源樣明體 GenYo Min</a>，標題使用我們加上白話字的 <a href="https://github.com/indestructible-type/Besley">Besley</a>（The Besley Project Authors）。兩套字型都採用 <a href="../assets/fonts/GenYo-OFL.txt">SIL Open Font License</a>。</p>
+    <p><a href="https://github.com/PehoejiFont/PehoejiFont.github.io">GitHub 上的原始碼與資料</a></p>
+  </div>
+</footer>
 
 <script src="../assets/docs.js"></script>
+<script src="../assets/home.js"></script>
 </body>
 </html>

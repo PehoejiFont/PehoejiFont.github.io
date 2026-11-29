@@ -7,7 +7,7 @@
 #
 # Output:
 #   assets/fonts/GenYoMin2TW-{R,B}-site.woff2  — EN pages (*.html) + all Latin/POJ/KPL ranges (~85 KB)
-#   assets/fonts/GenYoMin2TW-{R,B}-zhtw.woff2  — extra CJK/punctuation used only in zh-tw/*.html
+#   assets/fonts/GenYoMin2TW-{R,B}-zhtw.woff2  — extra CJK/punctuation used only in zh-tw/*.html and assets/*.js
 #     (browsers on EN pages never download the zhtw subset; zh-tw pages fall through seamlessly).
 set -eu
 src="$1"
@@ -16,7 +16,8 @@ tmp_zh=$(mktemp)
 python3 - "$tmp_en" "$tmp_zh" <<'PY'
 import glob, sys
 en_chars = {c for p in glob.glob("*.html") for c in open(p, encoding="utf-8").read() if ord(c) >= 0x20}
-zh_all = {c for p in glob.glob("zh-tw/*.html") for c in open(p, encoding="utf-8").read() if ord(c) >= 0x20}
+# zh-tw pages plus the scripts (the search index shows zh-tw text that is not in any page)
+zh_all = {c for p in glob.glob("zh-tw/*.html") + glob.glob("assets/*.js") for c in open(p, encoding="utf-8").read() if ord(c) >= 0x20}
 # Exclude basic ranges already included in the base subset
 def in_base(c):
     o = ord(c)
