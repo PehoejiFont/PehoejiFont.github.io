@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於我們的 pull request — PehoejiFont</title>
+<meta name="description" content="給收到 PehoejiFont pull request 的字型維護者：這份修改為你的字型加上什麼、讓它能以白話字（POJ）書寫台語，哪些地方不動、如何測試，以及我們能怎麼協助審查。">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="../maintainers.html">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="menu-btn" id="menu-toggle" type="button" aria-label="切換導覽選單">☰</button>
+    <a class="brand" href="./">
+      <span class="brand-mark poj">o͘</span>
+      <span>PehoejiFont</span>
+      <span class="brand-badge">文件</span>
+    </a>
+    <div class="topbar-spacer"></div>
+    <button class="search-trigger" id="search-trigger" type="button">
+      <span>⌕</span>
+      <span class="search-label">搜尋文件…</span>
+      <span class="kbd">⌘K</span>
+    </button>
+    <a class="icon-btn lang-switch" href="../maintainers.html" hreflang="en" lang="en">EN</a>
+    <button class="icon-btn" id="theme-toggle" type="button">☾ 暗色</button>
+    <a class="icon-btn gh-link" href="https://github.com/PehoejiFont/PehoejiFont.github.io">GitHub</a>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="doc-shell">
+  <aside class="sidebar" aria-label="文件導覽">
+    <div class="sidebar-group">
+      <div class="sidebar-heading">從這裡開始</div>
+      <ul>
+        <li><a href="./">首頁</a></li>
+        <li><a href="maintainers.html" aria-current="page">給字型維護者</a></li>
+        <li><a href="showcase.html">87 套 POJ 字型展示</a></li>
+        <li><a href="test.html">即時 POJ 測試台</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">核心原理</div>
+      <ul>
+        <li><a href="letters.html">Unicode 與編碼結構</a></li>
+        <li><a href="fonts.html">字型如何實作 POJ</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">字型目錄與資料</div>
+      <ul>
+        <li><a href="choose.html">24 款字型實測與樣張</a></li>
+        <li><a href="catalog.html">Google Fonts 普查與 Fork</a></li>
+      </ul>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-heading">實務指南</div>
+      <ul>
+        <li><a href="problems.html">疑難排解與跨平台差異</a></li>
+        <li><a href="makers.html">字型開發者實作指南</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="breadcrumb"><a href="./">首頁</a> › <span>給字型維護者</span></div>
+    <h1>關於我們的 pull request</h1>
+    <p class="lead">如果你是因為 PehoejiFont 送出的 pull request 來到這裡，謝謝你願意花時間看看。這一頁說明這份修改對你的字型做了什麼、為什麼要做、我們怎麼測試，以及我們能怎麼讓審查更容易。</p>
+
+    <div class="callout info">
+      <span class="callout-title">重點摘要</span>
+      <ul>
+        <li>這份修改讓你的字型能用 <span class="poj">Pe̍h-ōe-jī</span>（白話字，POJ）書寫台語。白話字自 1865 年起就在台灣使用。</li>
+        <li><strong>新增</strong>最多四個字元、32 到 41 個字符，以及 <code>ccmp</code>、<code>mark</code>、<code>mkmk</code> 中的規則。</li>
+        <li><strong>不更動</strong>既有字母、字寬、字距調整、垂直度量、字型名稱和版本號。</li>
+        <li>每套字型都在 NFC 和 NFD 兩種形式下通過我們的 26 項白話字排版測試，並附有可以直接用眼睛檢查的樣張。</li>
+        <li>如果你希望修改改在原始檔裡進行，或想調整任何地方，請在 pull request 裡告訴我們。</li>
+      </ul>
+    </div>
+
+    <h2 id="what-is-poj">什麼是白話字？</h2>
+    <p><span class="poj">Pe̍h-ōe-jī</span>（白話字）是台語的羅馬字書寫系統，而台語是台灣多數人的語言。白話字自 1865 年傳入台灣，1885 年印出台灣第一份報紙，累積出版近千冊醫護、教育與文學書刊，今天仍每天被教會、作家、辭典和語言老師使用。</p>
+    <p>第一次接觸白話字的讀者，可以先看<a href="./#history">首頁</a>上的簡短歷史介紹。</p>
+
+    <h2 id="why">為什麼你的字型需要修改</h2>
+    <p>白話字大部分是一般的拉丁字母加上常見的調號（尖音、重音、揚抑、長音、短音符號），另外還需要三個大多數拉丁字型沒有的字元：</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>字元</th><th>編碼</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td class="poj big">o͘</td><td><code>U+0358</code> 右上組合點</td><td>代表 <span class="poj">o͘</span> 這個母音，和一般的 <span class="poj">o</span> 不同。它要和聲調符號疊在一起：<span class="poj">ó͘ ō͘ ô͘</span>。</td></tr>
+        <tr><td class="poj big">a̍</td><td><code>U+030D</code> 上方組合直線</td><td>第 8 聲，可以加在任何母音和成音節的 <span class="poj">m</span>、<span class="poj">ng</span> 上。加在 <span class="poj">i</span> 上時要先拿掉原本的點。</td></tr>
+        <tr><td class="poj big">iⁿ</td><td><code>U+207F</code> 上標 n，全大寫時用 <code>U+1D3A</code> ᴺ</td><td>鼻化母音，例如 <span class="poj">thiⁿ</span>（天）。</td></tr>
+      </tbody>
+    </table></div>
+    <p>只有把字元對應進字型還不夠。沒有錨點的話，文字排版引擎只能猜符號該放哪裡，而每種引擎猜得都不一樣：</p>
+    <div class="examples">
+      <div class="ex good">
+        <div class="label"><span class="tag good">正確</span><b>源樣明體</b>：完整支援白話字</div>
+        <img src="../assets/img/sample-genyo.svg" alt="O͘-á hō͘ chia̍h thiⁿ n̂g 在源樣明體中正確顯示">
+      </div>
+      <div class="ex bad">
+        <div class="label"><span class="tag bad">點的位置錯誤</span><b>Arial</b>：有 <code>mark</code> 表，但沒有 <code>U+0358</code> 的錨點</div>
+        <img src="../assets/img/sample-arial.svg" alt="同樣的詞在 Arial 中：hō͘ 的點跑到右邊很遠">
+      </div>
+      <div class="ex bad">
+        <div class="label"><span class="tag bad">缺字</span><b>EB Garamond</b>：完全沒有 <code>U+0358</code></div>
+        <img src="../assets/img/sample-ebgaramond.svg" alt="同樣的詞在 EB Garamond 中：點變成空白方框">
+      </div>
+    </div>
+    <p>在 1,471 個採開放授權、原始碼放在 GitHub 的 Google Fonts 字型家族中，有 1,393 個至少缺少其中一個字元。這也是為什麼我們選擇向這麼多專案送出 pull request，而不是要讀者改用別的字型。</p>
+
+    <h2 id="changes">pull request 改了什麼</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>範圍</th><th>修改內容</th></tr></thead>
+      <tbody>
+        <tr><td><code>cmap</code></td><td>補上你的字型缺少的 <code>U+0358</code>、<code>U+030D</code>、<code>U+207F</code>、<code>U+1D3A</code>。少數字型原本缺 <span class="poj">Ō ō Ŏ ŏ Ő ő</span>（<code>U+014C</code>–<code>U+0151</code>），也會一併補上。</td></tr>
+        <tr><td>字符</td><td>新增 32 到 41 個字符，例如 <code>o_uni0358</code>、<code>omacron_uni0358</code>、<code>a_uni030D</code>、<code>i_uni030D</code>（無點）及其大寫。它們由你字型本身的 <span class="poj">o</span>、調號和點組成，所以筆畫粗細和收筆都和你的設計一致。</td></tr>
+        <tr><td class="nowrap"><code>GSUB ccmp</code></td><td>不論文字是預組（NFC）、拆開（NFD）或符號順序相反，都把每個白話字音節組成單一字符。規則放在無法關閉的 <code>ccmp</code>，所以加了字距之後仍然有效。</td></tr>
+        <tr><td class="nowrap"><code>GPOS mark</code><br><code>mkmk</code></td><td>為沒有現成組合字符的字母加上錨點，放置右上點和直線，並讓它們能和其他符號疊放。</td></tr>
+        <tr><td><code>GDEF</code></td><td>把新的符號標為 mark，新的字符標為 base。</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="unchanged">不會更動的部分</h3>
+    <ul>
+      <li>所有既有字符的輪廓和字寬。</li>
+      <li>字距調整、垂直度量、hinting 設定、字型名稱、版本字串和授權文字。</li>
+      <li>上面列出以外的任何 OpenType 功能。</li>
+    </ul>
+    <div class="callout warn">
+      <span class="callout-title">唯一的例外</span>
+      <p>少數字型原本就有 <code>ⁿ</code>、<code>U+0358</code> 或 <code>U+030D</code>，但畫法或間距會讓白話字破版，例如 ⁿ 的大小是為註腳設計的。這些字型裡我們重畫了該字符，pull request 的說明會列出每一個被動到的既有字符。</p>
+    </div>
+
+    <h2 id="testing">我們怎麼測試</h2>
+    <ol>
+      <li><strong>排版測試。</strong>用 HarfBuzz 排 26 個白話字測試音節，包括帶各種聲調的 <span class="poj">o͘</span>、母音以及成音節 <span class="poj">m̍</span>、<span class="poj">n̍g</span> 上的第 8 聲直線、大寫字母和 <span class="poj">ⁿ</span>，NFC 和 NFD 兩種形式都要測。兩種形式必須產生相同的字符和位置，不能缺字、不能有多餘的符號。所有送出的字型都通過全部 26 項。</li>
+      <li><strong>視覺樣張。</strong>我們把每個字母、每個大寫字母，以及含雙連字號和標點的完整句子都排出來，用眼睛檢查間距和碰撞。</li>
+      <li><strong>其他引擎。</strong>因為音節在 <code>ccmp</code> 裡就組成單一字符，結果不依賴排版引擎的備援定位，而 HarfBuzz、macOS CoreText 和 Windows DirectWrite 的備援定位各不相同。</li>
+    </ol>
+    <figure class="specimen-fig">
+      <img src="../docs/img/first10/Alice-Regular.png" alt="Alice 的白話字樣張：每個母音與聲調、大寫、鼻音與完整句子，分 NFC 與 NFD 兩行" loading="lazy">
+      <figcaption>我們最早修好的字型之一 <strong>Alice</strong> 的樣張。NFC 和 NFD 兩行必須完全一致。每套字型的樣張都在<a href="showcase.html">展示頁</a>上。</figcaption>
+    </figure>
+    <p>你也可以自己試：從<a href="showcase.html">展示頁</a>下載字型，或把任何白話字貼到<a href="test.html">測試台</a>。</p>
+
+    <h2 id="license">授權</h2>
+    <p>我們只對採用 SIL Open Font License 1.1 或 Apache 2.0、且沒有保留字型名稱（Reserved Font Name）的字型送出 pull request。我們的貢獻以你字型現有的授權提供。合併之後，你的字型保有原本的名稱、作者和授權。除非你希望列出我們，否則不會在版權聲明中加入任何內容。</p>
+
+    <h2 id="sources">如果你從原始檔建置</h2>
+    <p>我們大部分的 pull request 是更新儲存庫裡已編譯的字型檔，因為 Google Fonts 和多數使用者下載的就是這些檔案。我們知道很多專案是從 <code>.glyphs</code>、<code>.ufo</code> 或 <code>.designspace</code> 建置字型，只改編譯檔的話，下一次建置就會被覆蓋。如果你的專案是這樣，以下任何方式我們都可以配合：</p>
+    <ul>
+      <li>在 pull request 裡告訴我們，我們會把修改移植到你的原始檔。</li>
+      <li>從我們的<a href="makers.html">字型開發者指南</a>取得字符清單和功能程式碼，用你自己的方式加入。</li>
+      <li>關閉 pull request，把它留作一個功能需求。我們完全理解。</li>
+    </ul>
+
+    <h2 id="why-it-matters">為什麼這很重要</h2>
+    <p>台語讀者用的是網站、App 或文件剛好附帶的字型。當這些字型畫不好白話字，寫作者只好改用 <span class="poj">o·</span>、<span class="poj">ơ</span> 或 <span class="poj">oo</span> 等替代寫法，文字也變得更難搜尋、複製和閱讀。每一套在上游修好的字型，都能讓所有使用它的網站和讀者正確顯示白話字，而且不需要任何人知道這個專案。</p>
+    <p>從 2020 年起就有人在 <a href="https://github.com/googlefonts/glyphsets/issues/5">googlefonts/glyphsets#5</a> 請求把這些字元加入 Google Fonts 的拉丁字符集。在那之前，字型只能一次一個 pull request 地加上白話字。</p>
+
+    <h2 id="contact">有問題嗎</h2>
+    <p>請直接在 pull request 裡回覆，或到 <a href="https://github.com/PehoejiFont/PehoejiFont.github.io/issues">PehoejiFont/PehoejiFont.github.io</a> 開 issue。我們很樂意調整符號的設計、改變修改的提交方式，或更詳細地說明本頁的任何內容。</p>
+
+    <nav class="doc-pager" aria-label="分頁導覽">
+      <a class="pager-link prev" href="./">
+        <span class="pager-dir">← 上一頁</span>
+        <span class="pager-title">首頁</span>
+      </a>
+      <a class="pager-link next" href="test.html">
+        <span class="pager-dir">下一頁 →</span>
+        <span class="pager-title">即時 POJ 測試台</span>
+      </a>
+    </nav>
+
+    <footer class="doc-footer">
+      PehoejiFont 專案 · 內文字型為 But Ko 的<a href="https://github.com/ButTaiwan/genyo-font">源樣明體 GenYo Min</a>（<a href="../assets/fonts/GenYo-OFL.txt">SIL Open Font License</a>）· <a href="https://github.com/PehoejiFont/PehoejiFont.github.io">GitHub 原始碼</a>
+    </footer>
+  </main>
+
+  <aside class="toc" aria-label="本頁目錄">
+    <div class="toc-title">本頁目錄</div>
+    <ul id="toc-list"></ul>
+  </aside>
+</div>
+
+<script src="../assets/docs.js"></script>
+</body>
+</html>

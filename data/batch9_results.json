@@ -99,7 +99,7 @@
     },
     {
       "repo": "morisawa-biz-ud-gothic",
-      "family": "BIZ UDPGothic",
+      "family": "BIZ UDGothic",
       "category": "Sans Serif",
       "designer": "Type Bank Co., Morisawa Inc.",
       "ttf_name": "BIZUDGothic-Regular.ttf",
@@ -111,7 +111,7 @@
     },
     {
       "repo": "morisawa-biz-ud-mincho",
-      "family": "BIZ UDPMincho",
+      "family": "BIZ UDMincho",
       "category": "Serif",
       "designer": "Type Bank Co., Morisawa Inc.",
       "ttf_name": "BIZUDMincho-Regular.ttf",

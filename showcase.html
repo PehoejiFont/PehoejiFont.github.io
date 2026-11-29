@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>87 POJ Supported Fonts — PehoejiFont</title>
-<meta name="description" content="Interactive live display of the first 10 Google Fonts families upgraded with native Taiwanese Pe̍h-ōe-jī (POJ) support (Technique B + A).">
+<meta name="description" content="Interactive live display of 87 Google Fonts open-source families upgraded with native Taiwanese Pe̍h-ōe-jī (POJ) support.">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" hreflang="zh-Hant-TW" href="zh-tw/showcase.html">
 <style>
@@ -140,6 +140,34 @@
   @media (max-width: 360px) {
     .brand > span:nth-child(2) { display: none; }
   }
+  .showcase-section {
+    margin-top: 28px;
+  }
+  .showcase-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+  }
+  .showcase-section-header h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--ink);
+  }
+  .showcase-section-desc {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .font-badge.poj-only {
+    background: var(--surface-alt);
+    color: var(--muted);
+    border-color: var(--line);
+  }
 </style>
 </head>
 <body>
@@ -168,11 +196,12 @@
 <div class="doc-shell">
   <aside class="sidebar" aria-label="Documentation navigation">
     <div class="sidebar-group">
-      <div class="sidebar-heading">Getting Started</div>
+      <div class="sidebar-heading">Start here</div>
       <ul>
-        <li><a href="./">Overview</a></li>
-        <li><a href="test.html">Live POJ Test Bench</a></li>
+        <li><a href="./">Home</a></li>
+        <li><a href="maintainers.html">For font maintainers</a></li>
         <li><a href="showcase.html" aria-current="page">87 POJ Fonts Showcase</a></li>
+        <li><a href="test.html">Live POJ Test Bench</a></li>
       </ul>
     </div>
     <div class="sidebar-group">
@@ -199,7 +228,7 @@
   </aside>
 
   <main class="doc-main">
-    <div class="breadcrumb"><a href="./">Docs</a> › <span>Getting Started</span> › <span>87 POJ Fonts Showcase</span></div>
+    <div class="breadcrumb"><a href="./">Home</a> › <span>Start here</span> › <span>87 POJ Fonts Showcase</span></div>
     <h1>87 Open-Source Fonts Upgraded with POJ</h1>
     <p class="lead">Here are 87 Google Fonts open-source families upgraded across 9 batches with native Taiwanese Pe̍h-ōe-jī (POJ) support. Each font implements the project's recommended <strong>Technique B + A</strong> (robust <code>ccmp</code> ligatures + GPOS <code>mark</code> anchors) and has been 100% verified across all 26 POJ test clusters in both NFC and NFD.</p>
 
@@ -210,6 +239,7 @@
           <button class="btn" type="button" onclick="setSample('Pe̍h-ōe-jī sī Tâi-oân-ōe siāng chē lâng sú-iōng ê Lô-má-jī.')">Proverb</button>
           <button class="btn" type="button" onclick="setSample('Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!')">Dialogue</button>
           <button class="btn" type="button" onclick="setSample('o͘ ó͘ ò͘ ô͘ ō͘ ŏ͘ ő͘ o̍͘ O͘ Ó͘ Ò͘ Ô͘ Ō͘ Ŏ͘ Ő͘ O̍͘ | a̍ e̍ i̍ o̍ u̍ m̍ n̍g A̍ I̍ M̍ N̍g | ḿ m̀ m̂ m̄ ǹ n̂ n̄ | iⁿ sⁿ Sⁿ o͘ⁿ o͘h i̋')">POJ Clusters</button>
+          <button class="btn" type="button" onclick="setSample('台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！')">Han-Lo (漢羅)</button>
         </div>
       </div>
       <input type="text" id="showcase-text-input" class="showcase-input" value="Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!">
@@ -219,16 +249,24 @@
       </div>
     </div>
 
-    <div class="showcase-grid">
 
-      <!-- 1. Alata -->
-      <div class="font-card">
+    <section class="showcase-section" data-group="poj-only" id="section-poj-only">
+      <div class="showcase-section-header">
+        <div>
+          <h2>POJ Only — 87 Fonts</h2>
+          <p class="showcase-section-desc">All fonts are listed for POJ coverage only; none include Taiwan-standard Hanji. BIZ UDGothic / BIZ UDMincho contain Japanese kanji (JIS forms), which are not counted as Hanji. For Han-Lo text, put a POJ font first in a CSS <code>font-family</code> stack ahead of a Traditional Chinese font.</p>
+        </div>
+      </div>
+      <div class="showcase-grid">
+
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alata</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Sorkin Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -254,14 +292,14 @@
         </div>
       </div>
 
-      <!-- 2. Alatsi -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alatsi</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Sorkin Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -287,14 +325,14 @@
         </div>
       </div>
 
-      <!-- 3. Alice -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alice</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Cyreal</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -320,14 +358,14 @@
         </div>
       </div>
 
-      <!-- 4. Aboreto -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Aboreto</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Domi Janka</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -353,14 +391,14 @@
         </div>
       </div>
 
-      <!-- 5. Afacad -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Afacad</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Dicotype</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -386,14 +424,14 @@
         </div>
       </div>
 
-      <!-- 6. Amatic SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Amatic SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vernon Adams</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -419,14 +457,14 @@
         </div>
       </div>
 
-      <!-- 7. Andada Pro -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Andada Pro</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Huerta Tipográfica</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -452,14 +490,14 @@
         </div>
       </div>
 
-      <!-- 8. Alan Sans -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alan Sans</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Alan</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -485,14 +523,14 @@
         </div>
       </div>
 
-      <!-- 9. Baskervville -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Baskervville</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by ANRT</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -518,14 +556,14 @@
         </div>
       </div>
 
-      <!-- 10. Anta -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anta</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Typedesigners</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -551,14 +589,14 @@
         </div>
       </div>
 
-      <!-- 11. Aleo -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Aleo</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Alessio Laiso</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -584,14 +622,14 @@
         </div>
       </div>
 
-      <!-- 12. Alex Brush -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alex Brush</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by TypeSETit</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -617,14 +655,14 @@
         </div>
       </div>
 
-      <!-- 13. Archivo -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Archivo</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Omnibus-Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -650,14 +688,14 @@
         </div>
       </div>
 
-      <!-- 14. Archivo Black -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Archivo Black</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Omnibus-Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -683,14 +721,14 @@
         </div>
       </div>
 
-      <!-- 15. Atkinson Hyperlegible -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Atkinson Hyperlegible</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Braille Institute</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -716,14 +754,14 @@
         </div>
       </div>
 
-      <!-- 16. Bad Script -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bad Script</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Roman Shchyukin</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -749,14 +787,14 @@
         </div>
       </div>
 
-      <!-- 17. Bangers -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bangers</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vernon Adams</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -782,14 +820,14 @@
         </div>
       </div>
 
-      <!-- 18. Barlow -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Barlow</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Jeremy Tribby</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -815,14 +853,14 @@
         </div>
       </div>
 
-      <!-- 19. BioRhyme -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">BioRhyme</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Aoife Mooney</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -848,14 +886,14 @@
         </div>
       </div>
 
-      <!-- 20. Bricolage Grotesque -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bricolage Grotesque</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Mathieu Triay</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -881,14 +919,14 @@
         </div>
       </div>
 
-      <!-- 21. ADLaM Display -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">ADLaM Display</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Mark Jamra, Neil Patel, Andrew Footit</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -914,14 +952,14 @@
         </div>
       </div>
 
-      <!-- 22. Akaya Kanadaka -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akaya Kanadaka</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vaishnavi Murthy, Juan Luis Blanco</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -947,14 +985,14 @@
         </div>
       </div>
 
-      <!-- 23. Akaya Telivigala -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akaya Telivigala</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vaishnavi Murthy, Juan Luis Blanco</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -980,14 +1018,14 @@
         </div>
       </div>
 
-      <!-- 24. Alyamama -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alyamama</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Yazeed Omar</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1013,14 +1051,14 @@
         </div>
       </div>
 
-      <!-- 25. Alegreya Sans SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alegreya Sans SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Juan Pablo del Peral, HT Fonts</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1046,14 +1084,14 @@
         </div>
       </div>
 
-      <!-- 26. Alexandria -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alexandria</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Mohamed Gaber, Julieta Ulanovsky</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1079,14 +1117,14 @@
         </div>
       </div>
 
-      <!-- 27. Alien Block -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alien Block</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Kensuke Uchida</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1112,14 +1150,14 @@
         </div>
       </div>
 
-      <!-- 28. Amarna -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Amarna</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Ishtār van Looy</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1145,14 +1183,14 @@
         </div>
       </div>
 
-      <!-- 29. Amita -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Amita</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Eduardo Tunni, Brian Bonislawsky</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1178,14 +1216,14 @@
         </div>
       </div>
 
-      <!-- 30. Anton SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anton SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vernon Adams</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1211,14 +1249,14 @@
         </div>
       </div>
 
-      <!-- 31. Anybody -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anybody</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Tyler Finck</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1244,14 +1282,14 @@
         </div>
       </div>
 
-      <!-- 32. Archivo Narrow -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Archivo Narrow</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Omnibus-Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1277,14 +1315,14 @@
         </div>
       </div>
 
-      <!-- 33. Arima -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Arima</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Natanael Gama, Joana Correia, Rosalie Wagner</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1310,14 +1348,14 @@
         </div>
       </div>
 
-      <!-- 34. Arsenal SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Arsenal SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Andrij Shevchenko</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1343,14 +1381,14 @@
         </div>
       </div>
 
-      <!-- 35. Asap Condensed -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Asap Condensed</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Omnibus-Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1376,14 +1414,14 @@
         </div>
       </div>
 
-      <!-- 36. Asset -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Asset</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Riccardo De Franceschi, Eben Sorkin</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1409,14 +1447,14 @@
         </div>
       </div>
 
-      <!-- 37. Azeret Mono -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Azeret Mono</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Displaay, Martin Vácha</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Monospace</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1442,14 +1480,14 @@
         </div>
       </div>
 
-      <!-- 38. Badeen Display -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Badeen Display</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Hani Alasadi</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1475,14 +1513,14 @@
         </div>
       </div>
 
-      <!-- 39. Bahianita -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bahianita</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Omnibus-Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1508,14 +1546,14 @@
         </div>
       </div>
 
-      <!-- 40. Bai Jamjuree -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bai Jamjuree</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Cadson Demak</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1541,14 +1579,14 @@
         </div>
       </div>
 
-      <!-- 41. Ballet -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Ballet</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Omnibus-Type, Maximiliano Sproviero</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1574,14 +1612,14 @@
         </div>
       </div>
 
-      <!-- 42. Be Vietnam Pro -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Be Vietnam Pro</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Lâm Bảo, Tony Le, ViệtAnh Nguyễn</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1607,14 +1645,14 @@
         </div>
       </div>
 
-      <!-- 43. Bellota Text -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bellota Text</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Kemie Guaida</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1640,14 +1678,14 @@
         </div>
       </div>
 
-      <!-- 44. Besley -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Besley</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Owen Earl</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1673,14 +1711,14 @@
         </div>
       </div>
 
-      <!-- 45. Bevan -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bevan</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vernon Adams</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1706,14 +1744,14 @@
         </div>
       </div>
 
-      <!-- 46. Black Ops One -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Black Ops One</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by James Grieshaber, Eben Sorkin</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1739,14 +1777,14 @@
         </div>
       </div>
 
-      <!-- 47. Blaka Ink -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Blaka Ink</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Mohamed Gaber</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1772,14 +1810,14 @@
         </div>
       </div>
 
-      <!-- 48. Bodoni Moda SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bodoni Moda SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Owen Earl</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1805,14 +1843,14 @@
         </div>
       </div>
 
-      <!-- 49. Bona Nova SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bona Nova SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Capitalics, Mateusz Machalski, Andrzej Heidrich</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1838,14 +1876,14 @@
         </div>
       </div>
 
-      <!-- 50. Brawler -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Brawler</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Cyreal</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1871,14 +1909,14 @@
         </div>
       </div>
 
-      <!-- 51. Brygada 1918 -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Brygada 1918</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Capitalics, Mateusz Machalski, Borys Kosmynka, Ania Wieluńska, Przemysław Hoffer</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1904,14 +1942,14 @@
         </div>
       </div>
 
-      <!-- 52. Cabin Condensed -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Cabin Condensed</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Impallari Type</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1937,14 +1975,14 @@
         </div>
       </div>
 
-      <!-- 53. Calistoga -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Calistoga</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Yvonne Schüttler, Sorkin Type, Eben Sorkin</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -1970,14 +2008,14 @@
         </div>
       </div>
 
-      <!-- 54. Capriola -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Capriola</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Viktoriya Grabowska</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2003,14 +2041,14 @@
         </div>
       </div>
 
-      <!-- 55. Akshar -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akshar</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Tall Chai</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2036,14 +2074,14 @@
         </div>
       </div>
 
-      <!-- 56. Akt -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Akt</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Dmitry Grenev</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2069,14 +2107,14 @@
         </div>
       </div>
 
-      <!-- 57. Allison -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Allison</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2102,14 +2140,14 @@
         </div>
       </div>
 
-      <!-- 58. Allura -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Allura</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2135,14 +2173,14 @@
         </div>
       </div>
 
-      <!-- 59. Alumni Sans SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2168,14 +2206,14 @@
         </div>
       </div>
 
-      <!-- 60. Alumni Sans Collegiate One SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans Collegiate One SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2201,14 +2239,14 @@
         </div>
       </div>
 
-      <!-- 61. Alumni Sans Inline One -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans Inline One</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2234,14 +2272,14 @@
         </div>
       </div>
 
-      <!-- 62. Alumni Sans Pinstripe -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Alumni Sans Pinstripe</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2267,14 +2305,14 @@
         </div>
       </div>
 
-      <!-- 63. Anaheim -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Anaheim</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vernon Adams</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2300,14 +2338,14 @@
         </div>
       </div>
 
-      <!-- 64. Antonio -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Antonio</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Vernon Adams</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2333,14 +2371,14 @@
         </div>
       </div>
 
-      <!-- 65. AR One Sans -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">AR One Sans</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Niteesh Yadav</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2366,14 +2404,14 @@
         </div>
       </div>
 
-      <!-- 66. Are You Serious -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Are You Serious</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2399,14 +2437,14 @@
         </div>
       </div>
 
-      <!-- 67. Arizonia -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Arizonia</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2432,14 +2470,14 @@
         </div>
       </div>
 
-      <!-- 68. Asimovian -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Asimovian</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Carolina Short</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2465,14 +2503,14 @@
         </div>
       </div>
 
-      <!-- 69. Atkinson Hyperlegible Next -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Atkinson Hyperlegible Next</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Sweden</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2498,14 +2536,14 @@
         </div>
       </div>
 
-      <!-- 70. Atkinson Hyperlegible Mono -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Atkinson Hyperlegible Mono</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Braille Institute, Applied Design Works, Elliott Scott, Megan Eiswerth, Letters From Sweden</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2531,14 +2569,14 @@
         </div>
       </div>
 
-      <!-- 71. Average -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Average</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Eduardo Tunni</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2564,14 +2602,14 @@
         </div>
       </div>
 
-      <!-- 72. Babylonica -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Babylonica</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2597,14 +2635,14 @@
         </div>
       </div>
 
-      <!-- 73. Beau Rivage -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Beau Rivage</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2630,14 +2668,14 @@
         </div>
       </div>
 
-      <!-- 74. Big Shoulders Text SC -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Big Shoulders Text SC</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Patric King</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2663,14 +2701,14 @@
         </div>
       </div>
 
-      <!-- 75. Bilbo -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bilbo</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2696,14 +2734,14 @@
         </div>
       </div>
 
-      <!-- 76. Birthstone -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Birthstone</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2729,14 +2767,14 @@
         </div>
       </div>
 
-      <!-- 77. Birthstone Bounce -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Birthstone Bounce</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2762,14 +2800,14 @@
         </div>
       </div>
 
-      <!-- 78. Boldonse -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Boldonse</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Universitype</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2795,14 +2833,14 @@
         </div>
       </div>
 
-      <!-- 79. Bonheur Royale -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Bonheur Royale</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2828,14 +2866,14 @@
         </div>
       </div>
 
-      <!-- 80. Buenard -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Buenard</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Gustavo Ibarra</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2861,14 +2899,14 @@
         </div>
       </div>
 
-      <!-- 81. Caacupe One -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Caacupe One</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Magdalena Alonso Rebollo</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Display</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2894,14 +2932,14 @@
         </div>
       </div>
 
-      <!-- 82. Caladea -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Caladea</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by HT Fonts, Carolina Giovagnoli, Andrés Torresi</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2927,14 +2965,14 @@
         </div>
       </div>
 
-      <!-- 83. Caramel -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Caramel</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2960,14 +2998,14 @@
         </div>
       </div>
 
-      <!-- 84. Carattere -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Carattere</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Robert Leuschke</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Handwriting</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -2993,14 +3031,14 @@
         </div>
       </div>
 
-      <!-- 85. Cal Sans -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
             <span class="font-title">Cal Sans</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Mark Davis, Cal.com Inc.</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
@@ -3026,26 +3064,27 @@
         </div>
       </div>
 
-      <!-- 86. BIZ UDPGothic -->
-      <div class="font-card">
+
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
-            <span class="font-title">BIZ UDPGothic</span>
+            <span class="font-title">BIZ UDGothic</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Type Bank Co., Morisawa Inc.</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Sans Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
           </div>
         </div>
-        <div class="font-preview" id="prev-biz-udpgothic" style="font-family:'BIZ UDPGothic POJ', sans-serif; font-size:30px;">
+        <div class="font-preview" id="prev-biz-udgothic" style="font-family:'BIZ UDGothic POJ', sans-serif; font-size:30px;">
           Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">View HarfBuzz Outline Specimen (NFC vs NFD)</summary>
           <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
-            <img loading="lazy" src="assets/img/batch9/BIZUDGothic-Regular.png" alt="HarfBuzz specimen for BIZ UDPGothic" style="max-width: 100%; height: auto; display: block;">
+            <img loading="lazy" src="assets/img/batch9/BIZUDGothic-Regular.png" alt="HarfBuzz specimen for BIZ UDGothic" style="max-width: 100%; height: auto; display: block;">
           </div>
           <a class="specimen-link" href="assets/img/batch9/BIZUDGothic-Regular.png" target="_blank" rel="noopener">Open full-size specimen</a>
         </details>
@@ -3059,26 +3098,26 @@
         </div>
       </div>
 
-      <!-- 87. BIZ UDPMincho -->
-      <div class="font-card">
+      <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
-            <span class="font-title">BIZ UDPMincho</span>
+            <span class="font-title">BIZ UDMincho</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Type Bank Co., Morisawa Inc.</span>
           </div>
           <div class="font-badges">
+            <span class="font-badge poj-only">POJ Only</span>
             <span class="font-badge">Serif</span>
             <span class="font-badge">SIL OFL 1.1</span>
             <span class="font-badge success">✓ 26/26 Clusters OK</span>
           </div>
         </div>
-        <div class="font-preview" id="prev-biz-udpmincho" style="font-family:'BIZ UDPMincho POJ', sans-serif; font-size:30px;">
+        <div class="font-preview" id="prev-biz-udmincho" style="font-family:'BIZ UDMincho POJ', sans-serif; font-size:30px;">
           Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">View HarfBuzz Outline Specimen (NFC vs NFD)</summary>
           <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
-            <img loading="lazy" src="assets/img/batch9/BIZUDMincho-Regular.png" alt="HarfBuzz specimen for BIZ UDPMincho" style="max-width: 100%; height: auto; display: block;">
+            <img loading="lazy" src="assets/img/batch9/BIZUDMincho-Regular.png" alt="HarfBuzz specimen for BIZ UDMincho" style="max-width: 100%; height: auto; display: block;">
           </div>
           <a class="specimen-link" href="assets/img/batch9/BIZUDMincho-Regular.png" target="_blank" rel="noopener">Open full-size specimen</a>
         </details>
@@ -3092,7 +3131,8 @@
         </div>
       </div>
 
-    </div>
+      </div>
+    </section>
 
     <nav class="doc-pager" aria-label="Pagination">
       <a class="pager-link prev" href="test.html"><span class="pager-dir">← Previous</span><span class="pager-title">Live POJ Test Bench</span></a>
@@ -3143,6 +3183,7 @@
   textInput.addEventListener('input', updatePreviews);
   sizeSlider.addEventListener('input', updateSize);
   spacingToggle.addEventListener('change', updateSpacing);
+
 </script>
 </body>
 </html>
