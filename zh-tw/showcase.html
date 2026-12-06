@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>87 套支援 POJ 的開源字型展示 — PehoejiFont</title>
+<title>14 套漢羅＋87 套純 POJ 開源字型展示 — PehoejiFont</title>
 <meta name="description" content="87 套完成台語白話字（POJ）原生支援升級的 Google Fonts 開源字型家族互動展示頁。">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="alternate" hreflang="en" href="../showcase.html">
@@ -168,6 +168,23 @@
     color: var(--muted);
     border-color: var(--line);
   }
+  /* HANLO-FONT-FACES-START */
+  @font-face { font-family: 'Chiron GoRound TC POJ'; src: url('../assets/fonts/hanlo/ChironGoRoundTC-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'LXGW Marker Gothic POJ'; src: url('../assets/fonts/hanlo/LXGWMarkerGothic-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Noto Sans TC POJ'; src: url('../assets/fonts/hanlo/NotoSansTC-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Noto Serif TC POJ'; src: url('../assets/fonts/hanlo/NotoSerifTC-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'UoqMunThenKhung POJ'; src: url('../assets/fonts/hanlo/UoqMunThenKhung-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Cactus Classical Serif POJ'; src: url('../assets/fonts/hanlo/CactusClassicalSerif-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Chiron Hei HK POJ'; src: url('../assets/fonts/hanlo/ChironHeiHK-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Chiron Sung HK POJ'; src: url('../assets/fonts/hanlo/ChironSungHK-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Chocolate Classical Sans POJ'; src: url('../assets/fonts/hanlo/ChocolateClassicalSans-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'LXGW WenKai TC POJ'; src: url('../assets/fonts/hanlo/LXGWWenKaiTC-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'LXGW WenKai Mono TC POJ'; src: url('../assets/fonts/hanlo/LXGWWenKaiMonoTC-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Huninn POJ'; src: url('../assets/fonts/hanlo/Huninn-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'Iansui POJ'; src: url('../assets/fonts/hanlo/Iansui-Regular.woff2') format('woff2'); font-display: swap; }
+  @font-face { font-family: 'WDXL Lubrifont TC POJ'; src: url('../assets/fonts/hanlo/WDXLLubrifontTC-Regular.woff2') format('woff2'); font-display: swap; }
+  .font-badge.hanlo { background: var(--good-soft); color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, transparent); font-weight: 700; }
+  /* HANLO-FONT-FACES-END */
 </style>
 </head>
 <body>
@@ -200,7 +217,7 @@
       <ul>
         <li><a href="./">首頁</a></li>
         <li><a href="maintainers.html">給字型維護者</a></li>
-        <li><a href="showcase.html" aria-current="page">87 套 POJ 字型展示</a></li>
+        <li><a href="showcase.html" aria-current="page">101 套漢羅與 POJ 字型</a></li>
         <li><a href="test.html">即時 POJ 測試台</a></li>
       </ul>
     </div>
@@ -228,13 +245,13 @@
   </aside>
 
   <main class="doc-main">
-    <div class="breadcrumb"><a href="./">首頁</a> › <span>快速開始</span> › <span>87 套 POJ 字型展示</span></div>
-    <h1>87 套升級支援白話字（POJ）的開源字型</h1>
-    <p class="lead">此頁面為本專案完成台語白話字（POJ）原生支援升級的87 套 Google Fonts 開源字型家族（共 9 批完成）。每套字型均嚴格依照本專案推薦的<strong>方式 B + A</strong>（<code>ccmp</code> 連字字形 + GPOS <code>mark</code> 錨點防護網）構建，並在 HarfBuzz 引擎下 100% 通過全套 26 組 POJ 壓力測試音節（包含 NFC 與 NFD）。</p>
+    <div class="breadcrumb"><a href="./">首頁</a> › <span>快速開始</span> › <span>101 套漢羅與 POJ 字型</span></div>
+    <h1>14 套漢羅（zh-tw）＋87 套純 POJ 開源字型</h1>
+    <p class="lead">本展示頁分為兩條建置軌道：<strong>14 套漢羅（<code>zh-tw</code> 繁體中文＋POJ）</strong>字型與 <strong>87 套純白話字（POJ Only）</strong>字型，共 <strong>101 套</strong>開源字型。每套字型皆採 <strong>方式 B + A</strong>（<code>ccmp</code> 連字＋GPOS <code>mark</code> 錨點）建置並通過 HarfBuzz NFC／NFD 驗證。</p>
 
     <div class="showcase-controls">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">即時預覽文字（87 套字型同步渲染）：</label>
+        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">即時預覽文字（101 套字型同步渲染）：</label>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn" type="button" onclick="setSample('Pe̍h-ōe-jī sī Tâi-oân-ōe siāng chē lâng sú-iōng ê Lô-má-jī.')">台語格言</button>
           <button class="btn" type="button" onclick="setSample('Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!')">對話例句</button>
@@ -247,8 +264,489 @@
         <label>字體大小：<input type="range" id="size-slider" min="18" max="52" value="30"> <span id="size-label">30px</span></label>
         <label><input type="checkbox" id="spacing-toggle"> 開啟 <code>letter-spacing: 0.12em</code>（驗證停用 <code>liga</code> 下 <code>ccmp</code> 的穩定度）</label>
       </div>
+      <div class="showcase-toolbar" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);">
+        <strong style="color:var(--ink);">篩選軌道：</strong>
+        <button class="btn primary" type="button" data-track-filter="all" onclick="filterTrack('all', this)">全部（101）</button>
+        <button class="btn" type="button" data-track-filter="hanlo" onclick="filterTrack('hanlo', this)">漢羅 zh-tw（14）</button>
+        <button class="btn" type="button" data-track-filter="poj-only" onclick="filterTrack('poj-only', this)">純 POJ（87）</button>
+      </div>
     </div>
 
+
+    <!-- HANLO-SECTION-START -->
+    <section class="showcase-section" data-group="hanlo" id="section-hanlo">
+      <div class="showcase-section-header">
+        <div>
+          <h2>漢羅（zh-tw）— 14 套</h2>
+          <p class="showcase-section-desc">支援台灣繁體中文（<code>zh-tw</code>）與台語白話字（POJ）的漢羅混排字型（已略過注音 IVS 字型）。包含 5 套全新補完 POJ、6 套修復塑形缺陷，以及 3 套上游已完整支援 POJ 的字型。網頁預覽採用輕量漢羅 WOFF2 子集，完整 CJK＋POJ TTF 託管於各 <code>PehoejiFont</code> Fork 儲存庫。</p>
+        </div>
+      </div>
+      <div class="showcase-grid">
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Chiron GoRound TC</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：Chiron Fonts</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">全新補完 POJ</span>
+            <span class="font-badge">無襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-chiron-goround-tc" style="font-family:'Chiron GoRound TC POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/ChironGoRoundTC-Regular.png" alt="Chiron GoRound TC HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/ChironGoRoundTC-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Rounded geometric Traditional Chinese sans upgraded with full Technique B + A POJ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/ChironGoRoundTC-Regular.woff2" download>預覽子集 WOFF2（139 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/chiron-go-round-tc/raw/release/fonts/poj/ChironGoRoundTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（27.6 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/chiron-go-round-tc" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">LXGW Marker Gothic</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：LXGW</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">全新補完 POJ</span>
+            <span class="font-badge">無襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-lxgw-marker-gothic" style="font-family:'LXGW Marker Gothic POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/LXGWMarkerGothic-Regular.png" alt="LXGW Marker Gothic HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/LXGWMarkerGothic-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Marker-style Traditional Chinese gothic upgraded with U+0358, ⁿ, ᴺ, and GPOS/ccmp POJ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/LXGWMarkerGothic-Regular.woff2" download>預覽子集 WOFF2（45 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/LxgwMarkerGothic/raw/main/fonts/poj/LXGWMarkerGothic-Regular.ttf" target="_blank" rel="noopener">完整 TTF（3.0 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/LxgwMarkerGothic" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Noto Sans TC</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：Google</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">全新補完 POJ</span>
+            <span class="font-badge">無襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-noto-sans-tc" style="font-family:'Noto Sans TC POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/NotoSansTC-Regular.png" alt="Noto Sans TC HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/NotoSansTC-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Standard Taiwan Traditional Chinese sans upgraded with full Technique B + A POJ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/NotoSansTC-Regular.woff2" download>預覽子集 WOFF2（84 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk/raw/main/fonts/poj/NotoSansTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（6.8 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Noto Serif TC</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：Google</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">全新補完 POJ</span>
+            <span class="font-badge">襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-noto-serif-tc" style="font-family:'Noto Serif TC POJ', serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/NotoSerifTC-Regular.png" alt="Noto Serif TC HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/NotoSerifTC-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Standard Taiwan Traditional Chinese Ming/serif upgraded with full Technique B + A POJ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/NotoSerifTC-Regular.woff2" download>預覽子集 WOFF2（119 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk/raw/main/fonts/poj/NotoSerifTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（9.5 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">UoqMunThenKhung</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：MoonlitOwen</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">全新補完 POJ</span>
+            <span class="font-badge">襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-uoqmunthenkhung" style="font-family:'UoqMunThenKhung POJ', serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/UoqMunThenKhung-Regular.png" alt="UoqMunThenKhung HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/UoqMunThenKhung-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Classical woodblock Traditional Chinese serif upgraded with full POJ &amp; GPOS mark tables</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/UoqMunThenKhung-Regular.woff2" download>預覽子集 WOFF2（161 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/ThenKhung/raw/main/fonts/poj/UoqMunThenKhung-Regular.ttf" target="_blank" rel="noopener">完整 TTF（4.7 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/ThenKhung" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Cactus Classical Serif</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：MoonlitOwen</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">修復 POJ 塑形</span>
+            <span class="font-badge">襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-cactus-classical-serif" style="font-family:'Cactus Classical Serif POJ', serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/CactusClassicalSerif-Regular.png" alt="Cactus Classical Serif HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/CactusClassicalSerif-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Classical Traditional Chinese serif repaired for o͘h/o͘ⁿ clearance and coastal ṳ/Ṳ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/CactusClassicalSerif-Regular.woff2" download>預覽子集 WOFF2（103 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/CactusSerif/raw/main/fonts/poj/CactusClassicalSerif-Regular.ttf" target="_blank" rel="noopener">完整 TTF（27.2 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/CactusSerif" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Chiron Hei HK</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：Chiron Fonts</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">修復 POJ 塑形</span>
+            <span class="font-badge">無襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-chiron-hei-hk" style="font-family:'Chiron Hei HK POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/ChironHeiHK-Regular.png" alt="Chiron Hei HK HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/ChironHeiHK-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Modern Traditional Chinese sans repaired for unanchored ŏ͘/Ŏ͘ and o͘h/o͘ⁿ clearance</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/ChironHeiHK-Regular.woff2" download>預覽子集 WOFF2（124 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/chiron-hei-hk/raw/release/fonts/poj/ChironHeiHK-Regular.ttf" target="_blank" rel="noopener">完整 TTF（17.6 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/chiron-hei-hk" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Chiron Sung HK</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：Chiron Fonts</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">修復 POJ 塑形</span>
+            <span class="font-badge">襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-chiron-sung-hk" style="font-family:'Chiron Sung HK POJ', serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/ChironSungHK-Regular.png" alt="Chiron Sung HK HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/ChironSungHK-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Modern Traditional Chinese serif repaired for o͘h/o͘ⁿ clearance, ᴺ, and coastal ṳ/Ṳ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/ChironSungHK-Regular.woff2" download>預覽子集 WOFF2（171 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/chiron-sung-hk/raw/release/fonts/poj/ChironSungHK-Regular.ttf" target="_blank" rel="noopener">完整 TTF（28.7 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/chiron-sung-hk" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Chocolate Classical Sans</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：MoonlitOwen</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">修復 POJ 塑形</span>
+            <span class="font-badge">無襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-chocolate-classical-sans" style="font-family:'Chocolate Classical Sans POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/ChocolateClassicalSans-Regular.png" alt="Chocolate Classical Sans HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/ChocolateClassicalSans-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Classical Traditional Chinese sans repaired for unanchored ŏ͘/Ŏ͘ and o͘h/o͘ⁿ clearance</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/ChocolateClassicalSans-Regular.woff2" download>預覽子集 WOFF2（96 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/ChocolateSans/raw/main/fonts/poj/ChocolateClassicalSans-Regular.ttf" target="_blank" rel="noopener">完整 TTF（11.6 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/ChocolateSans" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">LXGW WenKai TC</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：LXGW</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">修復 POJ 塑形</span>
+            <span class="font-badge">手寫／楷體</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-lxgw-wenkai-tc" style="font-family:'LXGW WenKai TC POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/LXGWWenKaiTC-Regular.png" alt="LXGW WenKai TC HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/LXGWWenKaiTC-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Kai-style Traditional Chinese font repaired with GPOS mark, dotless i̍/i̋, and anchored O͘</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/LXGWWenKaiTC-Regular.woff2" download>預覽子集 WOFF2（125 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（12.5 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">LXGW WenKai Mono TC</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：LXGW</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">修復 POJ 塑形</span>
+            <span class="font-badge">等寬</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-lxgw-wenkai-mono-tc" style="font-family:'LXGW WenKai Mono TC POJ', monospace; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/LXGWWenKaiMonoTC-Regular.png" alt="LXGW WenKai Mono TC HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/LXGWWenKaiMonoTC-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>Monospace Kai Traditional Chinese font repaired with GPOS mark, dotless i̍/i̋, and anchored O͘</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/LXGWWenKaiMonoTC-Regular.woff2" download>預覽子集 WOFF2（128 KB）</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiMonoTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（12.5 MB）↗</a>
+            <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Huninn</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：justfont</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">上游已支援 POJ</span>
+            <span class="font-badge">無襯線</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-huninn" style="font-family:'Huninn POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/Huninn-Regular.png" alt="Huninn HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/Huninn-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>jf open 粉圓 — Taiwan rounded Han-Lo font with native upstream Technique B + A POJ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/Huninn-Regular.woff2" download>預覽子集 WOFF2（85 KB）</a>
+            <a class="btn-download" href="https://github.com/google/fonts/raw/main/ofl/huninn/Huninn-Regular.ttf" target="_blank" rel="noopener">完整 TTF（4.5 MB）↗</a>
+            <a class="btn-download" href="https://github.com/justfont/Huninn" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">Iansui</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：But Ko (ButTaiwan)</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">上游已支援 POJ</span>
+            <span class="font-badge">手寫／楷體</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-iansui" style="font-family:'Iansui POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/Iansui-Regular.png" alt="Iansui HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/Iansui-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>芫荽 — Taiwan MoE Kai Han-Lo font with native upstream Technique B + A POJ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/Iansui-Regular.woff2" download>預覽子集 WOFF2（232 KB）</a>
+            <a class="btn-download" href="https://github.com/google/fonts/raw/main/ofl/iansui/Iansui-Regular.ttf" target="_blank" rel="noopener">完整 TTF（9.0 MB）↗</a>
+            <a class="btn-download" href="https://github.com/ButTaiwan/iansui" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="font-card" data-script="hanlo">
+        <div class="font-header">
+          <div>
+            <span class="font-title">WDXL Lubrifont TC</span>
+            <span style="color:var(--muted); font-size:14px; margin-left:8px;">設計：NightFurySL2001</span>
+          </div>
+          <div class="font-badges">
+            <span class="font-badge hanlo">漢羅（zh-tw）</span>
+            <span class="font-badge">上游已支援 POJ</span>
+            <span class="font-badge">展示體</span>
+            <span class="font-badge">SIL OFL 1.1</span>
+            <span class="font-badge success">✓ POJ＋漢羅驗證通過</span>
+          </div>
+        </div>
+        <div class="font-preview" id="prev-wdxl-lubrifont-tc" style="font-family:'WDXL Lubrifont TC POJ', sans-serif; font-size:30px;">
+          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+        </div>
+        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
+          <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
+          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
+            <img src="../assets/img/hanlo/WDXLLubrifontTC-Regular.png" alt="WDXL Lubrifont TC HarfBuzz 樣張" style="max-width: 100%; height: auto; display: block;">
+          </div>
+          <a class="specimen-link" href="../assets/img/hanlo/WDXLLubrifontTC-Regular.png" target="_blank" rel="noopener">開啟原尺寸樣張</a>
+        </details>
+        <div class="font-meta">
+          <span>滑油字 — Display Traditional Chinese Han-Lo font with native upstream Technique B + A POJ</span>
+          <div class="font-actions">
+            <a class="btn-download" href="../assets/fonts/hanlo/WDXLLubrifontTC-Regular.woff2" download>預覽子集 WOFF2（90 KB）</a>
+            <a class="btn-download" href="https://github.com/google/fonts/raw/main/ofl/wdxllubrifonttc/WDXLLubrifontTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（9.9 MB）↗</a>
+            <a class="btn-download" href="https://github.com/NightFurySL2001/WD-XL-font" target="_blank" rel="noopener">儲存庫 ↗</a>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <!-- HANLO-SECTION-END -->
 
     <section class="showcase-section" data-group="poj-only" id="section-poj-only">
       <div class="showcase-section-header">
@@ -3184,6 +3682,15 @@
   sizeSlider.addEventListener('input', updateSize);
   spacingToggle.addEventListener('change', updateSpacing);
 
+
+  window.filterTrack = function(track, btn) {
+    document.querySelectorAll('[data-track-filter]').forEach(function(b) { b.classList.remove('primary'); });
+    if (btn) btn.classList.add('primary');
+    document.querySelectorAll('.showcase-section').forEach(function(sec) {
+      var g = sec.getAttribute('data-group');
+      sec.style.display = (track === 'all' || track === g) ? '' : 'none';
+    });
+  };
 </script>
 </body>
 </html>

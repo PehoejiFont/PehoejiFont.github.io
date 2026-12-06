@@ -101,10 +101,16 @@ Upstream pull requests use the body in [`docs/upstream-pr-template.md`](docs/ups
 
 ```
 data/
-  google-fonts.json   every Google Fonts family: license, reserved name, designer, upstream repo
-  shortlist.json      the 1,471 shortlisted families with POJ coverage results
-  fork-list.tsv       upstream repo → fork name → families
-  poj-font-audit.json audit + HarfBuzz shaping results for the fonts in docs/poj-font-implementation.md
+  google-fonts.json        every Google Fonts family: license, reserved name, designer, upstream repo, zhtw/type
+  google-fonts-hanlo.json  Han-Lo (zh-tw) families (17 total: 14 active, 3 Bpmf skipped)
+  google-fonts-poj.json    Pure POJ (non-zh-tw) families (2,050)
+  shortlist.json           the 1,472 shortlisted families with POJ coverage results & zhtw/type
+  shortlist-hanlo.json     Han-Lo (zh-tw) shortlisted families (14 active + 3 skipped Bpmf)
+  shortlist-poj.json       Pure POJ shortlisted families (1,455)
+  fork-list.tsv            upstream repo → fork name → families
+  fork-list-hanlo.tsv      Han-Lo (zh-tw) upstream repos prioritized first
+  fork-list-poj.tsv        Pure POJ upstream repos
+  poj-font-audit.json      audit + HarfBuzz shaping results for the fonts in docs/poj-font-implementation.md
 docs/
   poj-font-implementation.md  research report
   img/                specimens (NFC and NFD rows per font)

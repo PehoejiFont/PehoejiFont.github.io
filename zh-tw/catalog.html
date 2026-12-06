@@ -38,7 +38,7 @@
       <ul>
         <li><a href="./">首頁</a></li>
         <li><a href="maintainers.html">給字型維護者</a></li>
-        <li><a href="showcase.html">87 套 POJ 字型展示</a></li>
+        <li><a href="showcase.html">101 套漢羅與 POJ 字型</a></li>
         <li><a href="test.html">即時 POJ 測試台</a></li>
       </ul>
     </div>
@@ -122,15 +122,46 @@
     </div>
     <p class="legend">Adobe Blank, Agbalumo, Agu Display, Arimo, Briem Hand, Cactus Classical Serif, Cardo, Chiron Hei HK, Chiron Sung HK, Chocolate Classical Sans, Cormorant, Cormorant Garamond, Cormorant Infant, Cormorant SC, Cormorant Unicase, Cousine, Danfo, Elms Sans, Freeman, Gothic A1, Great Vibes, Huninn, Iansui, Inter Tight, Iosevka Charon, Iosevka Charon Mono, Jaro, LXGW WenKai Mono TC, LXGW WenKai TC, Libertinus Math, Libertinus Mono, Libertinus Sans, Libertinus Serif, Libertinus Serif Display, M PLUS 1p, Montserrat, Montserrat Underline, Noto Sans, Noto Sans Display, Noto Sans Mono, Noto Serif, Noto Serif Display, Oi, Ojuju, Playfair, Sankofa Display, Savate, TASA Explorer, TASA Orbiter, Tac One, Tiny5, Tiny5 Duo, WDXL Lubrifont JP N, WDXL Lubrifont SC, WDXL Lubrifont TC。</p>
 
-    <h2 id="shortlist-explorer">1,471 款候選字型互動篩選表</h2>
-    <p>依字型名稱、設計師、儲存庫、POJ 狀態、分類、GPOS <code>mark</code> 與可變字型即時搜尋與篩選 <a href="../data/shortlist.json"><code>data/shortlist.json</code></a>：</p>
+    <h2 id="two-tracks">雙軌字型清單：漢羅（<code>zh-tw</code>）與純白話字（POJ）</h2>
+    <p>PehoejiFont 將所有字型清單拆分為兩條建置軌道，優先完成<strong>漢羅（支援台灣繁體中文 <code>zh-tw</code>＋白話字）</strong>字型，再推進<strong>純白話字（Pure POJ）</strong>（僅拉丁文／非 <code>zh-tw</code>）字型：</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>建置軌道</th><th>全部 Google Fonts</th><th>候選清單</th><th>待補字</th><th>已有 POJ 字元</th><th>資料檔案</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>漢羅（<code>zh-tw</code>）</strong> <span class="tag good">優先建置</span></td>
+          <td><strong>17</strong>（14 款啟用、3 款注音字型略過）</td>
+          <td><strong>17</strong>（14 款啟用）</td>
+          <td><strong>5</strong> 款（4 個儲存庫）</td>
+          <td><strong>9</strong> 款（全數複檢 POJ 塑形）</td>
+          <td><a href="../data/google-fonts-hanlo.json"><code>google-fonts-hanlo.json</code></a> · <a href="../data/shortlist-hanlo.json"><code>shortlist-hanlo.json</code></a> · <a href="../data/fork-list-hanlo.tsv"><code>fork-list-hanlo.tsv</code></a></td>
+        </tr>
+        <tr>
+          <td><strong>純白話字（Pure POJ）</strong> <span class="tag neutral">第二軌</span></td>
+          <td><strong>2,050</strong></td>
+          <td><strong>1,455</strong></td>
+          <td><strong>1,386</strong>（985 個儲存庫）</td>
+          <td><strong>46</strong></td>
+          <td><a href="../data/google-fonts-poj.json"><code>google-fonts-poj.json</code></a> · <a href="../data/shortlist-poj.json"><code>shortlist-poj.json</code></a> · <a href="../data/fork-list-poj.tsv"><code>fork-list-poj.tsv</code></a></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p class="legend"><strong>14 款啟用的漢羅（<code>zh-tw</code>）家族：</strong><em>待補字（5 款）：</em>Chiron GoRound TC、LXGW Marker Gothic、Noto Sans TC、Noto Serif TC、UoqMunThenKhung。<em>已有 POJ 字元（9 款，全數複檢完整 POJ 規則）：</em>Cactus Classical Serif、Chiron Hei HK、Chiron Sung HK、Chocolate Classical Sans、Huninn、Iansui、LXGW WenKai Mono TC、LXGW WenKai TC、WDXL Lubrifont TC。（<em>略過的注音 IVS 字型：</em>Bpmf Huninn、Bpmf Iansui、Bpmf Zihi Kai Std。註：Noto Sans TC 的 OFL 僅保留 <code>'Source'</code>，不影響沿用 <code>Noto Sans TC</code> 名稱。）</p>
+
+    <h2 id="shortlist-explorer">1,472 款候選字型互動篩選表</h2>
+    <p>依建置軌道（漢羅 <code>zh-tw</code>／純 POJ）、字型名稱、設計師、儲存庫、POJ 狀態、分類、GPOS <code>mark</code> 與可變字型即時搜尋與篩選 <a href="../data/shortlist.json"><code>data/shortlist.json</code></a>：</p>
 
     <div class="filter-bar">
       <input type="search" id="sl-search" placeholder="搜尋字型家族、設計師或 GitHub 儲存庫…">
+      <select id="sl-type" aria-label="依建置軌道篩選">
+        <option value="all">全部軌道（1,472）</option>
+        <option value="hanlo-active">漢羅 zh-tw — 啟用（14）</option>
+        <option value="hanlo">漢羅 zh-tw — 全部含注音（17）</option>
+        <option value="poj">純 POJ（1,455）</option>
+      </select>
       <select id="sl-status" aria-label="依狀態篩選">
-        <option value="all">全部狀態（1,471）</option>
+        <option value="all">全部狀態（1,472）</option>
         <option value="has-poj-chars">已有 POJ 字元（55）</option>
-        <option value="needs-work">待補字（1,393）</option>
+        <option value="needs-work">待補字（1,394）</option>
         <option value="not-latin">非拉丁文字型（23）</option>
       </select>
       <select id="sl-cat" aria-label="依分類篩選">
@@ -164,7 +195,12 @@
     <p>其中三個儲存庫名稱在不同擁有者下重複出現（<code>baloo2-variable</code>、<code>signika</code>、<code>wixmadefor</code>），其 Fork 以 <code>&lt;owner&gt;-&lt;repo&gt;</code> 命名避免衝突。即時瀏覽 <a href="../data/fork-list.tsv"><code>data/fork-list.tsv</code></a>：</p>
 
     <div class="filter-bar">
-      <input type="search" id="fk-search" placeholder="篩選 989 個 Fork（上游名稱、Fork 名稱或字型家族）…">
+      <input type="search" id="fk-search" placeholder="篩選 Fork（上游名稱、Fork 名稱或字型家族）…">
+      <select id="fk-type" aria-label="依建置軌道篩選 Fork">
+        <option value="hanlo">漢羅 zh-tw 優先（4 個儲存庫）</option>
+        <option value="poj">純 POJ（985 個儲存庫）</option>
+        <option value="all">全部 Fork（989 個儲存庫）</option>
+      </select>
     </div>
     <p class="filter-status" id="fk-count">正在載入 data/fork-list.tsv…</p>
     <div class="table-wrap"><table class="compact">
@@ -223,6 +259,7 @@
 
   var slData = [], slPage = 1;
   var slSearch = document.getElementById('sl-search');
+  var slType = document.getElementById('sl-type');
   var slStatus = document.getElementById('sl-status');
   var slCat = document.getElementById('sl-cat');
   var slMark = document.getElementById('sl-mark');
@@ -233,8 +270,11 @@
 
   function renderShortlist() {
     var q = slSearch.value.trim().toLowerCase();
-    var st = slStatus.value, cat = slCat.value, mk = slMark.value, vf = slVf.value;
+    var tp = slType.value, st = slStatus.value, cat = slCat.value, mk = slMark.value, vf = slVf.value;
     var filtered = slData.filter(function (x) {
+      if (tp === 'hanlo-active' && (!x.zhtw || x.skip)) return false;
+      if (tp === 'hanlo' && !x.zhtw) return false;
+      if (tp === 'poj' && x.zhtw) return false;
       if (st !== 'all' && x.status !== st) return false;
       if (cat !== 'all' && x.category !== cat) return false;
       if (mk === 'yes' && !x.mark) return false;
@@ -254,13 +294,16 @@
 
     slCount.textContent = '顯示第 ' + (filtered.length ? (start + 1) + '–' + (start + rows.length) : '0') + ' 筆，共 ' + filtered.length.toLocaleString() + ' 個符合條件的家族';
     slTbody.innerHTML = rows.map(function (x) {
-      var badge = x.status === 'has-poj-chars'
-        ? '<span class="tag good">已有 POJ</span>'
-        : (x.status === 'needs-work' ? '<span class="tag warn">待補字</span>' : '<span class="tag neutral">非拉丁文</span>');
+      var badge = x.skip
+        ? '<span class="tag neutral">略過（注音）</span>'
+        : (x.status === 'has-poj-chars'
+          ? '<span class="tag good">已有 POJ</span>'
+          : (x.status === 'needs-work' ? '<span class="tag warn">待補字</span>' : '<span class="tag neutral">非拉丁文</span>'));
+      var trackTag = x.zhtw ? ' <span class="tag good" style="font-size:11px">漢羅 zh-tw</span>' : '';
       var miss = (x.missing_poj && x.missing_poj.length) ? x.missing_poj.map(function (c) { return '<code>' + esc(c) + '</code>'; }).join(' ') : '<span class="muted">—</span>';
       var repoShort = (x.repo || '').replace(/^https?:\/\/github\.com\//, '');
       return '<tr>' +
-        '<td><strong>' + esc(x.name) + '</strong><br><span class="muted" style="font-size:12px">' + esc(x.designer) + '</span></td>' +
+        '<td><strong>' + esc(x.name) + '</strong>' + trackTag + '<br><span class="muted" style="font-size:12px">' + esc(x.designer) + '</span></td>' +
         '<td>' + badge + '</td>' +
         '<td>' + esc(x.category) + '</td>' +
         '<td>' + miss + '</td>' +
@@ -274,7 +317,7 @@
     renderPager(slPager, slPage, totalPages, function (p) { slPage = p; renderShortlist(); });
   }
 
-  [slSearch, slStatus, slCat, slMark, slVf].forEach(function (el) {
+  [slSearch, slType, slStatus, slCat, slMark, slVf].forEach(function (el) {
     el.addEventListener('input', function () { slPage = 1; renderShortlist(); });
     el.addEventListener('change', function () { slPage = 1; renderShortlist(); });
   });
@@ -286,15 +329,24 @@
       slCount.innerHTML = '請透過 HTTP 伺服器（GitHub Pages 或 <code>python3 -m http.server</code>）開啟以互動查詢 <code>data/shortlist.json</code>。';
     });
 
-  var fkData = [], fkPage = 1;
+  var fkByType = { all: [], hanlo: [], poj: [] }, fkPage = 1;
   var fkSearch = document.getElementById('fk-search');
+  var fkType = document.getElementById('fk-type');
   var fkCount = document.getElementById('fk-count');
   var fkTbody = document.getElementById('fk-tbody');
   var fkPager = document.getElementById('fk-pager');
 
+  function parseTsv(txt) {
+    return txt.trim().split('\n').filter(Boolean).map(function (line) {
+      var parts = line.split('\t');
+      return { up: parts[0] || '', fork: parts[1] || '', fams: parts[2] || '' };
+    });
+  }
+
   function renderForks() {
     var q = fkSearch.value.trim().toLowerCase();
-    var filtered = fkData.filter(function (r) {
+    var src = fkByType[fkType.value] || [];
+    var filtered = src.filter(function (r) {
       if (!q) return true;
       return (r.up + ' ' + r.fork + ' ' + r.fams).toLowerCase().indexOf(q) !== -1;
     });
@@ -316,18 +368,21 @@
   }
 
   fkSearch.addEventListener('input', function () { fkPage = 1; renderForks(); });
+  fkType.addEventListener('change', function () { fkPage = 1; renderForks(); });
 
-  fetch('../data/fork-list.tsv')
-    .then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
-    .then(function (txt) {
-      fkData = txt.trim().split('\n').map(function (line) {
-        var parts = line.split('\t');
-        return { up: parts[0] || '', fork: parts[1] || '', fams: parts[2] || '' };
-      });
+  Promise.all([
+    fetch('../data/fork-list-hanlo.tsv').then(function (r) { if (!r.ok) throw new Error(); return r.text(); }),
+    fetch('../data/fork-list-poj.tsv').then(function (r) { if (!r.ok) throw new Error(); return r.text(); }),
+    fetch('../data/fork-list.tsv').then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
+  ])
+    .then(function (res) {
+      fkByType.hanlo = parseTsv(res[0]);
+      fkByType.poj = parseTsv(res[1]);
+      fkByType.all = parseTsv(res[2]);
       renderForks();
     })
     .catch(function () {
-      fkCount.innerHTML = '請透過 HTTP 伺服器（GitHub Pages 或 <code>python3 -m http.server</code>）開啟以互動查詢 <code>data/fork-list.tsv</code>。';
+      fkCount.innerHTML = '請透過 HTTP 伺服器（GitHub Pages 或 <code>python3 -m http.server</code>）開啟以互動查詢 <code>data/fork-list-*.tsv</code>。';
     });
 
   function renderPager(container, page, total, onPage) {
