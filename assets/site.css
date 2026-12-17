@@ -1865,6 +1865,8 @@ details[open] summary { margin-bottom: 9px; color: var(--accent); }
 }
 
 @media (max-width: 560px) {
+  .topbar-inner { gap: 6px; padding: 0 10px; }
+  .icon-btn { padding: 0 7px; font-size: 12.5px; }
   .topbar-inner a.gh-link { display: none; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
 }
