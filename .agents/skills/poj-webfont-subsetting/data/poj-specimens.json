@@ -1,0 +1,397 @@
+{
+  "version": "2.1.0",
+  "mandatory": {
+    "combining_marks": [
+      {"cp": "U+0358", "char": "\u0358", "name": "COMBINING DOT ABOVE RIGHT (o͘ dot)", "ccc": 232},
+      {"cp": "U+030D", "char": "\u030d", "name": "COMBINING VERTICAL LINE ABOVE (POJ tone 8 / PFS Yang Ru)", "ccc": 230},
+      {"cp": "U+030A", "char": "\u030a", "name": "COMBINING RING ABOVE (Pha̍k-fa-sṳ Hailu Yang Qu)", "ccc": 230},
+      {"cp": "U+0301", "char": "\u0301", "name": "COMBINING ACUTE ACCENT (tone 2 / Shang)", "ccc": 230},
+      {"cp": "U+0300", "char": "\u0300", "name": "COMBINING GRAVE ACCENT (tone 3 / Yang Ping)", "ccc": 230},
+      {"cp": "U+0302", "char": "\u0302", "name": "COMBINING CIRCUMFLEX ACCENT (tone 5 / Yin Ping)", "ccc": 230},
+      {"cp": "U+0304", "char": "\u0304", "name": "COMBINING MACRON (tone 7 / PFS regional Yang Qu)", "ccc": 230},
+      {"cp": "U+0306", "char": "\u0306", "name": "COMBINING BREVE (POJ tone 9)", "ccc": 230},
+      {"cp": "U+030B", "char": "\u030b", "name": "COMBINING DOUBLE ACUTE ACCENT (KPL tone 9)", "ccc": 230},
+      {"cp": "U+0324", "char": "\u0324", "name": "COMBINING DIAERESIS BELOW (coastal o̤/ṳ & PFS ṳ/Ṳ)", "ccc": 220}
+    ],
+    "modifier_and_special_bases": [
+      {"cp": "U+207F", "char": "ⁿ", "name": "SUPERSCRIPT LATIN SMALL LETTER N"},
+      {"cp": "U+1D3A", "char": "ᴺ", "name": "MODIFIER LETTER CAPITAL N"},
+      {"cp": "U+0131", "char": "ı", "name": "LATIN SMALL LETTER DOTLESS I"},
+      {"cp": "U+0237", "char": "ȷ", "name": "LATIN SMALL LETTER DOTLESS J"},
+      {"cp": "U+1E73", "char": "ṳ", "name": "LATIN SMALL LETTER U WITH DIAERESIS BELOW"},
+      {"cp": "U+1E72", "char": "Ṳ", "name": "LATIN CAPITAL LETTER U WITH DIAERESIS BELOW"}
+    ],
+    "precomposed_codepoints": [
+      "á", "à", "â", "ā", "ă", "å", "Á", "À", "Â", "Ā", "Ă", "Å",
+      "é", "è", "ê", "ē", "ĕ", "É", "È", "Ê", "Ē", "Ĕ",
+      "í", "ì", "î", "ī", "ĭ", "Í", "Ì", "Î", "Ī", "Ĭ",
+      "ó", "ò", "ô", "ō", "ŏ", "ő", "Ó", "Ò", "Ô", "Ō", "Ŏ", "Ő",
+      "ú", "ù", "û", "ū", "ŭ", "ů", "ű", "Ú", "Ù", "Û", "Ū", "Ŭ", "Ů", "Ű",
+      "ý", "ỳ", "ŷ", "ȳ", "ẙ", "Ý", "Ỳ", "Ŷ", "Ȳ",
+      "ḿ", "Ḿ", "ń", "Ń", "ǹ", "Ǹ"
+    ],
+    "precomposed_audit_clusters": [
+      "á", "à", "â", "ā", "ă", "å", "Á", "À", "Â", "Ā", "Ă", "Å",
+      "é", "è", "ê", "ē", "ĕ", "e̊", "É", "È", "Ê", "Ē", "Ĕ", "E̊",
+      "í", "ì", "î", "ī", "ĭ", "i̊", "i̍", "i̋", "Í", "Ì", "Î", "Ī", "Ĭ", "I̊", "I̍", "I̋",
+      "ó", "ò", "ô", "ō", "ŏ", "o̊", "ő", "Ó", "Ò", "Ô", "Ō", "Ŏ", "O̊", "Ő",
+      "ú", "ù", "û", "ū", "ŭ", "ů", "ű", "Ú", "Ù", "Û", "Ū", "Ŭ", "Ů", "Ű",
+      "ý", "ỳ", "ŷ", "ȳ", "ẙ", "y̍", "Ý", "Ỳ", "Ŷ", "Ȳ", "Y̊", "Y̍",
+      "o͘", "ó͘", "ò͘", "ô͘", "ō͘", "ŏ͘", "ő͘", "o̍͘",
+      "O͘", "Ó͘", "Ò͘", "Ô͘", "Ō͘", "Ŏ͘", "Ő͘", "O̍͘",
+      "ḿ", "m̀", "m̂", "m̄", "m̊", "m̍", "m̆", "Ḿ", "M̀", "M̂", "M̄", "M̊", "M̍", "M̆",
+      "ń", "ǹ", "n̂", "n̄", "n̊", "n̍", "n̆", "Ń", "Ǹ", "N̂", "N̄", "N̊", "N̍", "N̆",
+      "o̤", "ó̤", "ò̤", "ô̤", "ō̤", "o̤̊", "o̤̍", "ŏ̤",
+      "O̤", "Ó̤", "Ò̤", "Ô̤", "Ō̤", "O̤̊", "O̤̍", "Ŏ̤",
+      "ṳ", "ṳ́", "ṳ̀", "ṳ̂", "ṳ̄", "ṳ̊", "ṳ̍", "ṳ̆",
+      "Ṳ", "Ṳ́", "Ṳ̀", "Ṳ̂", "Ṳ̄", "Ṳ̊", "Ṳ̍", "Ṳ̆",
+      "fi̍t", "fi̊", "sṳ̍t", "fů",
+      "piⁿ", "SIᴺ"
+    ]
+  },
+  "supplementary": {
+    "combining_marks": [
+      {"cp": "U+030C", "char": "\u030c", "name": "COMBINING CARON (dialect tone 6)", "ccc": 230}
+    ],
+    "samples": ["ǎ", "ě", "ǐ", "ǒ", "ǔ", "m̌", "ň", "Ǎ", "Ě", "Ǐ", "Ǒ", "Ǔ", "M̌", "Ň"]
+  },
+  "issues": [
+    {
+      "id": "I-01",
+      "slug": "cmap_and_fallback",
+      "title": ["Missing codepoints & OS fallback", "缺少字碼與系統補字"],
+      "plates": ["01-alphabet.png", "02-tone-variants.png", "04-combined-words.png", "05-normalization.png", "06-sentences.png"],
+      "check": [
+        "Verify every mandatory Taigi POJ and Hakka Pha̍k-fa-sṳ base, combining mark (U+0358, U+030D, U+030A, U+207F, U+1D3A, U+0324, U+0300–0306, U+030B), dotless ı/ȷ, ṳ/Ṳ, and precomposed Unicode 17.0 codepoint (including å/Å, ů/Ů, ý/Ý, ỳ/Ỳ, ŷ/Ŷ, ȳ/Ȳ, ẙ) is mapped with zero glyph-0 (.notdef) fallbacks.",
+        "確認所有必備台語白話字與客語白話字（Pha̍k-fa-sṳ）字碼、組合符號（含上圓圈 U+030A）、無點 ı/ȷ、ṳ/Ṳ 與 Unicode 17.0 預組字母均已正確對應，不可出現 .notdef 方框或跨字型補字。"
+      ],
+      "fix": [
+        "Map all missing mandatory codepoints in cmap, draw/build missing composite glyphs, and confirm zero .notdef in HarfBuzz.",
+        "補齊 cmap 缺漏字碼與預組／合成字形，並確認 HarfBuzz 整形結果無任何 glyph 0。"
+      ],
+      "samples": ["o͘", "a̍", "piⁿ", "SIᴺ", "ḿ", "ǹg", "ĭ", "ŏ", "i̋", "ṳ", "Ṳ", "fů", "sṳ̊", "ŷ", "ẙ"]
+    },
+    {
+      "id": "I-02",
+      "slug": "base_ambiguity",
+      "title": ["Base letter ambiguity", "基礎字母混淆"],
+      "plates": ["01-alphabet.png", "06-sentences.png"],
+      "check": [
+        "Check that lowercase j retains a clear descender distinct from i (lô-má-jī must not read as lô-má-iī), plain o cannot be mistaken for o͘, and i̍ clearly differs from l, I, and 1.",
+        "確認小寫 j 具備明顯下伸筆畫（lô-má-jī 不可誤讀成 lô-má-iī），無點 o 不可看似 o͘，且 i̍ 明確區別於 l、I 與 1。"
+      ],
+      "fix": [
+        "Verify base j, o, i, l, I shapes against native design conventions; never replace j with an i-like stem.",
+        "檢查基礎字 j、o、i、l、I 的辨識度，確保 j 保留下伸部且 o 與 o͘ 清楚區分。"
+      ],
+      "samples": ["i ı j l 1 I J L", "o o͘ O O͘", "lô-má-jī"]
+    },
+    {
+      "id": "I-03",
+      "slug": "ou_dot_and_tones",
+      "title": ["o͘ / O͘ dot placement & coexistence", "o͘／O͘ 右上圓點定位與並存"],
+      "plates": ["01-alphabet.png", "02-tone-variants.png", "03-spotlight-ou-nasal.png", "04-combined-words.png", "06-sentences.png"],
+      "check": [
+        "Inspect o͘/O͘ and all toned variants at enlarged and reading sizes. Verify U+0358 sits close to the upper-right curve with a visible background gap (no touching/optical merge, no floating drift, no (0,0) overstrike), coexists cleanly with wide tones (ō͘ ô͘ ŏ͘), and clears following h, k, t, p, l, b, H, ⁿ, quotes, and parentheses.",
+        "在放大與內文字級檢視 o͘/O͘ 與各聲調變體：確認 U+0358 緊鄰右上弧線且保留明確空隙（不沾黏、不飄浮、不跌回 0,0），不與寬調號碰撞，且接 h/k/t/p/ⁿ/標點時不擁擠。"
+      ],
+      "fix": [
+        "Set bowl-to-dot clearance >= max(4.2% UPM, 0.35 * dot_w) in glyph/ccmp ligatures and topright GPOS anchors on o, O, and every toned precomposed ó..ő / Ó..Ő; verify right sidebearing beside h and ⁿ.",
+        "調整預繪連字與 o/O 及各預組帶調 ó..ő/Ó..Ő 的 topright 錨點與字寬，保持至少 4.2% UPM 空隙並避免撞擊後方字母。"
+      ],
+      "samples": ["o͘ O͘", "ó͘ ò͘ ô͘ ō͘ o̍͘ ŏ͘", "Ó͘ Ò͘ Ô͘ Ō͘ O̍͘ Ŏ͘", "o͘h ó͘h mo̍͘h", "o͘ⁿ ō͘ⁿ", "\"o͘\" (ō͘) [o̍͘]"]
+    },
+    {
+      "id": "I-04",
+      "slug": "nasal_superscript",
+      "title": ["Superscript nasal ⁿ / ᴺ & spacing", "上標鼻音 ⁿ／ᴺ 與前後字距"],
+      "plates": ["01-alphabet.png", "03-spotlight-ou-nasal.png", "04-combined-words.png", "06-sentences.png"],
+      "check": [
+        "Inspect ⁿ (U+207F) and ᴺ (U+1D3A) for weight-compensated stroke thickness, cap/ascender alignment, zero collisions after overhanging tones (íⁿ, îⁿ, īⁿ, i̍ⁿ, i̋ⁿ, éⁿ, óⁿ, o͘ⁿ, ō͘ⁿ), natural hyphen rhythm in saⁿ-koan and kiⁿ-á-ji̍t (no gaping hole), and balanced spacing before following letters or punctuation.",
+        "檢查 ⁿ（U+207F）與 ᴺ（U+1D3A）的筆畫粗細補償與高度對齊，確認接在前置長調號後方不碰撞，並檢查 saⁿ-koan、kiⁿ-á-ji̍t 等連字號與前後字母節奏。"
+      ],
+      "fix": [
+        "Adjust U+207F/U+1D3A optical weight, sidebearings, and IgnoreMarks GPOS PairPos kerns after toned vowels (and negative hyphen tuck after high ⁿ when needed).",
+        "調整 ⁿ／ᴺ 的筆畫粗細、左右留白與 IgnoreMarks GPOS 字偶距，並在必要時為後續連字號加入微調。"
+      ],
+      "samples": ["n ⁿ N ᴺ", "piⁿ", "íⁿ ìⁿ îⁿ īⁿ i̍ⁿ ĭⁿ i̋ⁿ", "éⁿ óⁿ o͘ⁿ ō͘ⁿ", "saⁿ-koan", "kiⁿ-á-ji̍t", "hoaⁿ-hí!", "SAᴺ-KOAN HOAᴺ-HÍ"]
+    },
+    {
+      "id": "I-05",
+      "slug": "soft_dotted_i",
+      "title": ["Soft-dotted i/j & tittle removal", "i／j 去點替換與 i̍ 間距"],
+      "plates": ["01-alphabet.png", "02-tone-variants.png", "04-combined-words.png", "06-sentences.png", "07-features.png"],
+      "check": [
+        "Verify i̍, i̊, ĭ, and i̋ replace i with a clean dotless ı (all tittle contours removed, zero double-dot artifacts) under default features and every stylistic/small-cap feature (including after f in Pha̍k-fa-sṳ fi̍t and fi̊), with enough vertical gap above the stem that i̍ cannot misread as l or plain i at paragraph size.",
+        "確認 i̍、i̊、ĭ、i̋ 在預設及所有風格替換下皆徹底去除 i 點（含客語 fi̍t、fi̊ 不可被 fi 連字吞噬），且豎線與字幹之間保留足夠空隙以免誤讀為 l 或純 i。"
+      ],
+      "fix": [
+        "Implement Soft_Dotted i/j -> dotlessi/uni0237 and i+topmark ligatures at GSUB LookupList[0..2] (before liga) using UseMarkFilteringSet, strip all upper tittle contours in dotlessi, and maintain clear vertical separation under U+030D/U+030A.",
+        "將 Soft_Dotted 去點替換與 i+調號連字放在 GSUB LookupList 最前端（LookupList[0..2]，先於 liga），移除所有上點輪廓並保留清楚間隙。"
+      ],
+      "samples": ["i ı i̍ i̊ í ì î ī ĭ i̋", "ji̍t", "Mi̍h-kiāⁿ", "fi̍t", "fi̊"]
+    },
+    {
+      "id": "I-06",
+      "slug": "tone_geometry_and_style",
+      "title": ["Tone geometry & parent-style fidelity", "調號幾何與原字型風格一致性"],
+      "plates": ["01-alphabet.png", "02-tone-variants.png", "06-sentences.png"],
+      "check": [
+        "Compare newly drawn marks (U+0358, U+030D, hollow ring U+030A, breve U+0306, circumflex U+0302, double acute U+030B) against original native donors at equal size: check 50%-height stem thickness, 0° upright bar on roman faces (or post.italicAngle on true italics), hollow interior counter on U+030A (never a solid dot), matching rounded/sharp terminals, true U-breve (never V-caron), uniform accent height band, and optical centering from narrow i̍ to wide M̍ and descending y.",
+        "對照原字型筆畫檢查新增符號：50% 高度主幹筆寬、正體必須嚴格垂直 0°、海陸陽去上圓圈 U+030A 必須保留中空內孔（不可實心化）、端點收筆一致、短音符為圓弧 U 形而非 V 形，以及 y 字母調號高度齊整。"
+      ],
+      "fix": [
+        "Match stroke thickness to 50%-height stem measurement, enforce 0° upright angle unless |italicAngle| >= 1.5°, enforce open ring counter in U+030A, align terminal curvature and breve/circumflex curves to native accents, and equalize the uppercase tone-8 baseline.",
+        "依 50% 字幹實測筆寬與收筆重繪異常符號，確保 U+030A 中空孔洞清晰、正體強制 0° 垂直、校正 U+0306／U+0302 曲線並統一大寫第 8 調高度帶。"
+      ],
+      "samples": ["l í ī i̍ A̍ E̍ I̍ O̍ U̍ O̍͘ M̍ N̍g O̤̍ Ṳ̍", "ă â ā ĭ î ī", "å e̊ i̊ o̊ ů ṳ̊ ẙ Y̊ y̍ Y̍"]
+    },
+    {
+      "id": "I-07",
+      "slug": "syllabic_nasals",
+      "title": ["Syllabic nasals (m, n, ng & caps)", "成音節鼻音（m、n、ng 與大寫）"],
+      "plates": ["02-tone-variants.png", "04-combined-words.png", "06-sentences.png", "07-features.png"],
+      "check": [
+        "Inspect all tones (including ring U+030A) on m, n, ng and uppercase M, N, Ng: confirm marks sit centered over M/m and N/n (never drifting onto the next letter), .case marks after capitals have valid anchors, and n̂g/n̄g/n̊g/n̍g show no unnatural gap before g.",
+        "檢視 m、n、ng 與大寫 M、N、Ng 的所有聲調（含客語海陸上圓圈 ◌̊）：確認調號居中於字母正上方（不飛到下一字母）、.case 符號有錨點，且 n̍g/n̊g/pn̄g 的 n 與 g 之間無異常縫隙。"
+      ],
+      "fix": [
+        "Ensure m, n, M, N, g, G (and feature alternates) plus all .case tone marks (including U+030A) exist in GPOS top mark-to-base lookups and ccmp ligatures.",
+        "將 m、n、M、N、g、G 及其替換字形與 .case 調號（含 U+030A）完整納入 GPOS top 錨點與 ccmp 連字。"
+      ],
+      "samples": ["ḿ m̀ m̂ m̄ m̊ m̍ m̆", "Ḿ M̀ M̂ M̄ M̊ M̍ M̆", "ńg ǹg n̂g n̄g n̊g n̍g", "Ńg Ǹg N̂g N̄g N̊g N̍g", "M̄-sī", "m̀-hó", "chia̍h-pn̄g"]
+    },
+    {
+      "id": "I-08",
+      "slug": "coastal_vowels",
+      "title": ["Coastal & Pha̍k-fa-sṳ vowels (o̤, O̤, ṳ, Ṳ) & stacking", "海口腔與客語白話字元音（o̤, ṳ）雙重堆疊"],
+      "plates": ["01-alphabet.png", "02-tone-variants.png", "04-combined-words.png", "05-normalization.png", "06-sentences.png"],
+      "check": [
+        "Verify U+0324 forms two crisp dots below o/O/u/U and precomposed toned vowels, coexists cleanly with all top tones (including Pha̍k-fa-sṳ ṳ̂ ṳ̀ ṳ́ ṳ ṳ̊ ṳ̄ ṳ̍, sṳ̍t, chhṳ̊, Ṳ̊, Ṳ̍ and Taigi kŏ̤, O̤̍, ṳ̂iⁿ) without losing .case marks or clipping across wrapped lines.",
+        "確認 U+0324 在 o/O/u/U 與各帶調字上呈現清晰置中的下兩點，與上方所有聲調（含客語 ṳ̂ ṳ̀ ṳ́ ṳ ṳ̊ ṳ̄ ṳ̍、sṳ̍t、chhṳ̊、Ṳ̊、Ṳ̍ 及台語 kŏ̤、O̤̍、ṳ̂iⁿ）並存且無換行裁切或失落 .case 替換。"
+      ],
+      "fix": [
+        "Add bottom U+0324 anchors on o, O, u, U and toned bases (including ů/Ů and y/Y tones), add ccmp ligatures covering all mark orders (0324+tone, tone+0324, and precomposed toned+0324), and check OS/2 vertical metrics.",
+        "補齊 o/O/u/U 與各帶調字（含 ů/Ů）的 U+0324 下方錨點及全序 ccmp 連字，並確認垂直度量不裁切。"
+      ],
+      "samples": ["o̤ ó̤ ò̤ ô̤ ō̤ o̤̊ o̤̍ ŏ̤", "O̤ Ó̤ Ò̤ Ô̤ Ō̤ O̤̊ O̤̍ Ŏ̤", "ṳ ṳ́ ṳ̀ ṳ̂ ṳ̄ ṳ̊ ṳ̍ ṳ̆", "Ṳ Ṳ́ Ṳ̀ Ṳ̂ Ṳ̄ Ṳ̊ Ṳ̍ Ṳ̆", "sṳ̂ sṳ̀ sṳ́ sṳ sṳ̊ sṳ̍t", "tiān-chṳ́-gia̍p", "ṳ̂iⁿ"]
+    },
+    {
+      "id": "I-09",
+      "slug": "normalization_and_ccmp",
+      "title": ["Normalization parity & mandatory ccmp", "Unicode 正規化一致與強制 ccmp"],
+      "plates": ["05-normalization.png"],
+      "check": [
+        "Verify NFC, NFD (tone ccc=230 before U+0358 ccc=232; U+0324 ccc=220 before top tone ccc=230), IME dot-first (o + U+0358 + tone), and tone-first (ů/ú + U+0324) produce identical visual glyph rendering and total advance width, that POJ/PFS composition sits at the front of mandatory ccmp (LookupList[0..2], ahead of liga), and that every glyf composite satisfies hmtx.lsb == xMin.",
+        "確認 NFC、NFD、IME 先點後調（o+0358+調）與先調後點（ů/ú+0324）四種輸入的字形與總字寬完全一致，組字規則位於強制 ccmp 最前端（優先於 liga），且所有 glyf 複合字的 hmtx.lsb 等於 xMin。"
+      ],
+      "fix": [
+        "Place Soft_Dotted + POJ/PFS ligature lookups at GSUB LookupList[0..2] covering NFC, NFD, dot-first, and tone-first sequences longest-first inside ccmp + GPOS mark, keep .case rules inside contextual ccmp, and sync hmtx.lsb to recalcBounds().xMin.",
+        "將去點替換與 POJ／PFS 連字規則置於 GSUB LookupList[0..2]，在 ccmp 依最長優先覆蓋全序，並重算複合字 hmtx.lsb。"
+      ],
+      "samples": ["Hō͘-sòaⁿ", "im-sò͘ chó͘-sian kō͘", "Ó͘ Ō͘ Ŏ͘ O̍͘", "Pha̍k-fa-sṳ fů sṳ̊ Ṳ̊ fi̍t fi̊", "Mi̍h-kiāⁿ", "kŏ̤", "ṳ̂iⁿ"]
+    },
+    {
+      "id": "I-10",
+      "slug": "hyphens_and_features",
+      "title": ["Hyphens (--), fi-ligatures & OpenType alternates", "連字號（--）、fi 連字衝突與 OpenType 變體"],
+      "plates": ["06-sentences.png", "07-features.png"],
+      "check": [
+        "Confirm neutral-tone -- remains two distinct hyphens (never merged into an en-dash by calt/liga), native fi/fl liga never swallows i in Pha̍k-fa-sṳ fi̍t/fi̊, all existing latn features survive patching, and POJ/PFS clusters stay attached and dotless across smcp, c2sc, salt, swsh, titl, fina (with IgnoreMarks lookahead), and ss01–ss20 / cv01–cv99 (excluding deliberate dingbat sets).",
+        "確認輕聲雙連字號 -- 不被轉為破折號、fi 連字不吞噬客語 fi̍t／fi̊、原有 latn 功能完整保留，且在 smcp/c2sc/salt/swsh/titl/fina/ss##/cv## 等特徵下均不掉點、不脫鉤、不誤觸詞尾變形。"
+      ],
+      "fix": [
+        "Neutralize -- -> endash ligatures in calt/liga, prepend Soft_Dotted + POJ/PFS ccmp ligatures at GSUB LookupList[0..2] ahead of liga, preserve all pre-existing ScriptList FeatureIndex entries, add .sc/.ss##/.cv## composites & anchors, and enforce IgnoreMarks in contextual fina.",
+        "移除 calt/liga 對 -- 的破折號替換，將 ccmp 連字移至 LookupList 最前端保護 fi̍t/fi̊，保留原字型 latn 特徵並補齊各變體錨點。"
+      ],
+      "samples": ["tńg--khì-o͘h", "Pe̍h-ōe-jī", "Pha̍k-fa-sṳ fů fi̍t fi̊ sṳ̊ Ṳ̊ y̍ Y̍ ẙ", "o͘h Ó͘ Ō͘ O̍͘ Ŏ͘ i̍ i̋ I̍ I̋ ji̍t Mi̍h-kiāⁿ m̍ ḿ m̄ M̍ Ḿ n̍g N̍g ṳ Ṳ O̤̍ Ṳ̍ piⁿ íⁿ îⁿ tīⁿ o͘ⁿ saⁿ-koan tńg--khì"]
+    },
+    {
+      "id": "I-11",
+      "slug": "architecture_integrity",
+      "title": ["CJK / Monospace / Variable / Colour / Webfont", "漢羅垂直度量、等寬格、可變、彩色與網頁字型"],
+      "plates": ["03-spotlight-ou-nasal.png", "06-sentences.png"],
+      "check": [
+        "Verify architecture-specific invariants: Han-Lo CJK fonts populate vmtx for new glyphs and leave Hanji untouched; Monospace fonts preserve exact ASCII cell width on all POJ/PFS clusters (o͘/O͘, ṳ/Ṳ, ṳ̊, fů, fi̍, ⁿ/ᴺ); Variable/Colour fonts keep gvar/COLR/SVG synchronized; Webfont WOFF2 subsets preserve POJ+PFS closure and layout features.",
+        "依字型架構檢查專屬規範：漢羅字型補齊 vmtx 且不動漢字、等寬字型所有 POJ 與客語白話字（o͘/O͘、ṳ/Ṳ、ṳ̊、y̍、ⁿ/ᴺ）維持單一字元格寬、可變與彩色圖層同步、WOFF2 子集保留完整佈局功能。"
+      ],
+      "fix": [
+        "Populate vmtx on CJK fonts, lock advances to cell_width on monospace fonts, instantiate/sync variable and COLR/SVG tables, and subset WOFF2 with --layout-features='*'.",
+        "為 CJK 字型寫入 vmtx、等寬字型鎖定格寬、同步可變／彩色圖層，並以 --layout-features='*' 產生與驗證 WOFF2。"
+      ],
+      "samples": ["o͘ō͘ô͘ⁿ O͘Ō͘Ô͘h fů sṳ̊ sṳ̍t fi̍t", "台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī）", "客語白話字（Pha̍k-fa-sṳ）"]
+    }
+  ],
+  "plates": {
+    "01-alphabet": {
+      "title": "All POJ & Pha̍k-fa-sṳ letters, digraphs, bases & donor reference",
+      "size": 50,
+      "rows": [
+        {"label": "POJ consonants (lc)", "text": "p ph m b t th n l k kh ng g h ch chh s j"},
+        {"label": "PFS initials & glides", "text": "p ph m f v b t th n l k kh ng g h ch chh sh zh rh ts tsh s j y ngi ny"},
+        {"label": "Consonants (TC)", "text": "P Ph M F V B T Th N L K Kh Ng G H Ch Chh S J Y Ngi"},
+        {"label": "Digraphs (UC)", "text": "PH TH KH NG CH CHH SH ZH NGI"},
+        {"label": "Vowels & nasals (lc)", "text": "a e i o u o͘ y   m n ng   ⁿ   |   o̤ ṳ"},
+        {"label": "Vowels & nasals (UC)", "text": "A E I O U O͘ Y   M N Ng NG   ᴺ   |   O̤ Ṳ"},
+        {"label": "Ambiguity, fi & ring", "text": "i ı j l 1 I J L   |   fi fî fi̊ fi̍   |   å ů ṳ̊ ẙ   |   o o͘ O O͘   |   n ⁿ N ᴺ"}
+      ],
+      "original_rows": [
+        {"label": "Original donors (1)", "text": "i ı j l 1 I J L   |   o O   |   n N   |   fi f v y"},
+        {"label": "Original donors (2)", "text": "ë í ī ì î ă å ů ý ỳ ŷ ȳ ẙ   |   Í Ī Ì Î Ă Å Ů Ý Ỳ Ŷ Ȳ   |   Ó Ò Ô Ō Ŏ"}
+      ]
+    },
+    "02-tone-variants": {
+      "title": "Every tone-bearing letter across Taigi POJ, KPL & Hakka Pha̍k-fa-sṳ tones (lc & UC)",
+      "size": 32,
+      "rows": [
+        {"label": "a / A (all tones)", "text": "a á à â ā å a̍ ă (a̋ ǎ)   |   A Á À Â Ā Å A̍ Ă (A̋ Ǎ)"},
+        {"label": "i / I (soft-dotted)", "text": "i í ì î ī i̊ i̍ ĭ (i̋ ǐ)   |   I Í Ì Î Ī I̊ I̍ Ĭ (I̋ Ǐ)"},
+        {"label": "u / U (incl. PFS ů)", "text": "u ú ù û ū ů u̍ ŭ (ű ǔ)   |   U Ú Ù Û Ū Ů U̍ Ŭ (Ű Ǔ)"},
+        {"label": "ou / Ou", "text": "o͘ ó͘ ò͘ ô͘ ō͘ o̊͘ o̍͘ ŏ͘ (ő͘)   |   O͘ Ó͘ Ò͘ Ô͘ Ō͘ O̊͘ O̍͘ Ŏ͘ (Ő͘)"},
+        {"label": "e / E", "text": "e é è ê ē e̊ e̍ ĕ (e̋ ě)   |   E É È Ê Ē E̊ E̍ Ĕ (E̋ Ě)"},
+        {"label": "o / O", "text": "o ó ò ô ō o̊ o̍ ŏ (ő ǒ)   |   O Ó Ò Ô Ō O̊ O̍ Ŏ (Ő Ǒ)"},
+        {"label": "u-dotbelow / U-dot (PFS)", "text": "ṳ ṳ́ ṳ̀ ṳ̂ ṳ̄ ṳ̊ ṳ̍ ṳ̆   |   Ṳ Ṳ́ Ṳ̀ Ṳ̂ Ṳ̄ Ṳ̊ Ṳ̍ Ṳ̆"},
+        {"label": "y / Y (PFS glide / y-tone)", "text": "y ý ỳ ŷ ȳ ẙ y̍   |   Y Ý Ỳ Ŷ Ȳ Y̊ Y̍"},
+        {"label": "m / M (syllabic)", "text": "m ḿ m̀ m̂ m̄ m̊ m̍ m̆   |   M Ḿ M̀ M̂ M̄ M̊ M̍ M̆"},
+        {"label": "n / N", "text": "n ń ǹ n̂ n̄ n̊ n̍ n̆   |   N Ń Ǹ N̂ N̄ N̊ N̍ N̆"},
+        {"label": "ng / Ng / NG", "text": "ng ńg ǹg n̂g n̄g n̊g n̍g n̆g   |   Ng Ńg Ǹg N̂g N̄g N̊g N̍g N̆g   |   NG ŃG ǸG N̂G N̄G N̊G N̍G"},
+        {"label": "o-dotbelow / O-dotbelow", "text": "o̤ ó̤ ò̤ ô̤ ō̤ o̤̊ o̤̍ ŏ̤   |   O̤ Ó̤ Ò̤ Ô̤ Ō̤ O̤̊ O̤̍ Ŏ̤"},
+        {"label": "Height band (lc)", "text": "l í ī å i̊ ů ṳ̊ ẙ   |   a̍ e̍ i̍ o̍ u̍ o̍͘ m̍ n̍g o̤̍ ṳ̍ y̍"},
+        {"label": "Height band (UC)", "text": "I Í Ī Å I̊ Ů Ṳ̊ Y̊   |   A̍ E̍ I̍ O̍ U̍ O̍͘ M̍ N̍g O̤̍ Ṳ̍ Y̍"}
+      ]
+    },
+    "03-spotlight-ou-nasal": {
+      "title": "Enlarged & reading-size spotlight on o͘ / O͘ and ⁿ / ᴺ spacing",
+      "sections": [
+        {
+          "size": 68,
+          "rows": [
+            {"label": "ou zoom (68pt)", "text": "o o͘ ó͘ ò͘ ô͘ ō͘ o̍͘ ŏ͘"},
+            {"label": "Ou zoom (68pt)", "text": "O O͘ Ó͘ Ò͘ Ô͘ Ō͘ O̍͘ Ŏ͘"},
+            {"label": "sup-n / sup-N (68pt)", "text": "n ⁿ piⁿ íⁿ îⁿ īⁿ i̍ⁿ i̋ⁿ   N ᴺ SIᴺ SAᴺ-KOAN"}
+          ]
+        },
+        {
+          "size": 28,
+          "rows": [
+            {"label": "ou + consonants", "text": "o͘h ó͘h ò͘h ô͘h ō͘h o̍͘h ŏ͘h   |   O͘h Ó͘h Ō͘h O̍͘h   |   O͘H Ó͘H Ō͘H O̍͘H"},
+            {"label": "ou + stops & punct", "text": "o͘k ó͘k ō͘k o̍͘k   o͘t o͘p o͘l o͘b   o͘-á hō͘--lâng \"o͘\" (ō͘) [o̍͘] o͘! ó͘?"},
+            {"label": "Plain + sup-n", "text": "aⁿ eⁿ iⁿ oⁿ o͘ⁿ uⁿ   iaⁿ iuⁿ oaⁿ oeⁿ uiⁿ aiⁿ auⁿ iauⁿ oaiⁿ"},
+            {"label": "Toned i + sup-n", "text": "iⁿ íⁿ ìⁿ îⁿ īⁿ i̍ⁿ ĭⁿ i̋ⁿ   Piⁿ Tīⁿ Íⁿ Îⁿ Ō͘ⁿ"},
+            {"label": "Toned vowels + sup-n", "text": "áⁿ àⁿ âⁿ āⁿ a̍ⁿ ăⁿ   éⁿ èⁿ êⁿ ēⁿ e̍ⁿ   óⁿ òⁿ ôⁿ ōⁿ o̍ⁿ   úⁿ ùⁿ ûⁿ ūⁿ u̍ⁿ"},
+            {"label": "ou-n & coastal sup-n", "text": "o͘ⁿ ó͘ⁿ ò͘ⁿ ô͘ⁿ ō͘ⁿ o̍͘ⁿ ŏ͘ⁿ   ṳ̂iⁿ   O͘ᴺ   SAᴺ-KOAN HOAᴺ-HÍ"},
+            {"label": "sup-n + hyphen / punct", "text": "saⁿ-koan kiⁿ-á-ji̍t hoaⁿ-hí Hō͘-sòaⁿ chhiáⁿ--lí \"piⁿ\" (piⁿ)"}
+          ]
+        }
+      ],
+      "monospace_rows": [
+        {"label": "Mono grid (ASCII)", "text": "|abcd|efgh|ijkl|"},
+        {"label": "Mono grid (ou & sup-n)", "text": "|o͘ó͘ò͘ô͘|ō͘o̍͘ŏ͘ⁿ|"},
+        {"label": "Mono grid (Ou & sup-N)", "text": "|O͘Ó͘Ō͘O̍͘|Ŏ͘piⁿSᴺ|"},
+        {"label": "Mono grid (PFS ring/u-dia)", "text": "|fůsṳ|sṳ̊sṳ̍|fi̍fi̊|ŷỳýy̍|"}
+      ]
+    },
+    "04-combined-words": {
+      "title": "Combined-Unicode POJ dictionary words & spacing clusters",
+      "size": 26,
+      "matrix": [
+        {"base": "a", "samples": [{"text": "pha", "tone": 1, "source": "ITaigi_6163"}, {"text": "nái", "tone": 2, "source": "ITaigi_471"}, {"text": "tàu", "tone": 3, "source": "ITaigi_2873"}, {"text": "kah", "tone": 4, "source": "ITaigi_2102"}, {"text": "gâu", "tone": 5, "source": "ITaigi_1228"}, {"text": "hāi", "tone": 7, "source": "ITaigi_470"}, {"text": "a̍h", "tone": 8, "source": "KamUilimTaigiJitian_55"}, {"text": "chhăi", "tone": 9, "source": "ITaigi_15162"}]},
+        {"base": "e", "samples": [{"text": "keⁿ", "tone": 1, "source": "ITaigi_971"}, {"text": "éng", "tone": 2, "source": "ITaigi_7820"}, {"text": "chè", "tone": 3, "source": "KamUilimTaigiJitian_1223"}, {"text": "peh", "tone": 4, "source": "ITaigi_14868"}, {"text": "phê", "tone": 5, "source": "ITaigi_1895"}, {"text": "chē", "tone": 7, "source": "KamUilimTaigiJitian_1238"}, {"text": "e̍h", "tone": 8, "source": "KamUilimTaigiJitian_3804"}, {"text": "te̍h-lĕh", "tone": 9, "source": "TaijitToaSutian_109499"}]},
+        {"base": "i", "samples": [{"text": "sim", "tone": 1, "source": "ITaigi_15824"}, {"text": "chí", "tone": 2, "source": "ITaigi_16262"}, {"text": "tìn", "tone": 3, "source": "ITaigi_3271"}, {"text": "kih", "tone": 4, "source": "ITaigi_828"}, {"text": "phî", "tone": 5, "source": "ITaigi_475"}, {"text": "tīⁿ", "tone": 7, "source": "ITaigi_14280"}, {"text": "i̍h", "tone": 8, "source": "KamUilimTaigiJitian_7896"}]},
+        {"base": "o", "samples": [{"text": "pho", "tone": 1, "source": "ITaigi_7821"}, {"text": "sóe", "tone": 2, "source": "ITaigi_1892"}, {"text": "tòe", "tone": 3, "source": "ITaigi_4517"}, {"text": "kok", "tone": 4, "source": "ITaigi_1094"}, {"text": "bôe", "tone": 5, "source": "ITaigi_3293"}, {"text": "nōa", "tone": 7, "source": "ITaigi_1258"}, {"text": "o̍h", "tone": 8, "source": "KamUilimTaigiJitian_15953"}, {"text": "iŏ-káng", "tone": 9, "source": "ITaigi_5848"}]},
+        {"base": "u", "samples": [{"text": "chu", "tone": 1, "source": "ITaigi_638"}, {"text": "tún", "tone": 2, "source": "ITaigi_1970"}, {"text": "hiù", "tone": 3, "source": "ITaigi_474"}, {"text": "sut", "tone": 4, "source": "ITaigi_1027"}, {"text": "chû", "tone": 5, "source": "ITaigi_2290"}, {"text": "hūi", "tone": 7, "source": "ITaigi_2834"}, {"text": "u̍t", "tone": 8, "source": "ITaigi_16514"}, {"text": "khiŭ-ián", "tone": 9, "source": "ITaigi_1277"}, {"text": "fů", "tone": 11, "source": "Pha̍k-fa-sṳ Hailu Yang Qu"}]},
+        {"base": "o͘", "samples": [{"text": "so͘", "tone": 1, "source": "ITaigi_4825"}, {"text": "tó͘", "tone": 2, "source": "ITaigi_7837"}, {"text": "kò͘", "tone": 3, "source": "ITaigi_5100"}, {"text": "mo͘h", "tone": 4, "source": "KamUilimTaigiJitian_15121"}, {"text": "hô͘", "tone": 5, "source": "ITaigi_13343"}, {"text": "tō͘", "tone": 7, "source": "ITaigi_2747"}, {"text": "mo̍͘h", "tone": 8, "source": "KamUilimTaigiJitian_15122"}, {"text": "nŏ͘-sín", "tone": 9, "source": "ITaigi_5930"}]},
+        {"base": "m", "samples": [{"text": "ḿ", "tone": 2, "source": "KamUilimTaigiJitian_14939"}, {"text": "m̀-hó", "tone": 3, "source": "Pha̍k-fa-sṳ"}, {"text": "hmh", "tone": 4, "source": "KamUilimTaigiJitian_5810"}, {"text": "m̂", "tone": 5, "source": "KamUilimTaigiJitian_14942"}, {"text": "m̄", "tone": 7, "source": "KamUilimTaigiJitian_14945"}, {"text": "hm̍h", "tone": 8, "source": "KamUilimTaigiJitian_5811"}]},
+        {"base": "ng", "samples": [{"text": "kng", "tone": 1, "source": "ITaigi_4745"}, {"text": "sńg", "tone": 2, "source": "ITaigi_11523"}, {"text": "hǹg", "tone": 3, "source": "KamUilimTaigiJitian_5820"}, {"text": "hngh", "tone": 4, "source": "KamUilimTaigiJitian_5828"}, {"text": "n̂g", "tone": 5, "source": "KamUilimTaigiJitian_15412"}, {"text": "n̄g", "tone": 7, "source": "KamUilimTaigiJitian_15418"}, {"text": "n̊g", "tone": 11, "source": "Pha̍k-fa-sṳ Hailu"}, {"text": "n̍gh", "tone": 8, "source": "KamUilimTaigiJitian_15455"}]},
+        {"base": "o̤", "samples": [{"text": "o̤", "tone": 1, "source": "TaijitToaSutian_101058"}, {"text": "kó̤", "tone": 2, "source": "KonvertToPoj · koe2/kor2"}, {"text": "ò̤", "tone": 3, "source": "TaijitToaSutian_101061"}, {"text": "o̤h", "tone": 4, "source": "TaijitToaSutian_101062"}, {"text": "bô̤", "tone": 5, "source": "ITaigi_12768"}, {"text": "phō̤", "tone": 7, "source": "ITaigi_4347"}, {"text": "ko̤̍h", "tone": 8, "source": "Coastal tone 8"}, {"text": "kŏ̤", "tone": 9, "source": "Coastal tone 9"}]},
+        {"base": "ṳ", "samples": [{"text": "sṳ", "tone": 1, "source": "TaijitToaSutian / PFS"}, {"text": "sṳ́", "tone": 2, "source": "Pha̍k-fa-sṳ Shang"}, {"text": "sṳ̀", "tone": 3, "source": "Pha̍k-fa-sṳ Yang Ping"}, {"text": "khṳh", "tone": 4, "source": "TaijitToaSutian_102529"}, {"text": "sṳ̂", "tone": 5, "source": "Pha̍k-fa-sṳ Yin Ping"}, {"text": "ṳ̄", "tone": 7, "source": "TaijitToaSutian_100823"}, {"text": "sṳ̊", "tone": 11, "source": "Pha̍k-fa-sṳ Hailu Yang Qu"}, {"text": "sṳ̍t", "tone": 8, "source": "Pha̍k-fa-sṳ Yang Ru"}]},
+        {"base": "y", "samples": [{"text": "yu", "tone": 1, "source": "Pha̍k-fa-sṳ glide"}, {"text": "ý", "tone": 2, "source": "Unicode y-tone"}, {"text": "ỳ", "tone": 3, "source": "Unicode y-tone"}, {"text": "ŷ", "tone": 5, "source": "Unicode y-tone"}, {"text": "ȳ", "tone": 7, "source": "Unicode y-tone"}, {"text": "ẙ", "tone": 11, "source": "Unicode y-tone"}, {"text": "y̍", "tone": 8, "source": "Unicode y-tone"}]}
+      ],
+      "extra_rows": [
+        {"label": "ou & tone-8 words", "text": "Hō͘-sòaⁿ Ô͘-chhiû mo̍͘h nŏ͘-sín ji̍t Mi̍h-kiāⁿ tio̍h hm̍h n̍gh"},
+        {"label": "Nasals & coastal words", "text": "ḿ m̂ m̄-sī M̄-sī chia̍h-pn̄g N̍g Chhù-piⁿ saⁿ-koan hoaⁿ-hí lâu-phīⁿ-chúi"},
+        {"label": "Mixed POJ & KPL T9", "text": "kó̤ bô̤ phō̤ kŏ̤ Ŏ̤ O̤̍ Ṳ̍ tiān-chṳ́-gia̍p ṳ̂iⁿ Pe̍h-ōe-jī lô-má-jī tńg--khì-o͘h   iő-káng ha̋n-tóo-luh nőo-sín"},
+        {"label": "PFS 7-tone & u-dia", "text": "Pha̍k-fa-sṳ Hak-kâ-fa   fû fù fú fu fů fuk fu̍k   sṳ̂ sṳ̀ sṳ́ sṳ sṳ̊ sṳt sṳ̍t sṳ̍p"},
+        {"label": "PFS fi/v/y/ngi words", "text": "fi̍t fi̊ fî fì fa̍t   vân vàn vůi vu̍t shů thåi   chṳ̂ chhṳ̀ chhṳ̍t   ngit-thèu ngi̍p ngie̍t yîm yi̍t m̀-hó n̊g"}
+      ]
+    },
+    "05-normalization": {
+      "title": "NFC vs. NFD vs. dot-first / tone-first visual & advance equivalence",
+      "size": 34,
+      "strings": [
+        "Hō͘-sòaⁿ",
+        "im-sò͘ chó͘-sian kō͘ hăn-tó͘-luh",
+        "Ó͘ Ō͘ Ŏ͘ O̍͘",
+        "ó͘ ò͘ ô͘ ō͘ ŏ͘ o̍͘",
+        "Mi̍h-kiāⁿ ji̍t ĭ Ĭ i̋ I̋",
+        "M̄-sī ḿ Ḿ ǹ Ǹ chia̍h-pn̄g",
+        "kó̤ kŏ̤ Ŏ̤ O̤̍ ṳ̂iⁿ Ṳ̍",
+        "Pha̍k-fa-sṳ fů sṳ̊ Ṳ̊ sṳ̍t Ṳ̍ fi̍t fi̊"
+      ]
+    },
+    "06-sentences": {
+      "title": "Connected sentences, letter/word spacing, line-wrap & Han-Lo (POJ & Pha̍k-fa-sṳ)",
+      "sections": [
+        {
+          "size": 24,
+          "rows": [
+            {"label": "Connected POJ (1)", "text": "Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!"},
+            {"label": "Connected POJ (2)", "text": "Ài-súi m̄-kiaⁿ lâu-phīⁿ-chúi. Ba̍k-chiu hoe-hoe, pû-á khòaⁿ-chò chhài-koe."},
+            {"label": "Connected POJ (3)", "text": "Só͘-í góa kóng hit-ê sò͘-suh-leh? Lán hăn-tó͘-luh hōaⁿ hō͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!"},
+            {"label": "Connected PFS (Hakka)", "text": "Pha̍k-fa-sṳ he ki-lu̍k Hak-kâ-fa chui chhîn-chhú ke Lò-mâ-sṳ: sṳ̍t-fan, ngit-thèu, ngie̍t-kông, vuk-khâ, shů, thåi, fi̍t, fi̊, fû fù fú fu fů fuk fu̍k, sṳ̂ sṳ̀ sṳ́ sṳ sṳ̊ sṳt sṳ̍t!"},
+            {"label": "All-caps POJ + PFS", "text": "PE̍H-ŌE-JĪ & PHA̍K-FA-SṲ: Ó͘ Ō͘ O̍͘ M̄ N̍G SAᴺ-KOAN FŮ SṲ̊ SṲ̍T FI̍T FI̊ Ŷ Ỳ Ý Y̍ Y̊!"},
+            {"label": "Descender + cap band", "text": "kó̤ ṳ̂iⁿ pjgpqy ŷỳýy̍ — Mi̍h-kiāⁿ O̍͘h I̍ I̋ Ṳ̊ Ṳ̍ O̤̍ fi̍t fi̊ tńg--khì-o͘h."}
+          ]
+        },
+        {
+          "size": 16,
+          "rows": [
+            {"label": "POJ paragraph (16pt)", "text": "Pe̍h-ōe-jī sī lán sè-kan thâu 1 khoán Tâi-gí chèng-siá-hoat. I piáu-hiān siaⁿ-im ê lêng-le̍k kiông."},
+            {"label": "POJ (ou/n/-- 16pt)", "text": "Iū-koh lán chó͘-sian ū kō͘ Pe̍h-ōe-jī kā gí-giân, le̍k-sú, su-sióng siá--lo̍h-lâi. Sî-kan chhiau-kòe 150 tang."},
+            {"label": "PFS paragraph (16pt)", "text": "Pha̍k-fa-sṳ fû fù fú fu fů fuk fu̍k, sṳ̂ sṳ̀ sṳ́ sṳ sṳ̊ sṳt sṳ̍t sṳ̍p; shů, thåi, vůi, ngit-thèu, ngi̍p, fi̍t, fi̊."}
+          ]
+        }
+      ],
+      "hanlo_rows": [
+        {"label": "Han-Lo POJ (24pt)", "text": "台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī）：講ē出--來tio̍h寫ē出--來，Chhù-piⁿ 咱lóng真hoaⁿ-hí！"},
+        {"label": "Han-Lo POJ (20pt)", "text": "又koh咱祖先有kō͘白話字kā語言、歷史、思想寫--lo̍h-來。咱hăn-tó͘-luh hōaⁿ hō͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！"},
+        {"label": "Han-Lo PFS (Hakka 22pt)", "text": "客語白話字（Pha̍k-fa-sṳ）係記錄客家話（Hak-kâ-fa）最清楚个羅馬字：四縣、海陸腔「fû fù fú fu fů fuk fu̍k」同「sṳ̍t-fan、sṳ̊、shů、thåi、ngit-thèu、ngi̍p、fi̍t、fi̊」全部寫得出來！"}
+      ]
+    },
+    "07-features": {
+      "title": "OpenType feature variants & context sweeps",
+      "size": 28,
+      "sample": "o͘h Ó͘ Ō͘ O̍͘ Ŏ͘ i̍ ĭ i̋ I̍ I̋ ji̍t Mi̍h-kiāⁿ m̍ ḿ m̄ M̍ Ḿ n̍g N̍g ṳ Ṳ O̤̍ Ṳ̍ piⁿ íⁿ îⁿ tīⁿ o͘ⁿ saⁿ-koan tńg--khì  Pha̍k-fa-sṳ fů fi̍t fi̊ sṳ̊ Ṳ̊ y̍ Y̍ ẙ"
+    }
+  },
+  "demo": {
+    "inventory": {
+      "Initial consonants": ["p", "ph", "m", "b", "t", "th", "n", "l", "k", "kh", "ng", "g", "h", "ch", "chh", "s", "j"],
+      "Pha̍k-fa-sṳ initials & vowels": ["f", "v", "y", "ngi", "sh", "zh", "rh", "ts", "tsh", "ny", "ṳ", "å", "ů", "ṳ̊", "fi̍t", "fi̊"],
+      "Simple vowels": ["a", "i", "u", "o͘", "e", "o"],
+      "Compound vowels": ["ai", "au", "ia", "iu", "io", "io͘", "iau", "ui", "oa", "oe", "oai"],
+      "Nasalized vowels": ["aⁿ", "iⁿ", "oⁿ", "o͘ⁿ", "eⁿ", "aiⁿ", "auⁿ", "iaⁿ", "iuⁿ", "iauⁿ", "uiⁿ", "oaⁿ", "oaiⁿ"],
+      "Nasal finals": ["am", "an", "ang", "im", "iam", "iang", "iong", "un", "om", "ong", "oan", "oang", "ian", "eng"],
+      "Checked finals in -h": ["ah", "ih", "uh", "o͘h", "eh", "oh"],
+      "Checked finals in -p, -t and -k": ["ap", "at", "ak", "ip", "it", "ut", "op", "ok", "iap", "iak", "iok", "oat", "oak", "iat", "ek"],
+      "Syllabic nasals": ["m", "ng"],
+      "Superscript nasals": ["ⁿ", "ᴺ"],
+      "Coastal & PFS vowels": ["o̤", "ṳ", "y"]
+    },
+    "source": "https://github.com/PehoejiGame/siangsiangtuitui/blob/23945e75071a1783fadf50f62680b1a1a8b783c1/game.js#L8-L22",
+    "words": [
+      "chhăi", "tīⁿ", "te̍h-lĕh", "mo̍͘h", "saⁿ-koan", "hoaⁿ-hí",
+      "chia̍h-pn̄g", "tiān-chṳ́-gia̍p", "Hō͘-sòaⁿ", "im-sò͘",
+      "chó͘-sian", "kō͘", "sò͘-liōng", "hăn-tó͘-luh", "iû-mn̂g", "kó̤", "kŏ̤", "Pe̍h-ōe-jī",
+      "tńg--khì-o͘h", "SAᴺ-KOAN", "O̤̍", "Ṳ̍", "i̋", "I̋", "iő-káng", "ha̋n-tóo-luh", "nőo-sín",
+      "Pha̍k-fa-sṳ", "Hak-kâ-fa", "fů", "sṳ̊", "sṳ̍t", "shů", "thåi", "vůi", "fi̍t", "fi̊", "vu̍t", "ngit-thèu", "ngi̍p", "yîm", "Ṳ̊", "y̍"
+    ],
+    "article": {
+      "source": "Pe̍h-ōe-jī & Pha̍k-fa-sṳ — Sample Paragraphs",
+      "poj": "Pe̍h-ōe-jī sī lán sè-kan thâu 1 khoán Tâi-gí chèng-siá-hoat. Chit khoán Lô-má-jī tùi lán-lâng tha̍k-siá ū tōa lī-ek. Pe̍h-ōe-jī sī 1 khoán im-sò͘ bûn-jī, hû-hō chió, hó kì hó o̍h. I piáu-hiān siaⁿ-im ê lêng-le̍k kiông, iā bián hoan-ló chhōe bô jī thang siá. Iū-koh lán chó͘-sian ū kō͘ Pe̍h-ōe-jī kā gí-giân, le̍k-sú, su-sióng siá--lo̍h-lâi. Sî-kan chhiau-kòe 150 tang, sī Tâi-gí bûn-hiàn sò͘-liōng tē-it chē--ê. O̍h Pe̍h-ōe-jī, chiū sī teh o̍h lán cho̍k-kûn ka-tī ê gí-giân hâm le̍k-sú. Ē-hiáu tha̍k Pe̍h-ōe-jī, chiū sī hó-gia̍h-lâng. Ē-hiáu siá Pe̍h-ōe-jī, chiū sī hâm lán Tâi-oân-lâng ê le̍k-sú kap sìⁿ-miā khiā chò-hóe. Lán hăn-tó͘-luh hōaⁿ hō͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!",
+      "hanlo": "白話字是咱世間頭1款台語正寫法。Chit款羅馬字tùi咱人讀寫有大利益。白話字是1款音素文字，符號少，好記好學。I表現聲音ê能力強，也免煩惱chhōe無字thang寫。又koh咱祖先有kō͘白話字kā語言、歷史、思想寫--lo̍h-來。時間超過150冬，是台語文獻數量第一chē--ê。學白話字，chiū是teh學咱族群ka-tī ê語言hâm歷史。會曉讀白話字，chiū是好額人。會曉寫白話字，chiū是hâm咱台灣人ê歷史kap性命khiā做伙。咱hăn-tó͘-luh hōaⁿ hō͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！",
+      "pfs": "Pha̍k-fa-sṳ he ki-lu̍k Hak-kâ-fa chui chhîn-chhú ke Lò-mâ-sṳ. Si-yen liuk-tiau lâu Hói-liu̍k chhit-tiau chhiòn-phu hó-siá: fû fù fú fu fů fuk fu̍k, sṳ̂ sṳ̀ sṳ́ sṳ sṳ̊ sṳt sṳ̍t sṳ̍p. Ngit-thèu, ngi̍p, vuk-khâ, shů, thåi, fůi-ngi, yîm-yun lâu m̀-hó tû pó-liù tông chhîn-chhú! (fi-shield: fi̍t, fi̊)",
+      "pfs_hanlo": "客語白話字（Pha̍k-fa-sṳ）係記錄客家話（Hak-kâ-fa）最清楚个羅馬字。四縣六調同海陸七調，包含特殊母音 ṳ／Ṳ、上圓圈陽去調（fů、sṳ̊、shů、thåi、vůi）同 sṳ̍t、ngit-thèu、ngi̍p、yîm-yun、fi̍t、fi̊，在良好支持白話字个字型底下全部寫得出來！"
+    }
+  }
+}

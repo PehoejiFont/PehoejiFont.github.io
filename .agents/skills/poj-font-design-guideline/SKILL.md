@@ -1,0 +1,38 @@
+---
+name: poj-font-design-guideline
+description: Generate a standalone 2-part offline HTML visual audit report and I-01..I-11 review for a built TTF/OTF Taigi POJ & Hakka Pha̍k-fa-sṳ font. Use when producing full 7-plate specimen reports, PojTofuTrap live benches, and repair prompts.
+---
+
+# Stage 2 · Visual POJ & Pha̍k-fa-sṳ Font Audit & 2-Part Report
+
+Read [`references/poj-knowledge-and-issues.md`](references/poj-knowledge-and-issues.md) for the mandatory 89-codepoint repertoire (Section 1), failure taxonomy `I-01`–`I-11` (Section 3), and `review.json` schema (Section 4).
+
+In the commands below, `<FACE>` is the font filename with extension (e.g. `Alice-Regular.ttf`) and `<STEM>` is the filename without extension (e.g. `Alice-Regular`).
+
+## 1. Prepare Part 1 visual evidence & deterministic gates
+
+Run the preparation script using a Python 3.10+ environment with `fontTools`, `uharfbuzz`, and `Pillow` (e.g. a project `.venv/bin/python`), plus `hb-view`, `hb-shape`, and `hb-subset` on `PATH`:
+
+```sh
+python3 <SKILL_DIR>/tools/prepare.py INPUT [--original ORIGINAL] --out WORK
+```
+
+For variable fonts, inspect the default instance and instantiate any non-default target instances (e.g. via `fontTools.varLib.instancer`) before passing them to `prepare.py`. `prepare.py` writes `WORK/<FACE>/evidence.json` and the 7 annotated HarfBuzz PNG plates (`01-alphabet.png` through `07-features.png`).
+
+## 2. Inspect every plate visually (AI evaluation)
+
+Open **all 7 PNG plates** with your image-reading tool and inspect `evidence.json["deterministic_gates"]`. Render targeted `hb-view` crops for any subtle warning or feature signal before deciding.
+
+Evaluate every category `I-01` through `I-11` against [`references/poj-knowledge-and-issues.md`](references/poj-knowledge-and-issues.md) Sections 1 & 3: record every `deterministic_gates` failure plus any visible plate defects within the mandatory scope as `"issue"` with a matching entry in `findings`.
+
+## 3. Write `review.json` & compile the 2-part HTML report
+
+Write `WORK/<FACE>/review.json` conforming to [`references/poj-knowledge-and-issues.md`](references/poj-knowledge-and-issues.md) Section 4, then compile (pass `--font` if `INPUT` moved since Step 1):
+
+```sh
+python3 <SKILL_DIR>/tools/report.py WORK/<FACE>/evidence.json WORK/<FACE>/review.json --out REPORTS/<STEM>.html [--font INPUT] [--rounds ROUNDS.json]
+```
+
+## 4. Completion criteria
+
+Verify the finished HTML report by capturing and inspecting screenshots (e.g., via headless Chrome or Playwright covering the top header/plates, `#live-demo` `PojTofuTrap` bench, and `#part-2-ai-audit` cards — plus `#findings` when issues exist) with your image-reading tool to confirm zero tofu boxes, intact layout, and clean Part 2 verdicts.

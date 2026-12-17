@@ -1,0 +1,441 @@
+#!/usr/bin/env python3
+"""
+context_sweep.py — Deterministic POJ & Pha̍k-fa-sṳ context x feature shaping & table-invariant verifier.
+
+Runs HarfBuzz context shaping across POJ + Pha̍k-fa-sṳ prefixes + OpenType GSUB features and checks:
+  - cmap completeness against mandatory POJ/Coastal/KPL/Pha̍k-fa-sṳ repertoire (I-01)
+  - NFC == NFD == dot-first == tone-first advance & visual equivalence (I-09)
+  - context x feature defects: notdef, inside, far, tittle (I-05, I-07, I-10)
+  - neutral-tone double hyphen `--` & fi̍t/fi̊ ligature shield preservation (I-10)
+  - hmtx.lsb == glyf.xMin, vmtx completeness, monospace cell width, original feature retention (I-09, I-11)
+"""
+import argparse
+import json
+import re
+import sys
+import unicodedata as ud
+from pathlib import Path
+
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.ttLib import TTFont
+import uharfbuzz as hb
+
+
+MANDATORY_CPS = (
+    [0x0358, 0x030D, 0x030A, 0x207F, 0x1D3A, 0x0131, 0x0237, 0x0324, 0x1E72, 0x1E73,
+     0x0300, 0x0301, 0x0302, 0x0304, 0x0306, 0x030B]
+    + [0x00E1, 0x00E0, 0x00E2, 0x0101, 0x0103, 0x00E5, 0x00C1, 0x00C0, 0x00C2, 0x0100, 0x0102, 0x00C5,
+       0x00E9, 0x00E8, 0x00EA, 0x0113, 0x0115, 0x00C9, 0x00C8, 0x00CA, 0x0112, 0x0114,
+       0x00ED, 0x00EC, 0x00EE, 0x012B, 0x012D, 0x00CD, 0x00CC, 0x00CE, 0x012A, 0x012C,
+       0x00F3, 0x00F2, 0x00F4, 0x014D, 0x014F, 0x0151, 0x00D3, 0x00D2, 0x00D4, 0x014C, 0x014E, 0x0150,
+       0x00FA, 0x00F9, 0x00FB, 0x016B, 0x016D, 0x016F, 0x0171, 0x00DA, 0x00D9, 0x00DB, 0x016A, 0x016C, 0x016E, 0x0170,
+       0x00FD, 0x1EF3, 0x0177, 0x0233, 0x1E99, 0x00DD, 0x1EF2, 0x0176, 0x0232,
+       0x0144, 0x0143, 0x01F9, 0x01F8, 0x1E3F, 0x1E3E]
+)
+
+LOWER_T = [
+    "o͘", "ó͘", "ò͘", "ô͘", "ō͘", "ŏ͘", "ő͘", "o̊͘", "o̍͘",
+    "a̍", "e̍", "i̍", "o̍", "u̍", "m̍", "n̍", "y̍",
+    "í", "ì", "î", "ī", "ĭ", "i̊", "i̋", "á", "ā", "ă", "å",
+    "e̊", "ó", "ō", "ŏ", "o̊", "ő", "ú", "ū", "ŭ", "ů", "ű",
+    "ý", "ỳ", "ŷ", "ȳ", "ẙ",
+    "ḿ", "m̀", "m̂", "m̄", "m̊", "m̆", "ń", "ǹ", "n̂", "n̄", "n̊", "n̆",
+    "o̤", "ó̤", "ò̤", "ô̤", "ō̤", "o̤̊", "ŏ̤", "o̤̍",
+    "ṳ", "ṳ́", "ṳ̀", "ṳ̂", "ṳ̄", "ṳ̊", "ṳ̍", "ṳ̆",
+]
+UPPER_T = [
+    "O͘", "Ó͘", "Ò͘", "Ô͘", "Ō͘", "Ŏ͘", "Ő͘", "O̊͘", "O̍͘",
+    "A̍", "E̍", "I̍", "O̍", "U̍", "M̍", "N̍", "Y̍",
+    "Ḿ", "M̀", "M̂", "M̄", "M̊", "M̆", "Ń", "Ǹ", "N̂", "N̄", "N̊", "N̆",
+    "Å", "E̊", "Í", "Ī", "Ĭ", "I̊", "I̋", "O̊", "Ů", "Ý", "Ỳ", "Ŷ", "Ȳ", "Y̊",
+    "Ṳ", "Ṳ́", "Ṳ̀", "Ṳ̂", "Ṳ̄", "Ṳ̊", "Ṳ̍", "Ṳ̆",
+    "O̤", "Ó̤", "Ò̤", "Ô̤", "Ō̤", "O̤̊", "O̤̍", "Ŏ̤",
+]
+POJ = "abcefghijklmnopstuvy"
+PREFIX_L = [""] + list(POJ) + ["ch", "kh", "ng", "ph", "th", "chh", "si", "ti", "pi", "ki", "mi", "fi", "vi", "yi", "ngi", "sh", "zh", "rh", "ts", "tsh", "ny"]
+PREFIX_U = ["", "-"] + list(POJ.upper()) + list(POJ)
+TOP_MARKS = {0x300, 0x301, 0x302, 0x304, 0x306, 0x308, 0x30A, 0x30B, 0x30D}
+
+SKIP_FEATS = {
+    "aalt", "frac", "numr", "dnom", "sups", "subs", "sinf", "ordn", "zero", "tnum", "pnum", "lnum", "onum",
+    "ccmp", "locl", "rlig", "calt", "liga", "clig", "rclt", "kern", "mark", "mkmk", "dist", "abvm", "blwm",
+    "akhn", "blwf", "half", "haln", "nukt", "pres", "pstf", "psts", "rphf", "abvs", "blws", "cjct", "rkrf",
+    "vatu", "pref", "abvf", "cfar", "init", "medi", "isol", "fina2", "fina3", "med2", "curs", "vert", "vrt2",
+    "vkna", "hkna", "pwid", "hwid", "qwid", "twid", "fwid", "halt", "palt", "vhal", "vpal", "ruby", "jp78",
+    "jp83", "jp90", "jp04", "nlck", "trad", "smpl", "expt", "hngl", "ljmo", "vjmo", "tjmo", "valt", "dlig",
+    "hlig", "case", "nalt", "ornm",
+}
+
+
+def _collect_script_features(table):
+    if not table or not table.ScriptList or not table.FeatureList:
+        return set()
+    tags = set()
+    for sr in table.ScriptList.ScriptRecord:
+        if sr.ScriptTag not in ("latn", "DFLT"):
+            continue
+        langs = []
+        if sr.Script.DefaultLangSys:
+            langs.append(sr.Script.DefaultLangSys)
+        for lr in (sr.Script.LangSysRecord or []):
+            langs.append(lr.LangSys)
+        for ls in langs:
+            if ls.ReqFeatureIndex != 0xFFFF and ls.ReqFeatureIndex < len(table.FeatureList.FeatureRecord):
+                tags.add(table.FeatureList.FeatureRecord[ls.ReqFeatureIndex].FeatureTag)
+            for i in (ls.FeatureIndex or []):
+                if i < len(table.FeatureList.FeatureRecord):
+                    tags.add(table.FeatureList.FeatureRecord[i].FeatureTag)
+    return {t for t in tags if t.isascii()}
+
+
+def all_gsub_features(font: TTFont):
+    if "GSUB" not in font:
+        return set()
+    return _collect_script_features(font["GSUB"].table)
+
+
+def user_gsub_features(font: TTFont):
+    return sorted(t for t in all_gsub_features(font) if t not in SKIP_FEATS)
+
+
+def all_gpos_features(font: TTFont):
+    if "GPOS" not in font:
+        return set()
+    return _collect_script_features(font["GPOS"].table)
+
+
+def detect_monospace_cell(hb_font: hb.Font):
+    ws = set()
+    for ch in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,!-":
+        buf = hb.Buffer()
+        buf.add_str(ch)
+        buf.guess_segment_properties()
+        hb.shape(hb_font, buf, {})
+        infos = buf.glyph_infos
+        poss = buf.glyph_positions
+        if infos and infos[0].codepoint != 0:
+            ws.add(sum(p.x_advance for p in poss))
+    if len(ws) == 1:
+        w = next(iter(ws))
+        if w > 0:
+            return w
+    return None
+
+
+def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
+    data = Path(path).read_bytes()
+    ft = TTFont(str(path), lazy=True)
+    cmap = ft.getBestCmap() or {}
+    order = ft.getGlyphOrder()
+    gdef_cls = {}
+    if "GDEF" in ft and ft["GDEF"].table.GlyphClassDef:
+        gdef_cls = ft["GDEF"].table.GlyphClassDef.classDefs
+
+    hb_face = hb.Face(data)
+    hb_font = hb.Font(hb_face)
+    feats = [None] + user_gsub_features(ft)
+    mono_cell = detect_monospace_cell(hb_font)
+
+    def shape(text, feat=None):
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        hb.shape(hb_font, buf, {feat: True} if feat else {})
+        out, x = [], 0
+        for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+            out.append((info.codepoint, info.cluster, x + pos.x_offset, pos.y_offset, pos.x_advance))
+            x += pos.x_advance
+        return out
+
+    ext_cache = {}
+
+    def ext(gid):
+        if gid not in ext_cache:
+            e = hb_font.get_glyph_extents(gid)
+            ext_cache[gid] = None if (e is None or e.width == 0) else (
+                e.x_bearing, e.y_bearing + e.height, e.x_bearing + e.width, e.y_bearing
+            )
+        return ext_cache[gid]
+
+    def is_mark(gid, adv):
+        c = gdef_cls.get(order[gid]) if gid < len(order) else None
+        return c == 3 or (c is None and adv == 0)
+
+    gs = ft.getGlyphSet()
+    dot_cache = {}
+
+    def has_tittle(gid):
+        if gid not in dot_cache:
+            pen = DecomposingRecordingPen(gs)
+            gs[order[gid]].draw(pen)
+            contours, cur = [], []
+            for op, args in pen.value:
+                cur.append((op, args))
+                if op in ("closePath", "endPath"):
+                    contours.append(cur)
+                    cur = []
+            if cur:
+                contours.append(cur)
+            boxes = []
+            for c in contours:
+                bp = BoundsPen(gs)
+                for op, args in c:
+                    getattr(bp, op)(*args)
+                if bp.bounds:
+                    boxes.append(bp.bounds)
+            if len(boxes) >= 2:
+                stem = max(boxes, key=lambda b: b[3] - b[1])
+                dot_cache[gid] = any(
+                    b is not stem
+                    and b[1] > stem[3] - 1
+                    and min(b[2], stem[2]) - max(b[0], stem[0]) > 0
+                    for b in boxes
+                )
+            else:
+                dot_cache[gid] = False
+        return dot_cache[gid]
+
+    # 1. cmap missing codepoints (I-01)
+    missing_cps = [f"U+{cp:04X}" for cp in MANDATORY_CPS if cp not in cmap]
+
+    # 2. Normalization equivalence across NFC, NFD, dot-first, tone-first (I-09)
+    norm_checks = [
+        "Hō͘-sòaⁿ", "im-sò͘", "chó͘-sian", "kō͘", "hăn-tó͘-luh",
+        "Ó͘", "Ō͘", "Ŏ͘", "O̍͘", "ó͘", "ò͘", "ô͘", "ō͘", "ŏ͘", "o̍͘",
+        "Mi̍h-kiāⁿ", "ji̍t", "ĭ", "Ĭ", "i̋", "I̋", "M̄-sī", "ḿ", "Ḿ",
+        "ǹ", "Ǹ", "chia̍h-pn̄g", "kó̤", "kŏ̤", "o̤̍", "Ŏ̤", "O̤̍", "ṳ̂iⁿ", "Ṳ̍",
+        "Pha̍k-fa-sṳ", "fů", "sṳ̊", "Ṳ̊", "sṳ̍t", "fi̍t", "fi̊", "ẙ", "y̍", "Y̊",
+        "ṳ́", "ṳ̀", "ṳ̄", "ṳ̆", "Ṳ́", "Ṳ̀", "Ṳ̂", "Ṳ̄", "Ṳ̆",
+    ]
+    norm_failures = {}
+    norm_warnings = {}
+    for s in norm_checks:
+        nfd = ud.normalize("NFD", s)
+        forms = {"NFC": ud.normalize("NFC", s), "NFD": nfd}
+        dot_first = re.sub("([\u0300-\u030d])\u0358", "\u0358\\1", nfd)
+        if dot_first != nfd:
+            forms["dot-first"] = dot_first
+        tone_first_pre = re.sub(
+            "([ouOU])\u0324([\u0300-\u030d])",
+            lambda m: ud.normalize("NFC", m.group(1) + m.group(2)) + "\u0324",
+            nfd,
+        )
+        if tone_first_pre != nfd:
+            forms["tone-first"] = tone_first_pre
+        tone_first_nfd = re.sub("([ouOU])\u0324([\u0300-\u030d])", "\\1\\2\u0324", nfd)
+        if tone_first_nfd != nfd and tone_first_nfd != tone_first_pre:
+            forms["tone-first-nfd"] = tone_first_nfd
+        ref_adv = None
+        ref_glyphs = None
+        for fname, val in forms.items():
+            sh = shape(val)
+            adv = sum(g[4] for g in sh)
+            if any(g[0] == 0 for g in sh):
+                norm_failures.setdefault(s, {})[fname] = "missing glyph"
+                continue
+            if ref_adv is None:
+                ref_adv = adv
+                ref_glyphs = [(g[0], g[2], g[3], g[4]) for g in sh]
+            elif adv != ref_adv:
+                norm_failures.setdefault(s, {})[fname] = f"advance {adv} != NFC {ref_adv}"
+            elif [(g[0], g[2], g[3], g[4]) for g in sh] != ref_glyphs:
+                norm_warnings.setdefault(s, {})[fname] = "glyph/offset differs (same advance)"
+
+    # 3. Double hyphen check `--` (I-10)
+    h1 = shape("-")
+    h1_gid = h1[0][0] if h1 else 0
+    dh_seq = shape("--")
+    dh_word = shape("tńg--khì")
+    double_hyphen_ok = (
+        h1_gid != 0
+        and len(dh_seq) == 2
+        and all(g[0] == h1_gid for g in dh_seq)
+        and sum(1 for g in dh_word if g[0] == h1_gid) >= 2
+    )
+
+    # 4. Monospace cell-width check (I-11)
+    mono_mismatches = {}
+    if mono_cell:
+        for ch in [
+            "o͘", "O͘", "ó͘", "ò͘", "ô͘", "ō͘", "ŏ͘", "ő͘", "o̍͘", "Ó͘", "Ò͘", "Ô͘", "Ō͘", "Ŏ͘", "Ő͘", "O̍͘",
+            "a̍", "e̍", "i̍", "o̍", "u̍", "m̍", "n̍", "y̍", "A̍", "E̍", "I̍", "O̍", "U̍", "M̍", "N̍", "Y̍",
+            "i̋", "I̋", "ı", "ȷ", "ⁿ", "ᴺ", "o̤", "O̤",
+            "ṳ", "Ṳ", "ṳ̊", "Ṳ̊", "ṳ̍", "Ṳ̍", "å", "ů", "i̊", "e̊", "ẙ",
+        ]:
+            sh = shape(ch)
+            if any(g[0] == 0 for g in sh):
+                continue
+            w = sum(g[4] for g in sh)
+            if w != mono_cell:
+                mono_mismatches[ch] = w
+
+    # 5. Table integrity checks: hmtx.lsb == glyf.xMin (I-09), vmtx coverage (I-11), original feature retention (I-10)
+    lsb_mismatches = []
+    if "glyf" in ft:
+        ft_full = TTFont(str(path))
+        glyf = ft_full["glyf"]
+        hmtx = ft_full["hmtx"]
+        mandatory_gns = {cmap[cp] for cp in MANDATORY_CPS if cp in cmap}
+        for gn in order:
+            if (
+                gn in mandatory_gns
+                or "_uni03" in gn
+                or gn.startswith(("o_", "O_", "a_", "e_", "i_", "u_", "m_", "n_", "y_", "M_", "N_", "Y_", "I_", "A_", "E_", "U_", "uni03", "uni1E", "uni207F", "uni1D3A", "dotless", "u0324", "U0324"))
+                or ".poj" in gn
+            ):
+                gl = glyf[gn]
+                if gl.numberOfContours != 0:
+                    try:
+                        gl.recalcBounds(glyf)
+                        if hmtx[gn][1] != gl.xMin:
+                            lsb_mismatches.append([gn, hmtx[gn][1], gl.xMin])
+                    except Exception:
+                        pass
+        ft_full.close()
+
+    vmtx_missing = []
+    if "vmtx" in ft:
+        try:
+            vmetrics = ft["vmtx"].metrics
+            vmtx_missing = [gn for gn in order if gn not in vmetrics]
+        except Exception as exc:
+            vmtx_missing = [f"vmtx_decompile_error: {exc}"]
+
+    lost_features = []
+    if original and original.is_file():
+        orig_ft = TTFont(str(original), lazy=True)
+        orig_gsub = all_gsub_features(orig_ft)
+        orig_gpos = all_gpos_features(orig_ft)
+        cand_gsub = all_gsub_features(ft)
+        cand_gpos = all_gpos_features(ft)
+        lost_features = sorted(
+            [f"GSUB:{t}" for t in (orig_gsub - cand_gsub)] + [f"GPOS:{t}" for t in (orig_gpos - cand_gpos)]
+        )
+        orig_ft.close()
+
+    # 6. Context x feature sweep (I-05, I-07, I-10)
+    pref_l = ([""] + list(POJ) + [a + b for a in POJ for b in POJ]) if deep_prefixes else PREFIX_L
+    flags = {}
+
+    def flag(feat, text, cluster, reason):
+        flags.setdefault((feat or "default", cluster, reason), text)
+
+    for feat in feats:
+        # Check whether bare ASCII letters in this feature are non-alphabetic dingbats/arrows
+        bare_a = shape("a", feat)
+        if feat and bare_a and bare_a[0][0] != 0 and bare_a == shape("e", feat):
+            continue
+        for targets, prefixes in ((LOWER_T, pref_l), (UPPER_T, PREFIX_U)):
+            for t in targets:
+                tn = ud.normalize("NFD", t)
+                forms = [t, tn]
+                df = re.sub("([\u0300-\u030d])\u0358", "\u0358\\1", tn)
+                if df != tn:
+                    forms.append(df)
+                tf = re.sub(
+                    "([ouOU])\u0324([\u0300-\u030d])",
+                    lambda m: ud.normalize("NFC", m.group(1) + m.group(2)) + "\u0324",
+                    tn,
+                )
+                if tf != tn and tf not in forms:
+                    forms.append(tf)
+                for p in prefixes:
+                    for frm in forms:
+                        text = p + frm + "h"
+                        g = shape(text, feat)
+                        if any(x[0] == 0 for x in g):
+                            flag(feat, text, t, "notdef")
+                            continue
+                        base = None
+                        for gid, cl, x, y, adv in g:
+                            e = ext(gid)
+                            if not is_mark(gid, adv):
+                                base = (gid, x, y, e)
+                                continue
+                            if e is None or base is None or base[3] is None:
+                                continue
+                            bx0, by0, bx1, by1 = base[3][0] + base[1], base[3][1] + base[2], base[3][2] + base[1], base[3][3] + base[2]
+                            mx0, my0, mx1, my1 = e[0] + x, e[1] + y, e[2] + x, e[3] + y
+                            bw, bh = max(bx1 - bx0, 1), max(by1 - by0, 1)
+                            mh = max(my1 - my0, 1)
+                            mc = (mx0 + mx1) / 2
+                            if mc < bx0 - 0.35 * bw or mc > bx1 + 0.45 * bw or my0 > by1 + 0.9 * bh or my1 < by0 - 0.9 * bh:
+                                flag(feat, text, t, "far")
+                            ov = min(my1, by1) - max(my0, by0)
+                            hov = min(mx1, bx1) - max(mx0, bx0)
+                            if ov > 0.6 * mh and hov > 0.5 * max(mx1 - mx0, 1) and my1 > by0 + 1:
+                                flag(feat, text, t, "inside")
+                        if tn[0] == "i" and len(tn) > 1 and ord(tn[1]) in TOP_MARKS:
+                            bare = shape(p + "i", feat)
+                            bare_dli = shape(p + "\u0131", feat)
+                            gi = bare[-1][0] if bare else None
+                            gdli = bare_dli[-1][0] if bare_dli else None
+                            # Detect prefix+i ligature swallowing (e.g. f+i -> f_i before tone mark)
+                            if p and len(bare) < len(shape(p, feat)) + 1 and gi is not None:
+                                for idx_g, item in enumerate(g[:-1]):
+                                    if item[0] == gi and is_mark(g[idx_g + 1][0], g[idx_g + 1][4]):
+                                        flag(feat, text, t, "tittle")
+                                        break
+                            elif gi is not None and gi != gdli:
+                                target_cl = len(p)
+                                for idx_g, item in enumerate(g[:-1]):
+                                    if item[0] == gi and item[1] == target_cl and is_mark(g[idx_g + 1][0], g[idx_g + 1][4]) and has_tittle(gi):
+                                        flag(feat, text, t, "tittle")
+                                        break
+
+    ft.close()
+    sweep_flags = [[f, txt, r] for (f, _, r), txt in sorted(flags.items())]
+    return {
+        "font": path.name,
+        "path": str(path.resolve()),
+        "monospace_cell": mono_cell,
+        "features": [f for f in feats if f],
+        "missing_codepoints": missing_cps,
+        "normalization_failures": norm_failures,
+        "normalization_warnings": norm_warnings,
+        "double_hyphen_preserved": double_hyphen_ok,
+        "monospace_mismatches": mono_mismatches,
+        "lsb_mismatches": lsb_mismatches,
+        "vmtx_missing_count": len(vmtx_missing),
+        "vmtx_missing_sample": vmtx_missing[:10],
+        "lost_original_features": lost_features,
+        "context_sweep_flags": sweep_flags,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fonts", nargs="+", type=Path)
+    parser.add_argument("--original", type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--deep", action="store_true", help="Exhaustive 2-letter POJ prefix sweep")
+    args = parser.parse_args()
+    results = {}
+    flagged = 0
+    for fp in args.fonts:
+        res = audit_font(fp, original=args.original, deep_prefixes=args.deep)
+        results[fp.stem] = res
+        has_issue = bool(
+            res["missing_codepoints"]
+            or res["normalization_failures"]
+            or not res["double_hyphen_preserved"]
+            or res["monospace_mismatches"]
+            or res["lsb_mismatches"]
+            or res["vmtx_missing_count"]
+            or res["lost_original_features"]
+            or res["context_sweep_flags"]
+        )
+        if has_issue:
+            flagged += 1
+    out_json = json.dumps(results, ensure_ascii=False, indent=2)
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(out_json, encoding="utf-8")
+    else:
+        print(out_json)
+    print(f"{flagged}/{len(results)} faces flagged", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""
+prepare.py — Generate the 7 fallback-free HarfBuzz specimen plates (Part 1) and
+deterministic verification gates (for Part 2) from a built TTF or OTF font.
+"""
+import argparse
+import hashlib
+import json
+import re
+import struct
+import subprocess
+import unicodedata as ud
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PIL import Image, ImageDraw, ImageFont
+from fontTools.ttLib import TTFont
+
+TOOLS_DIR = Path(__file__).resolve().parent
+SKILL_ROOT = TOOLS_DIR.parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from context_sweep import audit_font
+
+
+def find_specimens_path() -> Path:
+    for p in (
+        SKILL_ROOT / "data/poj-specimens.json",
+        TOOLS_DIR.parent / "data/poj-specimens.json",
+    ):
+        if p.is_file():
+            return p
+    raise FileNotFoundError("Cannot locate data/poj-specimens.json relative to prepare.py")
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def shape_notdef_flags(font: Path, lines: list[str], features: str = None) -> list[bool]:
+    if not lines:
+        return []
+    safe_lines = [ln.replace("\n", " ") if ln else " " for ln in lines]
+    cmd = ["hb-shape", str(font), "-O", "json", "--no-glyph-names", "--text-file=/dev/stdin"]
+    if features:
+        cmd.insert(2, "--features=" + features)
+    run = subprocess.run(cmd, input="\n".join(safe_lines) + "\n", capture_output=True, text=True, encoding="utf-8", check=True, timeout=30)
+    out_lines = run.stdout.splitlines()
+    if len(out_lines) != len(safe_lines):
+        return [False] * len(lines)
+    flags = []
+    for orig, raw in zip(lines, out_lines):
+        if not orig or not raw.strip():
+            flags.append(False)
+            continue
+        glyphs = json.loads(raw)
+        flags.append(any(g.get("g", 0) == 0 for g in glyphs))
+    return flags
+
+
+def load_label_font(px: int = 13):
+    for cand in (
+        "/System/Library/Fonts/Menlo.ttc",
+        "/System/Library/Fonts/SFNSMono.ttf",
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    ):
+        if Path(cand).is_file():
+            try:
+                return ImageFont.truetype(cand, px)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def render_annotated_plate(
+    out_path: Path,
+    specs: list[tuple[Path, str, int, str, str | None]],
+):
+    """Render each (font_path, label, size, text, features) via hb-view and compose a labeled plate."""
+    label_font = load_label_font(13)
+    badge_font = load_label_font(11)
+    # Check .notdef presence per font+feature batch
+    notdef_map = {}
+    groups = {}
+    for idx, (fp, _, _, txt, feat) in enumerate(specs):
+        groups.setdefault((fp, feat), []).append((idx, txt))
+    for (fp, feat), items in groups.items():
+        if not fp or not fp.is_file():
+            continue
+        flags = shape_notdef_flags(fp, [t for _, t in items], features=feat)
+        for (idx, _), fl in zip(items, flags):
+            notdef_map[idx] = fl
+
+    rendered = []
+    with TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for idx, (fp, label, size, txt, feat) in enumerate(specs):
+            if not fp or not fp.is_file():
+                raise FileNotFoundError(f"Font file not found for plate row '{label}': {fp}")
+            png = tmp_dir / f"r{idx}.png"
+            cmd = [
+                "hb-view",
+                str(fp),
+                f"--font-size={size}",
+                "--margin=10",
+                "--background=ffffff",
+                "--foreground=111618",
+                "--text-file=/dev/stdin",
+                "-o",
+                str(png),
+            ]
+            if feat:
+                cmd.insert(2, "--features=" + feat)
+            subprocess.run(cmd, input=txt, text=True, encoding="utf-8", check=True, timeout=30, capture_output=True)
+            im = Image.open(png).convert("RGB")
+            rendered.append((label, im, notdef_map.get(idx, False)))
+
+    label_col_w = 228
+    pad_right = 18
+    row_pad_y = 6
+    max_img_w = max((im.width for _, im, _ in rendered), default=400)
+    canvas_w = max(920, label_col_w + max_img_w + pad_right)
+    row_heights = [max(im.height + row_pad_y * 2, 34) for _, im, _ in rendered]
+    canvas_h = sum(row_heights) + 8
+    canvas = Image.new("RGB", (canvas_w, canvas_h), (255, 255, 255))
+    draw = ImageDraw.Draw(canvas)
+
+    y = 4
+    for idx, ((label, im, has_nd), rh) in enumerate(zip(rendered, row_heights)):
+        bg_label = (255, 236, 236) if has_nd else (246, 248, 247)
+        draw.rectangle([0, y, label_col_w - 2, y + rh - 1], fill=bg_label)
+        if idx > 0:
+            draw.line([0, y, canvas_w, y], fill=(230, 234, 232), width=1)
+        draw.line([label_col_w - 2, y, label_col_w - 2, y + rh - 1], fill=(214, 222, 218), width=1)
+        lbl_y = y + max(6, (rh - 16) // 2)
+        lbl_col = (160, 32, 32) if has_nd else (72, 88, 82)
+        shown_lbl = (label[:17] + "…") if (has_nd and len(label) > 18) else label[:26]
+        draw.text((12, lbl_y), shown_lbl, fill=lbl_col, font=label_font)
+        if has_nd:
+            draw.rectangle([label_col_w - 64, lbl_y - 1, label_col_w - 10, lbl_y + 15], fill=(176, 32, 32))
+            draw.text((label_col_w - 59, lbl_y), "NOTDEF", fill=(255, 255, 255), font=badge_font)
+        img_y = y + (rh - im.height) // 2
+        canvas.paste(im, (label_col_w + 6, img_y))
+        y += rh
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path)
+    return canvas.width, canvas.height
+
+
+def inspect_architecture(font_path: Path, mono_cell):
+    ft = TTFont(str(font_path), lazy=True)
+    cmap = ft.getBestCmap() or {}
+    cjk_count = sum(1 for cp in cmap if 0x4E00 <= cp <= 0x9FFF)
+    arch = {
+        "outline_format": "CFF2" if "CFF2" in ft else ("CFF" if "CFF " in ft else "glyf"),
+        "upm": int(ft["head"].unitsPerEm),
+        "italic_angle": float(ft["post"].italicAngle) if "post" in ft else 0.0,
+        "has_cjk": bool(cjk_count >= 50),
+        "cjk_count": cjk_count,
+        "has_vmtx": "vmtx" in ft,
+        "has_gpos": "GPOS" in ft,
+        "has_gsub": "GSUB" in ft,
+        "has_colr": "COLR" in ft,
+        "has_svg": "SVG " in ft,
+        "has_bitmap_colour": ("CBDT" in ft or "sbix" in ft),
+        "is_variable": "fvar" in ft,
+        "monospace_cell": mono_cell,
+    }
+    ft.close()
+    return arch
+
+
+def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: bool = False):
+    specimens = json.loads(find_specimens_path().read_text(encoding="utf-8"))
+    plates_cfg = specimens["plates"]
+
+    gates = audit_font(font, original=original, deep_prefixes=deep_sweep)
+    arch = inspect_architecture(font, gates["monospace_cell"])
+
+    images = []
+    image_dims = {}
+    rows_meta = {}
+
+    def build_plate(name: str, row_specs: list[tuple[Path, str, int, str, str | None]]):
+        out_p = dest / f"{name}.png"
+        w, h = render_annotated_plate(out_p, row_specs)
+        images.append(out_p)
+        image_dims[out_p.name] = [w, h]
+        rows_meta[out_p.name] = [f"{lbl}: {txt}" for _, lbl, _, txt, _ in row_specs]
+
+    # Plate 1: All POJ letters, digraphs, bases & donor reference
+    p1_cfg = plates_cfg["01-alphabet"]
+    p1_specs = [(font, r["label"], p1_cfg["size"], r["text"], None) for r in p1_cfg["rows"]]
+    if original and original.is_file():
+        for r in p1_cfg["original_rows"]:
+            p1_specs.append((original, r["label"], p1_cfg["size"], r["text"], None))
+    build_plate("01-alphabet", p1_specs)
+
+    # Plate 2: Every tone-bearing letter across all tone variants (lc & UC)
+    p2_cfg = plates_cfg["02-tone-variants"]
+    build_plate("02-tone-variants", [(font, r["label"], p2_cfg["size"], r["text"], None) for r in p2_cfg["rows"]])
+
+    # Plate 3: Enlarged & reading-size spotlight on o͘ / O͘ and ⁿ / ᴺ spacing
+    p3_cfg = plates_cfg["03-spotlight-ou-nasal"]
+    p3_specs = []
+    for sec in p3_cfg["sections"]:
+        for r in sec["rows"]:
+            p3_specs.append((font, r["label"], sec["size"], r["text"], None))
+    if arch["monospace_cell"]:
+        for r in p3_cfg["monospace_rows"]:
+            p3_specs.append((font, r["label"], 36, r["text"], None))
+    build_plate("03-spotlight-ou-nasal", p3_specs)
+
+    # Plate 4: Combined-Unicode POJ dictionary words & spacing clusters
+    p4_cfg = plates_cfg["04-combined-words"]
+    p4_specs = []
+    base_label_map = {"o\u0358": "ou", "o\u0324": "o-dotbelow", "u\u0324": "u-dotbelow"}
+    for entry in p4_cfg["matrix"]:
+        line = "   ".join(s["text"] for s in entry["samples"])
+        b_lbl = base_label_map.get(ud.normalize("NFD", entry["base"]), entry["base"])
+        p4_specs.append((font, f"Words ({b_lbl})", p4_cfg["size"], line, None))
+    for r in p4_cfg["extra_rows"]:
+        p4_specs.append((font, r["label"], p4_cfg["size"], r["text"], None))
+    build_plate("04-combined-words", p4_specs)
+
+    # Plate 5: NFC vs NFD vs dot-first / tone-first visual & advance equivalence
+    p5_cfg = plates_cfg["05-normalization"]
+    p5_specs = []
+    for idx, s in enumerate(p5_cfg["strings"], 1):
+        nfd = ud.normalize("NFD", s)
+        nfc = ud.normalize("NFC", s)
+        df = re.sub("([\u0300-\u030d])\u0358", "\u0358\\1", nfd)
+        tf = re.sub(
+            "([ouOU])\u0324([\u0300-\u030d])",
+            lambda m: ud.normalize("NFC", m.group(1) + m.group(2)) + "\u0324",
+            nfd,
+        )
+        p5_specs.append((font, f"#{idx} NFC", p5_cfg["size"], nfc, None))
+        p5_specs.append((font, f"#{idx} NFD", p5_cfg["size"], nfd, None))
+        if df != nfd:
+            p5_specs.append((font, f"#{idx} dot-first", p5_cfg["size"], df, None))
+        if tf != nfd:
+            p5_specs.append((font, f"#{idx} tone-first", p5_cfg["size"], tf, None))
+    build_plate("05-normalization", p5_specs)
+
+    # Plate 6: Connected sentences, letter/word spacing, line-wrap & Han-Lo
+    p6_cfg = plates_cfg["06-sentences"]
+    p6_specs = []
+    for sec in p6_cfg["sections"]:
+        for r in sec["rows"]:
+            p6_specs.append((font, r["label"], sec["size"], r["text"], None))
+    if arch["has_cjk"]:
+        for r in p6_cfg["hanlo_rows"]:
+            p6_specs.append((font, r["label"], 22, r["text"], None))
+    build_plate("06-sentences", p6_specs)
+
+    # Plate 7: OpenType feature variants & context sweeps
+    p7_cfg = plates_cfg["07-features"]
+    p7_specs = [(font, "default", p7_cfg["size"], p7_cfg["sample"], None)]
+    for tag in gates["features"]:
+        p7_specs.append((font, f"feat: {tag}", p7_cfg["size"], p7_cfg["sample"], tag))
+    prioritized_flags = sorted(
+        gates["context_sweep_flags"],
+        key=lambda x: (0 if x[0] == "default" else 1, x[0], x[1], x[2]),
+    )
+    for feat, txt, reason in prioritized_flags[:12]:
+        farg = None if feat == "default" else feat
+        p7_specs.append((font, f"FLAG {feat} ({reason})", 40, txt, farg))
+    if not gates["features"]:
+        p7_specs.append((font, "double-hyphen check", p7_cfg["size"], "tńg--khì-o͘h  siá--lo̍h-lâi  chhui--loeh", None))
+    build_plate("07-features", p7_specs)
+
+    hard_failures = []
+    if gates["missing_codepoints"]:
+        hard_failures.append(f"I-01: {len(gates['missing_codepoints'])} missing mandatory codepoints ({', '.join(gates['missing_codepoints'][:8])})")
+    if gates["normalization_failures"]:
+        hard_failures.append(f"I-09: normalization failures on {list(gates['normalization_failures'])}")
+    if not gates["double_hyphen_preserved"]:
+        hard_failures.append("I-10: double hyphen `--` collapsed into single glyph")
+    if gates["monospace_mismatches"]:
+        hard_failures.append(f"I-11: monospace cell-width mismatch {gates['monospace_mismatches']}")
+    if gates["lsb_mismatches"]:
+        hard_failures.append(f"I-09: hmtx.lsb != glyf.xMin on {len(gates['lsb_mismatches'])} glyphs")
+    if gates["vmtx_missing_count"]:
+        hard_failures.append(f"I-11: {gates['vmtx_missing_count']} glyphs missing vmtx entries")
+    if gates["lost_original_features"]:
+        hard_failures.append(f"I-10: lost original features {gates['lost_original_features']}")
+    if gates["context_sweep_flags"]:
+        def_notdef = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] == "notdef"]
+        def_tittle = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] == "tittle"]
+        def_other = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] not in ("notdef", "tittle")]
+        feat_flags = [x for x in gates["context_sweep_flags"] if x[0] != "default"]
+        if def_notdef:
+            hard_failures.append(f"I-01: {len(def_notdef)} default context sweep notdef flags")
+        if def_tittle:
+            hard_failures.append(f"I-05: {len(def_tittle)} default context sweep tittle/fi-ligature flags")
+        if def_other:
+            hard_failures.append(f"I-03/I-06/I-07/I-08/I-10: {len(def_other)} default context sweep placement flags")
+        if feat_flags:
+            hard_failures.append(f"I-10: {len(feat_flags)} feature-scoped context sweep flags")
+    gates["hard_failures"] = hard_failures
+    gates["has_hard_failures"] = bool(hard_failures)
+
+    issues_meta = {
+        it["id"]: {
+            "id": it["id"],
+            "slug": it["slug"],
+            "title": it["title"],
+            "plates": it["plates"],
+            "check": it["check"][0],
+            "fix": it["fix"][0],
+            "samples": it["samples"],
+        }
+        for it in specimens["issues"]
+    }
+
+    meta = {
+        "schema_version": 2,
+        "candidate_path": str(font.resolve()),
+        "font": font.name,
+        "sha256": digest(font),
+        "original": original.name if (original and original.is_file()) else None,
+        "original_sha256": digest(original) if (original and original.is_file()) else None,
+        "instance": "default",
+        "renderer": "HarfBuzz",
+        "architecture": arch,
+        "features": gates["features"],
+        "deterministic_gates": gates,
+        "issues_meta": issues_meta,
+        "images": [p.name for p in images],
+        "image_dimensions": image_dims,
+        "image_hashes": {p.name: digest(p) for p in images},
+        "rows": rows_meta,
+    }
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "evidence.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    return meta, images
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("--original", type=Path, help="Original font file or directory for donor comparison")
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--deep", action="store_true")
+    args = parser.parse_args()
+
+    folder = args.input.is_dir()
+    candidates = sorted(args.input.rglob("*")) if folder else [args.input]
+    candidates = [p for p in candidates if p.is_file() and p.suffix.lower() in {".otf", ".ttf"}]
+    if not candidates:
+        parser.error("No TTF or OTF files found.")
+    if args.original and not args.original.exists():
+        parser.error(f"--original path does not exist: {args.original}")
+    if folder and args.original and not args.original.is_dir():
+        parser.error("For a folder input, supply an original directory with matching relative paths.")
+
+    for font in candidates:
+        rel = font.relative_to(args.input) if folder else Path(font.name)
+        orig = (args.original / rel) if (args.original and args.original.is_dir()) else args.original
+        dest = args.out / rel
+        dest.mkdir(parents=True, exist_ok=True)
+        prepare_evidence(font, orig, dest, deep_sweep=args.deep)
+        print(dest / "evidence.json")
+
+
+if __name__ == "__main__":
+    main()

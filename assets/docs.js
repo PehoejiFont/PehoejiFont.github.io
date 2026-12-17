@@ -83,7 +83,9 @@
     { page: 'catalog.html#forks-explorer', section: 'Google Fonts Survey', title: 'Upstream Fork Directory (989 Repositories)', desc: 'Browse all 989 repositories forked into github.com/PehoejiFont with upstream links and family lists.', tags: 'forks tsv github upstream pull request' },
     { page: 'problems.html', section: 'Practical Guides', title: 'Troubleshooting & Platform Differences', desc: 'Symptom-by-symptom diagnosis for tofu boxes, floating dots, borrowed glyphs, dotted i̍, NFKC loss, search misses, and macOS/Windows differences.', tags: 'problems fix troubleshoot tofu box mac coretext windows directwrite pdf' },
     { page: 'makers.html', section: 'Practical Guides', title: 'Font Maker’s Implementation Guide', desc: 'Complete recipe for adding POJ to a font: glyph table, anchors, full AFDKO/feaLib code, 8 OpenType rules, vertical metrics, CFF vs TTF, variable fonts.', tags: 'makers recipe afdko fealib opentype anchors ccmp mark mkmk gdef metrics variable cff' },
-    { page: 'makers.html#fea-code', section: 'Font Maker’s Guide', title: 'AFDKO / feaLib OpenType Feature Code Sketch', desc: 'Copy-ready OpenType feature code for DotlessI, POJLigatures (NFC/NFD/reverse), MarkTop, MarkTopRight, GDEF, and mkmk.', tags: 'fea afdko fealib code sketch ccmp mark mkmk gdef' }
+    { page: 'makers.html#fea-code', section: 'Font Maker’s Guide', title: 'AFDKO / feaLib OpenType Feature Code Sketch', desc: 'Copy-ready OpenType feature code for DotlessI, POJLigatures (NFC/NFD/reverse), MarkTop, MarkTopRight, GDEF, and mkmk.', tags: 'fea afdko fealib code sketch ccmp mark mkmk gdef' },
+    { page: 'skill.html', section: 'Practical Guides', title: 'AI Auto-Refine Skill (Why & How)', desc: 'Visualized POJ & Hakka Pha̍k-fa-sṳ Unicode background, 11 Before/After failure patterns (I-01–I-11), 7 HarfBuzz audit plates, PojTofuTrap, and 3-stage closed-loop auto-refinement.', tags: 'skill auto refine loop I-01 I-11 poj-auto-refine poj-mark-design poj-font-design-guideline tofu trap ccmp nfc nfd phak-fa-su hakka u+030a fi̍t fů sṳ̊' },
+    { page: 'skill.html#phak-fa-su', section: 'AI Auto-Refine Skill', title: 'Hakka Pha̍k-fa-sṳ (客語白話字) Support & fi-Ligature Trap', desc: 'Sixian 6-tone & Hailu 7-tone U+030A ring above (fů, sṳ̊), ṳ/Ṳ 3-way normalization, y/Y tones, and GSUB LookupList[0..2] ordering ahead of liga (fi̍t, fi̊).', tags: 'phak-fa-su hakka sixian hailu u+030a uring sṳ̊ sṳ̍t fi̍t fi̊ yring ẙ lookuplist liga ccmp' }
   ];
 
   var SEARCH_INDEX_ZH = [
@@ -111,7 +113,9 @@
     { page: 'catalog.html#forks-explorer', section: 'Google Fonts 普查', title: '989 個上游 Fork 儲存庫清單', desc: '瀏覽 PehoejiFont 組織底下全部 989 個 Fork 與對應上游字型專案。', tags: 'forks tsv github 上游 pull request' },
     { page: 'problems.html', section: '實務指南', title: '疑難排解與跨平台（Mac / Windows）差異', desc: '11 種常見故障症狀診斷：豆腐字、浮動圓點、單字補字、i̍ 殘留點、字距破版、NFKC 遺失鼻化、PDF 亂碼與引擎差異。', tags: '疑難排解 故障 豆腐字 mac coretext windows directwrite pdf 搜尋' },
     { page: 'makers.html', section: '實務指南', title: '字型開發者實作指南（OpenType 配方）', desc: '新增 POJ 支援的完整配方：字形與 cmap、錨點、AFDKO/feaLib 程式碼範本、8 條規則、垂直度量與測試流程。', tags: '字型開發 配方 afdko fealib opentype 錨點 ccmp mark mkmk gdef 度量 可變字型 cff' },
-    { page: 'makers.html#fea-code', section: '字型開發者指南', title: 'AFDKO / feaLib OpenType 功能程式碼範本', desc: '可直接複製的 DotlessI、POJLigatures（NFC/NFD/反向）、MarkTop、MarkTopRight、GDEF 與 mkmk 範本。', tags: 'fea afdko fealib 程式碼 範本 ccmp mark mkmk gdef' }
+    { page: 'makers.html#fea-code', section: '字型開發者指南', title: 'AFDKO / feaLib OpenType 功能程式碼範本', desc: '可直接複製的 DotlessI、POJLigatures（NFC/NFD/反向）、MarkTop、MarkTopRight、GDEF 與 mkmk 範本。', tags: 'fea afdko fealib 程式碼 範本 ccmp mark mkmk gdef' },
+    { page: 'skill.html', section: '實務指南', title: 'AI 自動精修技能（Why & How 視覺化原理與流程）', desc: '台語白話字、教育部羅馬字與客語白話字 Unicode 原理、11 種前後對照故障圖庫（I-01–I-11）、7 張 HarfBuzz 檢驗圖版、PojTofuTrap 與三階段閉環自動精修流程。', tags: 'skill 自動精修 閉環 故障 I-01 I-11 poj-auto-refine poj-mark-design 豆腐字 nfc nfd 漢羅 羅馬字 客語白話字 pha̍k-fa-sṳ 客家話 海陸 四縣' },
+    { page: 'skill.html#phak-fa-su', section: 'AI 自動精修技能', title: '客語白話字（Pha̍k-fa-sṳ）完整支援與 fi 連字保護', desc: '四縣六調與海陸七調 U+030A 上圓圈（fů、sṳ̊）、ṳ/Ṳ 三序正規化、y/Y 聲調與 GSUB LookupList[0..2] 先於 liga 保護 fi̍t／fi̊。', tags: '客語白話字 客家話 四縣 海陸 陽去 陽入 u+030a ṳ sṳ̊ sṳ̍t fů fi̍t fi̊ 連字 lookuplist ccmp' }
   ];
 
   var SEARCH_INDEX = IS_ZH ? SEARCH_INDEX_ZH : SEARCH_INDEX_EN;

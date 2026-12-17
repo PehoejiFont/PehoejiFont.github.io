@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 286" role="img" aria-label="Three-stage closed-loop POJ font refinement architecture">
+  <style>
+    .box{fill:var(--surface,#ffffff);stroke:var(--line-strong,#c4c0b8);stroke-width:1.8;rx:12}
+    .box-stage{fill:var(--surface-alt,#f3efe8)}
+    .box-gate{fill:var(--seal-soft,#fce8e2);stroke:var(--seal,#c4320a)}
+    .hd{font-family:var(--font-sans,system-ui,sans-serif);font-size:14.5px;font-weight:700;fill:var(--accent,#0f4c81)}
+    .sub{font-family:var(--font-sans,system-ui,sans-serif);font-size:12px;fill:var(--ink,#1d1d1f)}
+    .mut{font-family:ui-monospace,Menlo,monospace;font-size:10.8px;fill:var(--muted,#57606a)}
+    .arr{stroke:var(--accent,#0f4c81);stroke-width:2.2;fill:none;marker-end:url(#ah)}
+    .arr-loop{stroke:var(--seal,#c4320a);stroke-width:2.2;fill:none;stroke-dasharray:6 4;marker-end:url(#ah-loop)}
+    .lbl-loop{font-family:var(--font-sans,system-ui,sans-serif);font-size:12px;font-weight:700;fill:var(--seal,#c4320a)}
+    .lbl-pass{font-family:var(--font-sans,system-ui,sans-serif);font-size:11.5px;font-weight:700;fill:var(--good,#126e3d)}
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--accent,#0f4c81)"/></marker>
+    <marker id="ah-loop" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--seal,#c4320a)"/></marker>
+  </defs>
+  <rect class="box box-stage" x="14" y="34" width="222" height="128" rx="10"/>
+  <text class="hd" x="28" y="60">Stage 1 · Build / Repair</text>
+  <text class="mut" x="28" y="80">poj-mark-design</text>
+  <text class="sub" x="28" y="102">build_poj.py (TTF / OTF CFF,</text>
+  <text class="sub" x="28" y="120">Mono, Variable, CJK vmtx)</text>
+  <text class="mut" x="28" y="142">ccmp + mark + mkmk + ⁿ/ᴺ kern</text>
+
+  <line class="arr" x1="236" y1="98" x2="268" y2="98"/>
+
+  <rect class="box box-stage" x="270" y="34" width="244" height="128" rx="10"/>
+  <text class="hd" x="284" y="60">Stage 2 · Evidence &amp; Gates</text>
+  <text class="mut" x="284" y="80">prepare.py + context_sweep.py</text>
+  <text class="sub" x="284" y="102">7 HarfBuzz PNG specimen plates</text>
+  <text class="sub" x="284" y="120">+ 8 deterministic gates</text>
+  <text class="mut" x="284" y="142">SHA-256 lock · PojTofuTrap live</text>
+
+  <line class="arr" x1="514" y1="98" x2="546" y2="98"/>
+
+  <rect class="box box-gate" x="548" y="34" width="232" height="128" rx="10"/>
+  <text class="hd" style="fill:var(--seal,#c4320a)" x="562" y="60">Fresh AI Critic Gate</text>
+  <text class="mut" x="562" y="80">Independent critic (I-01..I-11)</text>
+  <text class="sub" x="562" y="102">Inspects all 7 PNG plates with</text>
+  <text class="sub" x="562" y="120">fresh context (no build bias)</text>
+  <text class="mut" x="562" y="142">Outputs review.json + fixes</text>
+
+  <line class="arr" x1="780" y1="98" x2="836" y2="98"/>
+  <text class="lbl-pass" x="784" y="84">0 issues</text>
+
+  <rect class="box" style="stroke:var(--good,#126e3d);fill:var(--good-soft,#e6f4ea)" x="838" y="34" width="188" height="128" rx="10"/>
+  <text class="hd" style="fill:var(--good,#126e3d)" x="852" y="60">Release &amp; Report</text>
+  <text class="mut" x="852" y="80">report.py + sync_woff2</text>
+  <text class="sub" x="852" y="102">2-Part HTML report +</text>
+  <text class="sub" x="852" y="120">verified WOFF2 subsets</text>
+  <text class="mut" x="852" y="142">Table/shaping &amp; 0 .notdef</text>
+
+  <path class="arr-loop" d="M 664 162 L 664 226 L 392 226 L 392 165"/>
+  <rect class="box" x="412" y="198" width="230" height="54" rx="8"/>
+  <text class="lbl-loop" x="426" y="220">Issues found (Round 1..4)</text>
+  <text class="mut" x="426" y="238">round_N_fix.py → apply-fix → Round N+1</text>
+</svg>
