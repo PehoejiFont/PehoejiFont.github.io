@@ -213,13 +213,13 @@
     "css_name": "WDXL Lubrifont TC POJ",
     "category": "Display",
     "designer": "NightFurySL2001",
-    "mode": "upstream-ready",
-    "desc": "滑油字 — Display Traditional Chinese Han-Lo font with native upstream Technique B + A POJ",
+    "mode": "repaired",
+    "desc": "滑油字 — Display Traditional Chinese Han-Lo font repaired for coastal o̤/ṳ, stacked Ŏ̤/O̤̍, and Hakka ů/ẙ",
     "ttf_name": "WDXLLubrifontTC-Regular.ttf",
     "woff2_name": "WDXLLubrifontTC-Regular.woff2",
     "spec_name": "WDXLLubrifontTC-Regular.png",
     "ttf_size_mb": 9.9,
-    "woff2_size_kb": 90,
+    "woff2_size_kb": 93,
     "ttf_url": "https://github.com/google/fonts/raw/main/ofl/wdxllubrifonttc/WDXLLubrifontTC-Regular.ttf",
     "repo_url": "https://github.com/NightFurySL2001/WD-XL-font"
   }

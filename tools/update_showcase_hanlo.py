@@ -86,7 +86,7 @@ def build_section_en() -> str:
       <div class="showcase-section-header">
         <div>
           <h2>Han-Lo (zh-tw) — {len(HANLO)} Fonts</h2>
-          <p class="showcase-section-desc">Traditional Chinese (Taiwan <code>zh-tw</code>) + POJ fonts for mixed Han-Lo (漢羅) typesetting (Bpmf IVS fonts skipped). Includes 5 upgraded <code>needs-work</code> families, 6 repaired families, and 3 native upstream POJ families. Live previews use lightweight Han-Lo WOFF2 subsets; full CJK + POJ TTFs are hosted in each <code>PehoejiFont</code> fork.</p>
+          <p class="showcase-section-desc">Traditional Chinese (Taiwan <code>zh-tw</code>) + POJ fonts for mixed Han-Lo (漢羅) typesetting (Bpmf IVS fonts skipped). Includes 5 upgraded <code>needs-work</code> families, 7 repaired families, and 2 native upstream POJ families. Live previews use lightweight Han-Lo WOFF2 subsets; full CJK + POJ TTFs are hosted in each <code>PehoejiFont</code> fork.</p>
         </div>
       </div>
       <div class="showcase-grid">
@@ -142,7 +142,7 @@ def build_section_zh() -> str:
       <div class="showcase-section-header">
         <div>
           <h2>漢羅（zh-tw）— {len(HANLO)} 套</h2>
-          <p class="showcase-section-desc">支援台灣繁體中文（<code>zh-tw</code>）與台語白話字（POJ）的漢羅混排字型（已略過注音 IVS 字型）。包含 5 套全新補完 POJ、6 套修復塑形缺陷，以及 3 套上游已完整支援 POJ 的字型。網頁預覽採用輕量漢羅 WOFF2 子集，完整 CJK＋POJ TTF 託管於各 <code>PehoejiFont</code> Fork 儲存庫。</p>
+          <p class="showcase-section-desc">支援台灣繁體中文（<code>zh-tw</code>）與台語白話字（POJ）的漢羅混排字型（已略過注音 IVS 字型）。包含 5 套全新補完 POJ、7 套修復塑形缺陷，以及 2 套上游已完整支援 POJ 的字型。網頁預覽採用輕量漢羅 WOFF2 子集，完整 CJK＋POJ TTF 託管於各 <code>PehoejiFont</code> Fork 儲存庫。</p>
         </div>
       </div>
       <div class="showcase-grid">
