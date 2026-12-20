@@ -30,8 +30,10 @@ Evaluate every category `I-01` through `I-11` against [`references/poj-knowledge
 Write `WORK/<FACE>/review.json` conforming to [`references/poj-knowledge-and-issues.md`](references/poj-knowledge-and-issues.md) Section 4, then compile (pass `--font` if `INPUT` moved since Step 1):
 
 ```sh
-python3 <SKILL_DIR>/tools/report.py WORK/<FACE>/evidence.json WORK/<FACE>/review.json --out REPORTS/<STEM>.html [--font INPUT] [--rounds ROUNDS.json]
+python3 <SKILL_DIR>/tools/report.py WORK/<FACE>/evidence.json WORK/<FACE>/review.json --out REPORTS/<STEM>.html [--font INPUT] [--rounds ROUNDS.json] [--scope SCOPE.json]
 ```
+
+`--scope SCOPE.json` (optional) records an audit-scope decision instead of hand-editing evidence: keys `rule`, `out_of_scope_codepoints` (list or `"all"`), `out_of_scope_features`, `out_of_scope_chars`, and `visual_false_positives` (`{feature, text, reason, evidence}`, reason required). Matching gate items move to `deterministic_gates.scope_exclusions`, hard failures are recomputed, and the gate table shows a *Scope exclusions* row. Use it only for items you verified visually or that the brief puts out of scope.
 
 ## 4. Completion criteria
 

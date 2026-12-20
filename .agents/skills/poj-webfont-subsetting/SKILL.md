@@ -24,7 +24,7 @@ Run the bundled encoder and verifier using a Python 3.10+ environment with `font
   python3 <SKILL_DIR>/tools/sync_woff2.py SOURCE_FONT --out SITE/FONT-subset.woff2 --text-file CHARS.txt \
     --unicodes "U+0020-024F,U+0250-02FF,U+0300-036F,U+1D00-1DBF,U+1E00-1EFF,U+2000-209F,U+25CC,U+3000-303F,U+FF01-FF5E"
   ```
-  Retains `--layout-features='*'` and OpenType closure, verifying `GSUB`/`GPOS`/`GDEF` survival, `--text-file` zero `.notdef`, and HarfBuzz shaping parity. Include `U+FE00-FE0F,U+E0100-E01EF` when preserving IVS (`cmap` format 14) ruby fonts, and pass `--allow-partial` for CJK-only `unicode-range` slices that intentionally omit Latin/POJ.
+  Retains `--layout-features='*'` and OpenType closure, verifying `GSUB`/`GPOS`/`GDEF` survival, `--text-file` zero `.notdef`, and HarfBuzz shaping parity. Include `U+FE00-FE0F,U+E0100-E01EF` when preserving IVS (`cmap` format 14) ruby fonts, and pass `--allow-partial` for CJK-only `unicode-range` slices that intentionally omit Latin/POJ. For a full (non-subset) font that knowingly lacks out-of-scope codepoints (e.g. U+0237, Hakka-only extras), pass `--allow-source-gaps`: mandatory codepoints absent from the SOURCE are not demanded and are listed in `source_gaps_allowed`; every other check still applies.
 
 ## 2. Verify served CSS & browser rendering
 

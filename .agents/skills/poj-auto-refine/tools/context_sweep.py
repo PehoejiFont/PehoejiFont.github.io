@@ -5,7 +5,9 @@ context_sweep.py — Deterministic POJ & Pha̍k-fa-sṳ context x feature shapin
 Runs HarfBuzz context shaping across POJ + Pha̍k-fa-sṳ prefixes + OpenType GSUB features and checks:
   - cmap completeness against mandatory POJ/Coastal/KPL/Pha̍k-fa-sṳ repertoire (I-01)
   - NFC == NFD == dot-first == tone-first advance & visual equivalence (I-09)
-  - context x feature defects: notdef, inside, far, tittle (I-05, I-07, I-10)
+  - context x feature defects: notdef, inside, far, tittle (I-05, I-07, I-10); bbox-inside hits whose ink is
+    clear of the base and not enclosed are reported separately as non-hard context_sweep_advisory (inside-clear)
+  - stale hmtx.lsb on non-POJ upstream glyphs: advisory lsb_mismatches_other_*
   - neutral-tone double hyphen `--` & fi̍t/fi̊ ligature shield preservation (I-10)
   - hmtx.lsb == glyf.xMin, vmtx completeness, monospace cell width, original feature retention (I-09, I-11)
 """
@@ -16,6 +18,7 @@ import sys
 import unicodedata as ud
 from pathlib import Path
 
+from fontTools.pens.basePen import BasePen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
@@ -121,6 +124,66 @@ def detect_monospace_cell(hb_font: hb.Font):
         if w > 0:
             return w
     return None
+
+
+# 'inside' confirmation on rasterized ink (see truly_inside); tune with care -- validated on the PehoejiFont corpus
+INSIDE_MIN_SIDES = 3
+INSIDE_TOUCH_CELLS = 1
+_INSIDE_DEBUG = None  # set to a list to record (sides, gap_cells) per candidate
+
+
+class _FlattenPen(BasePen):
+    """Collect glyph contours as flattened polylines (font units)."""
+
+    def __init__(self, glyphSet, steps=8):
+        super().__init__(glyphSet)
+        self.contours, self.cur, self.steps = [], [], steps
+
+    def _moveTo(self, pt):
+        self.cur = [pt]
+
+    def _lineTo(self, pt):
+        self.cur.append(pt)
+
+    def _curveToOne(self, p1, p2, p3):
+        p0 = self._getCurrentPoint()
+        for i in range(1, self.steps + 1):
+            t = i / self.steps
+            mt = 1 - t
+            self.cur.append((mt**3 * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t**3 * p3[0],
+                             mt**3 * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t**3 * p3[1]))
+
+    def _qCurveToOne(self, p1, p2):
+        p0 = self._getCurrentPoint()
+        for i in range(1, self.steps + 1):
+            t = i / self.steps
+            mt = 1 - t
+            self.cur.append((mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0],
+                             mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1]))
+
+    def _closePath(self):
+        if len(self.cur) > 2:
+            self.contours.append(self.cur)
+        self.cur = []
+
+    _endPath = _closePath
+
+
+def _raster_cells(contours, cell):
+    """Even-odd scanline fill -> set of (ix, iy) cells of size `cell` (glyph origin at 0,0)."""
+    cells = set()
+    if not contours:
+        return cells
+    ys = [p[1] for c in contours for p in c]
+    edges = [(c[i - 1], c[i]) for c in contours for i in range(len(c))]
+    for iy in range(int(min(ys) // cell), int(max(ys) // cell) + 1):
+        yc = (iy + 0.5) * cell
+        xs = sorted(a[0] + (yc - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
+                    for a, b in edges if (a[1] <= yc < b[1]) or (b[1] <= yc < a[1]))
+        for x0, x1 in zip(xs[0::2], xs[1::2]):
+            for ix in range(int(round(x0 / cell)), int(round(x1 / cell))):
+                cells.add((ix, iy))
+    return cells
 
 
 def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
@@ -272,26 +335,44 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
 
     # 5. Table integrity checks: hmtx.lsb == glyf.xMin (I-09), vmtx coverage (I-11), original feature retention (I-10)
     lsb_mismatches = []
+    lsb_mismatches_other = []
     if "glyf" in ft:
         ft_full = TTFont(str(path))
         glyf = ft_full["glyf"]
         hmtx = ft_full["hmtx"]
         mandatory_gns = {cmap[cp] for cp in MANDATORY_CPS if cp in cmap}
+        orig_gns = None
+        if original and original.is_file():
+            try:
+                orig_gns = set(TTFont(str(original), lazy=True).getGlyphOrder())
+            except Exception:
+                orig_gns = None
+            if orig_gns is not None and len(orig_gns & set(order)) < 0.5 * len(orig_gns):
+                orig_gns = None  # glyph names were not preserved (e.g. CID -> glyf); cannot tell new glyphs apart
         for gn in order:
+            gl = glyf[gn]
+            if gl.numberOfContours == 0:
+                continue
+            try:
+                gl.recalcBounds(glyf)
+                bad = hmtx[gn][1] != gl.xMin
+            except Exception:
+                continue
+            if not bad:
+                continue
+            # Hard: POJ-named glyphs and every glyph that is new relative to --original (added by the build).
+            # Advisory: other stale upstream glyphs (lsb_mismatches_other) -- they still overprint in renderers
+            # that trust hmtx, so fix them when practical, but they are not POJ build defects.
             if (
-                gn in mandatory_gns
+                (orig_gns is not None and gn not in orig_gns)
+                or gn in mandatory_gns
                 or "_uni03" in gn
                 or gn.startswith(("o_", "O_", "a_", "e_", "i_", "u_", "m_", "n_", "y_", "M_", "N_", "Y_", "I_", "A_", "E_", "U_", "uni03", "uni1E", "uni207F", "uni1D3A", "dotless", "u0324", "U0324"))
                 or ".poj" in gn
             ):
-                gl = glyf[gn]
-                if gl.numberOfContours != 0:
-                    try:
-                        gl.recalcBounds(glyf)
-                        if hmtx[gn][1] != gl.xMin:
-                            lsb_mismatches.append([gn, hmtx[gn][1], gl.xMin])
-                    except Exception:
-                        pass
+                lsb_mismatches.append([gn, hmtx[gn][1], gl.xMin])
+            else:
+                lsb_mismatches_other.append([gn, hmtx[gn][1], gl.xMin])
         ft_full.close()
 
     vmtx_missing = []
@@ -315,8 +396,45 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
         orig_ft.close()
 
     # 6. Context x feature sweep (I-05, I-07, I-10)
+    upm = ft["head"].unitsPerEm
+    cell = upm / 150.0
+    ink_cache = {}
+
+    def ink(gid):
+        if gid not in ink_cache:
+            pen = _FlattenPen(gs)
+            try:
+                gs[order[gid]].draw(pen)
+            except Exception:
+                pass
+            ink_cache[gid] = _raster_cells(pen.contours, cell)
+        return ink_cache[gid]
+
+    def truly_inside(bgid, bx, by, mgid, mx, my, key=None):
+        """Confirm a bbox 'inside' hit on real ink: the mark touches the base ink (1-cell clearance),
+        or base ink encloses the mark on >= 3 of 4 sides (e.g. a ring dropped between the stems of U).
+        Script/swash bases whose bbox merely spans a clear mark are not flagged."""
+        sbx, sby, smx, smy = (int(round(v / cell)) for v in (bx, by, mx, my))
+        base = {(i + sbx, j + sby) for i, j in ink(bgid)}
+        mark = {(i + smx, j + smy) for i, j in ink(mgid)}
+        if not base or not mark:
+            return True
+        mxs = [i for i, _ in mark]
+        mys = [j for _, j in mark]
+        x0, x1, y0, y1 = min(mxs), max(mxs), min(mys), max(mys)
+        row = [i for i, j in base if y0 <= j <= y1]
+        col = [j for i, j in base if x0 <= i <= x1]
+        sides = (any(i < x0 for i in row) + any(i > x1 for i in row)
+                 + any(j < y0 for j in col) + any(j > y1 for j in col))
+        near = [(a, b) for a, b in base if x0 - 12 <= a <= x1 + 12 and y0 - 12 <= b <= y1 + 12]
+        gap = min((max(abs(i - a), abs(j - b)) for i, j in mark for a, b in near), default=99)
+        if _INSIDE_DEBUG is not None:
+            _INSIDE_DEBUG.append((key, sides, gap))
+        return gap <= INSIDE_TOUCH_CELLS or sides >= INSIDE_MIN_SIDES
+
     pref_l = ([""] + list(POJ) + [a + b for a in POJ for b in POJ]) if deep_prefixes else PREFIX_L
     flags = {}
+    advisory = {}
 
     def flag(feat, text, cluster, reason):
         flags.setdefault((feat or "default", cluster, reason), text)
@@ -364,8 +482,15 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
                                 flag(feat, text, t, "far")
                             ov = min(my1, by1) - max(my0, by0)
                             hov = min(mx1, bx1) - max(mx0, bx0)
-                            if ov > 0.6 * mh and hov > 0.5 * max(mx1 - mx0, 1) and my1 > by0 + 1:
-                                flag(feat, text, t, "inside")
+                            if (ov > 0.6 * mh and hov > 0.5 * max(mx1 - mx0, 1) and my1 > by0 + 1
+                                    and (feat or "default", t, "inside") not in flags):
+                                if truly_inside(base[0], base[1], base[2], gid, x, y, (feat or "default", text)):
+                                    flag(feat, text, t, "inside")
+                                else:
+                                    # bbox says inside but the ink is clear and not enclosed (typically a swash
+                                    # or script loop widening the bbox): advisory only -- review visually, since
+                                    # a crowded-but-clear mark can still be a placement defect
+                                    advisory.setdefault((feat or "default", t, "inside-clear"), text)
                         if tn[0] == "i" and len(tn) > 1 and ord(tn[1]) in TOP_MARKS:
                             bare = shape(p + "i", feat)
                             bare_dli = shape(p + "\u0131", feat)
@@ -386,6 +511,7 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
 
     ft.close()
     sweep_flags = [[f, txt, r] for (f, _, r), txt in sorted(flags.items())]
+    sweep_advisory = [[f, txt, r] for (f, c, r), txt in sorted(advisory.items()) if (f, c, "inside") not in flags]
     return {
         "font": path.name,
         "path": str(path.resolve()),
@@ -397,10 +523,13 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
         "double_hyphen_preserved": double_hyphen_ok,
         "monospace_mismatches": mono_mismatches,
         "lsb_mismatches": lsb_mismatches,
+        "lsb_mismatches_other_count": len(lsb_mismatches_other),
+        "lsb_mismatches_other_sample": lsb_mismatches_other[:10],
         "vmtx_missing_count": len(vmtx_missing),
         "vmtx_missing_sample": vmtx_missing[:10],
         "lost_original_features": lost_features,
         "context_sweep_flags": sweep_flags,
+        "context_sweep_advisory": sweep_advisory,
     }
 
 

@@ -173,6 +173,39 @@ def inspect_architecture(font_path: Path, mono_cell):
     return arch
 
 
+def compute_hard_failures(gates: dict) -> list[str]:
+    """Hard deterministic gate failures (also re-run by report.py after --scope exclusions)."""
+    hard_failures = []
+    if gates["missing_codepoints"]:
+        hard_failures.append(f"I-01: {len(gates['missing_codepoints'])} missing mandatory codepoints ({', '.join(gates['missing_codepoints'][:8])})")
+    if gates["normalization_failures"]:
+        hard_failures.append(f"I-09: normalization failures on {list(gates['normalization_failures'])}")
+    if not gates["double_hyphen_preserved"]:
+        hard_failures.append("I-10: double hyphen `--` collapsed into single glyph")
+    if gates["monospace_mismatches"]:
+        hard_failures.append(f"I-11: monospace cell-width mismatch {gates['monospace_mismatches']}")
+    if gates["lsb_mismatches"]:
+        hard_failures.append(f"I-09: hmtx.lsb != glyf.xMin on {len(gates['lsb_mismatches'])} glyphs")
+    if gates["vmtx_missing_count"]:
+        hard_failures.append(f"I-11: {gates['vmtx_missing_count']} glyphs missing vmtx entries")
+    if gates["lost_original_features"]:
+        hard_failures.append(f"I-10: lost original features {gates['lost_original_features']}")
+    if gates["context_sweep_flags"]:
+        def_notdef = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] == "notdef"]
+        def_tittle = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] == "tittle"]
+        def_other = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] not in ("notdef", "tittle")]
+        feat_flags = [x for x in gates["context_sweep_flags"] if x[0] != "default"]
+        if def_notdef:
+            hard_failures.append(f"I-01: {len(def_notdef)} default context sweep notdef flags")
+        if def_tittle:
+            hard_failures.append(f"I-05: {len(def_tittle)} default context sweep tittle/fi-ligature flags")
+        if def_other:
+            hard_failures.append(f"I-03/I-06/I-07/I-08/I-10: {len(def_other)} default context sweep placement flags")
+        if feat_flags:
+            hard_failures.append(f"I-10: {len(feat_flags)} feature-scoped context sweep flags")
+    return hard_failures
+
+
 def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: bool = False):
     specimens = json.loads(find_specimens_path().read_text(encoding="utf-8"))
     plates_cfg = specimens["plates"]
@@ -273,36 +306,8 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         p7_specs.append((font, "double-hyphen check", p7_cfg["size"], "tńg--khì-o͘h  siá--lo̍h-lâi  chhui--loeh", None))
     build_plate("07-features", p7_specs)
 
-    hard_failures = []
-    if gates["missing_codepoints"]:
-        hard_failures.append(f"I-01: {len(gates['missing_codepoints'])} missing mandatory codepoints ({', '.join(gates['missing_codepoints'][:8])})")
-    if gates["normalization_failures"]:
-        hard_failures.append(f"I-09: normalization failures on {list(gates['normalization_failures'])}")
-    if not gates["double_hyphen_preserved"]:
-        hard_failures.append("I-10: double hyphen `--` collapsed into single glyph")
-    if gates["monospace_mismatches"]:
-        hard_failures.append(f"I-11: monospace cell-width mismatch {gates['monospace_mismatches']}")
-    if gates["lsb_mismatches"]:
-        hard_failures.append(f"I-09: hmtx.lsb != glyf.xMin on {len(gates['lsb_mismatches'])} glyphs")
-    if gates["vmtx_missing_count"]:
-        hard_failures.append(f"I-11: {gates['vmtx_missing_count']} glyphs missing vmtx entries")
-    if gates["lost_original_features"]:
-        hard_failures.append(f"I-10: lost original features {gates['lost_original_features']}")
-    if gates["context_sweep_flags"]:
-        def_notdef = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] == "notdef"]
-        def_tittle = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] == "tittle"]
-        def_other = [x for x in gates["context_sweep_flags"] if x[0] == "default" and x[2] not in ("notdef", "tittle")]
-        feat_flags = [x for x in gates["context_sweep_flags"] if x[0] != "default"]
-        if def_notdef:
-            hard_failures.append(f"I-01: {len(def_notdef)} default context sweep notdef flags")
-        if def_tittle:
-            hard_failures.append(f"I-05: {len(def_tittle)} default context sweep tittle/fi-ligature flags")
-        if def_other:
-            hard_failures.append(f"I-03/I-06/I-07/I-08/I-10: {len(def_other)} default context sweep placement flags")
-        if feat_flags:
-            hard_failures.append(f"I-10: {len(feat_flags)} feature-scoped context sweep flags")
-    gates["hard_failures"] = hard_failures
-    gates["has_hard_failures"] = bool(hard_failures)
+    gates["hard_failures"] = compute_hard_failures(gates)
+    gates["has_hard_failures"] = bool(gates["hard_failures"])
 
     issues_meta = {
         it["id"]: {

@@ -17,7 +17,7 @@ Execute against any built `.ttf` or `.otf` (using a Python 3.10+ environment wit
 python3 <SKILL_DIR>/tools/context_sweep.py FONT [--original ORIG_FONT] --out sweep.json [--deep]
 ```
 
-`context_sweep.py` always exits `0`, prints `X/N faces flagged` to stderr, and writes `sweep.json` keyed by font stem (`{ "<stem>": { ... } }`), reporting `missing_codepoints`, `normalization_failures`, `normalization_warnings`, `double_hyphen_preserved`, `monospace_mismatches`, `lsb_mismatches`, `vmtx_missing_count`, `lost_original_features`, and `context_sweep_flags` (mapped to `I-01`–`I-11` per `references/poj-knowledge-and-issues.md` Section 4).
+`context_sweep.py` always exits `0`, prints `X/N faces flagged` to stderr, and writes `sweep.json` keyed by font stem (`{ "<stem>": { ... } }`), reporting `missing_codepoints`, `normalization_failures`, `normalization_warnings`, `double_hyphen_preserved`, `monospace_mismatches`, `lsb_mismatches`, `vmtx_missing_count`, `lost_original_features`, and `context_sweep_flags` (mapped to `I-01`–`I-11` per `references/poj-knowledge-and-issues.md` Section 4). Non-gating extras: `context_sweep_advisory` (`inside-clear`: the mark is inside the base bbox but its rasterized ink is clear of the base and not enclosed on ≥3 sides — usually a swash/script loop; review visually, since a crowded mark can still be a defect) and `lsb_mismatches_other_count/_sample` (stale lsb on upstream non-POJ glyphs; with `--original`, any glyph new to the build is checked as hard `lsb_mismatches`).
 
 ## 2. Generate visual plates & targeted zooms
 

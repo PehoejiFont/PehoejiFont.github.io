@@ -94,6 +94,7 @@ def build_and_verify_woff2(
     subset_text: Path | None = None,
     unicodes: str | None = None,
     allow_partial: bool = False,
+    allow_source_gaps: bool = False,
 ) -> dict:
     src_font = src_font.resolve()
     out_woff2 = out_woff2.resolve()
@@ -174,6 +175,14 @@ def build_and_verify_woff2(
         dec_hb = hb.Font(hb.Face(decoded.read_bytes()))
 
         verify_strings = list(POJ_VERIFY_STRINGS)
+        source_cmap = TTFont(str(src_font), lazy=True).getBestCmap() or {}
+        source_gaps = []
+        if allow_source_gaps:
+            # Full fonts that knowingly lack out-of-scope codepoints (Hakka/KPL extras, U+0237, U+030A...):
+            # do not demand what the SOURCE itself lacks, and skip verify strings the SOURCE cannot shape.
+            # Every other check (table parity, glyf equality, shaping parity) still applies.
+            source_gaps = [f"U+{cp:04X}" for cp in MANDATORY_CPS if cp not in source_cmap]
+            verify_strings = [s for s in verify_strings if shape_signature(src_hb, s)[0] == 0]
         if allow_partial and is_subset:
             # On partial/CJK-only slices, verify only strings whose codepoints are in the subset cmap
             verify_strings = [
@@ -196,7 +205,10 @@ def build_and_verify_woff2(
 
         missing_mandatory = []
         if not (allow_partial and is_subset):
-            missing_mandatory = [f"U+{cp:04X}" for cp in MANDATORY_CPS if cp not in decoded_cmap]
+            missing_mandatory = [
+                f"U+{cp:04X}" for cp in MANDATORY_CPS
+                if cp not in decoded_cmap and not (allow_source_gaps and cp not in source_cmap)
+            ]
 
         if mismatched_tables or nd or shaping_diffs or missing_mandatory:
             raise RuntimeError(
@@ -234,6 +246,7 @@ def build_and_verify_woff2(
             "poj_notdef_count": nd,
             "shaping_diffs": shaping_diffs,
             "missing_mandatory_count": len(missing_mandatory),
+            "source_gaps_allowed": source_gaps,
             "mirrors": synced_mirrors,
             "ok": True,
         }
@@ -248,6 +261,9 @@ def main():
     parser.add_argument("--text-file", type=Path)
     parser.add_argument("--unicodes")
     parser.add_argument("--allow-partial", action="store_true", help="Allow partial/CJK-only slices without full POJ repertoire")
+    parser.add_argument("--allow-source-gaps", action="store_true",
+                        help="Full fonts only: accept mandatory codepoints the SOURCE font itself lacks (out-of-scope gaps); "
+                             "they are listed in source_gaps_allowed")
     args = parser.parse_args()
     rep = build_and_verify_woff2(
         args.source,
@@ -256,6 +272,7 @@ def main():
         subset_text=args.text_file,
         unicodes=args.unicodes,
         allow_partial=args.allow_partial,
+        allow_source_gaps=args.allow_source_gaps,
     )
     print(json.dumps(rep, ensure_ascii=False, indent=2))
 

@@ -56,6 +56,84 @@ def validate_sweep_gate_flags(sweep_flags: list, checks: dict) -> None:
                 )
 
 
+def apply_scope(gates: dict, scope: dict) -> dict:
+    """Move out-of-scope gate items into gates['scope_exclusions'] and recompute hard failures.
+
+    scope (JSON, all keys optional):
+      rule                       free-text reference for the scope decision (shown in the report)
+      out_of_scope_codepoints    ["U+0237", ...] or "all": missing codepoints not demanded for this audit
+      out_of_scope_features      ["fina", "ornm", ...]: context flags under these features are excluded
+      out_of_scope_chars         "yYfF̊": flags / normalization / monospace items whose NFD text
+                                 contains any of these characters are excluded
+      visual_false_positives     [{"feature": "ss02", "text": "E̍h", "reason": "...", "evidence": "img.png"}]
+                                 individually verified bbox-heuristic flags ("text" may be omitted
+                                 to cover every flag of that feature; "reason" is required)
+    Existing gates['scope_exclusions'] (e.g. written by an earlier scope script) are kept and merged."""
+    import unicodedata as ud
+    from prepare import compute_hard_failures
+
+    ex = gates.setdefault("scope_exclusions", {})
+    if scope.get("rule"):
+        ex["rule"] = scope["rule"]
+    chars = scope.get("out_of_scope_chars", "")
+    feats = set(scope.get("out_of_scope_features", []))
+    oos_text = lambda t: bool(chars) and any(c in ud.normalize("NFD", t) for c in chars)
+
+    cps = scope.get("out_of_scope_codepoints", [])
+    miss = gates.get("missing_codepoints", [])
+    drop = list(miss) if cps == "all" else [c for c in miss if c.upper() in {x.upper() for x in cps}]
+    if drop:
+        ex.setdefault("missing_codepoints", []).extend(drop)
+        gates["missing_codepoints"] = [c for c in miss if c not in drop]
+
+    fps = scope.get("visual_false_positives", [])
+    for fp in fps:
+        if not str(fp.get("reason", "")).strip():
+            raise ValueError(f"visual_false_positives entry needs a reason: {fp}")
+    kept, moved_oos, moved_fp = [], [], []
+    for flag in gates.get("context_sweep_flags", []):
+        feat, text, _reason = flag
+        hit = next((fp for fp in fps if fp.get("feature") == feat and fp.get("text", text) == text), None)
+        if hit:
+            moved_fp.append({"flag": flag, "reason": hit["reason"], "evidence": hit.get("evidence", "")})
+        elif feat in feats or oos_text(text):
+            moved_oos.append(flag)
+        else:
+            kept.append(flag)
+    gates["context_sweep_flags"] = kept
+    if moved_oos:
+        ex.setdefault("context_sweep_flags", []).extend(moved_oos)
+    if moved_fp:
+        ex.setdefault("visual_false_positives", []).extend(moved_fp)
+
+    for key in ("normalization_failures", "monospace_mismatches"):
+        val = gates.get(key)
+        if isinstance(val, dict) and chars:
+            out = {k: v for k, v in val.items() if oos_text(k)}
+            if out:
+                ex.setdefault(key, {}).update(out)
+                gates[key] = {k: v for k, v in val.items() if k not in out}
+
+    gates["hard_failures"] = compute_hard_failures(gates)
+    gates["has_hard_failures"] = bool(gates["hard_failures"])
+    return gates
+
+
+def scope_note(gates: dict) -> str:
+    ex = gates.get("scope_exclusions") or {}
+    parts = []
+    if ex.get("missing_codepoints"):
+        parts.append(f"{len(ex['missing_codepoints'])} out-of-scope codepoint(s) excluded: {', '.join(ex['missing_codepoints'][:10])}")
+    if ex.get("context_sweep_flags"):
+        parts.append(f"{len(ex['context_sweep_flags'])} out-of-scope context flag(s) excluded")
+    if ex.get("visual_false_positives"):
+        parts.append(f"{len(ex['visual_false_positives'])} visually verified false-positive flag(s) excluded")
+    for key, label in (("normalization_failures", "normalization"), ("monospace_mismatches", "monospace")):
+        if ex.get(key):
+            parts.append(f"{len(ex[key])} out-of-scope {label} item(s) excluded")
+    return "; ".join(parts)
+
+
 def required(text: str) -> str:
     if not isinstance(text, str) or not text.strip():
         raise ValueError("Expected non-empty review text")
@@ -82,7 +160,7 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
     else:
         norm_detail = "Equal advance width across all tested normalization forms."
     rows = [
-        ("Mandatory cmap (I-01)", "Pass" if not gates["missing_codepoints"] else f"Fail ({len(gates['missing_codepoints'])} missing)", not gates["missing_codepoints"], ", ".join(gates["missing_codepoints"][:10]) or "All mandatory POJ/Coastal/KPL/Pha̍k-fa-sṳ codepoints mapped."),
+        ("Mandatory cmap (I-01)", "Pass" if not gates["missing_codepoints"] else f"Fail ({len(gates['missing_codepoints'])} missing)", not gates["missing_codepoints"], ", ".join(gates["missing_codepoints"][:10]) or ("All in-scope POJ codepoints mapped (" + str(len(gates["scope_exclusions"]["missing_codepoints"])) + " out-of-scope excluded: " + ", ".join(gates["scope_exclusions"]["missing_codepoints"][:10]) + ")." if (gates.get("scope_exclusions") or {}).get("missing_codepoints") else "All mandatory POJ/Coastal/KPL/Pha̍k-fa-sṳ codepoints mapped.")),
         ("NFC / NFD / dot-first / tone-first parity (I-09)", "Pass" if not norm_fail else f"Fail ({len(norm_fail)})", not norm_fail, norm_detail),
         ("Neutral-tone double hyphen (--) preservation (I-10)", "Pass" if gates["double_hyphen_preserved"] else "Fail", bool(gates["double_hyphen_preserved"]), "Two separate hyphen glyphs preserved in tńg--khì." if gates["double_hyphen_preserved"] else "Double hyphen (--) collapsed into a single glyph."),
         ("Context × feature sweep (I-01/I-03/I-05–I-10)", "Pass" if not gates["context_sweep_flags"] else f"Flagged ({len(gates['context_sweep_flags'])})", not gates["context_sweep_flags"], f"{len(gates['features'])} exposed features checked." if not gates["context_sweep_flags"] else "; ".join(f"{f}:{r}({t})" for f, t, r in gates["context_sweep_flags"][:5])),
@@ -91,6 +169,21 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
         ("Monospace cell width (I-11)", "Pass" if not gates["monospace_mismatches"] else "Fail", not gates["monospace_mismatches"], (f"Fixed {gates['monospace_cell']} units." if gates["monospace_cell"] else "Proportional font (N/A).") if not gates["monospace_mismatches"] else str(gates["monospace_mismatches"])),
         ("CJK vmtx coverage (I-11)", "Pass" if not gates["vmtx_missing_count"] else f"Fail ({gates['vmtx_missing_count']})", not gates["vmtx_missing_count"], "All glyphs have vertical metrics (or non-CJK font)." if not gates["vmtx_missing_count"] else str(gates["vmtx_missing_sample"])),
     ]
+    adv = gates.get("context_sweep_advisory") or []
+    lsb_other = gates.get("lsb_mismatches_other_count") or 0
+    if adv or lsb_other:
+        bits = []
+        if adv:
+            bits.append(f"{len(adv)} inside-clear context flag(s) (bbox overlap, ink clear): "
+                        + "; ".join(f"{f}:{t}" for f, t, _r in adv[:6]) + " — review visually")
+        if lsb_other:
+            bits.append(f"{lsb_other} non-POJ upstream glyph(s) with stale hmtx.lsb")
+        rows.append(("Advisory (not gating)", "Review", True, ". ".join(bits) + "."))
+    note = scope_note(gates)
+    if note:
+        ex = gates["scope_exclusions"]
+        fp_txt = "".join(f" [{fp['flag'][0]}:{fp['flag'][1]}] {fp['reason']}" for fp in ex.get("visual_false_positives", [])[:4])
+        rows.append(("Scope exclusions", "Excluded", True, (ex.get("rule", "") + ": " if ex.get("rule") else "") + note + "." + fp_txt))
     trs = []
     for label, status_txt, ok, detail in rows:
         badge_cls = "pass" if ok else "issue"
@@ -159,7 +252,7 @@ def render_loop_history(rounds_data: list | None, base_dir: Path | None = None) 
     return nav_link, sec
 
 
-def render(evidence_path: Path, review_path: Path, font_override: Path = None, rounds_path: Path = None) -> str:
+def render(evidence_path: Path, review_path: Path, font_override: Path = None, rounds_path: Path = None, scope_path: Path = None) -> str:
     raw = evidence_path.read_bytes()
     meta = json.loads(raw)
     review = json.loads(review_path.read_text(encoding="utf-8"))
@@ -184,6 +277,8 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
         raise ValueError("review.json 'findings' must be a list")
 
     gates = meta["deterministic_gates"]
+    if scope_path is not None:
+        apply_scope(gates, json.loads(Path(scope_path).read_text(encoding="utf-8")))
     for key, issue_id in HARD_GATE_ISSUE_MAP:
         failed = (not gates[key]) if key == "double_hyphen_preserved" else bool(gates[key])
         if failed and checks[issue_id]["status"] != "issue":
@@ -338,10 +433,12 @@ def main():
     parser.add_argument("review", type=Path)
     parser.add_argument("--font", type=Path, help="Audited font if evidence was relocated")
     parser.add_argument("--rounds", type=Path, help="Optional rounds.json from poj-auto-refine")
+    parser.add_argument("--scope", type=Path, help="Optional scope JSON (out-of-scope codepoints/features/chars, "
+                        "visually verified false positives); see apply_scope()")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
-        html = render(args.evidence, args.review, args.font, args.rounds)
+        html = render(args.evidence, args.review, args.font, args.rounds, args.scope)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         tmp_path = None
         try:
