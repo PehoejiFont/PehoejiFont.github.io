@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-REPO_ROOT = Path("/Volumes/AI4TB/githubs/PehoejiFont/PehoejiFont.github.io")
+REPO_ROOT = Path(__file__).resolve().parent.parent
 HANLO = json.loads((REPO_ROOT / "data/hanlo_results.json").read_text(encoding="utf-8"))
 
 HANLO_SAMPLE = "台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！"

@@ -1,27 +1,35 @@
 #!/usr/bin/env python3
 """
-Generate lightweight Han-Lo WOFF2 preview subsets (assets/fonts/hanlo/), copy verified
-HarfBuzz outline specimens (assets/img/hanlo/), verify every WOFF2 subset with HarfBuzz,
+Generate lightweight Han-Lo WOFF2 preview subsets (assets/fonts/hanlo/), render fresh
+HarfBuzz outline specimens (assets/img/hanlo/) from the fonts in the PehoejiFont family repo
+checkouts next to this repo (data/hanlo_pushed.json; Huninn/Iansui from bpmfvs/srcfonts), verify every WOFF2 subset with HarfBuzz,
 and write data/hanlo_results.json for showcase.html / zh-tw/showcase.html.
 """
 import io
 import json
 import shutil
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb_mod
 
-PYTHON = "/Volumes/AI4TB/githubs/PehoejiFont/.venv/bin/python"
-REPO_ROOT = Path("/Volumes/AI4TB/githubs/PehoejiFont/PehoejiFont.github.io")
-SCRATCH = Path("/Users/hebi/.gemini/antigravity-cli/brain/8b3a3677-6f77-46a6-b242-a85d2899ae68/scratch")
-ORIG_DIR = SCRATCH / "hanlo_orig"
-BUILT_DIR = SCRATCH / "hanlo_built"
-ORIG_SPEC = SCRATCH / "hanlo_orig_specimens"
-BUILT_SPEC = SCRATCH / "hanlo_built_specimens"
+PYTHON = sys.executable
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FORKS_ROOT = REPO_ROOT.parent  # PehoejiFont family repos are checked out next to the site repo
+# Upstream-ready fonts (Huninn, Iansui): local copies tracked in the bpmfvs fork
+UPSTREAM_DIR = FORKS_ROOT / "bpmfvs" / "srcfonts"
 
 # Forked/pushed repaired fonts: tracked in the repo (was a scratch file until 2026-12-21)
 PUSHED = json.loads((REPO_ROOT / "data" / "hanlo_pushed.json").read_text(encoding="utf-8"))
+
+
+def pushed_ttf(info):
+    """Local checkout path of a pushed font, derived from its raw_url (…/raw/<branch>/<path>)."""
+    rel = info["raw_url"].split(f"/raw/{info['branch']}/", 1)[1]
+    return FORKS_ROOT / info["repo"] / rel
+
 
 OUT_FONTS = REPO_ROOT / "assets/fonts/hanlo"
 OUT_IMGS = REPO_ROOT / "assets/img/hanlo"
@@ -43,15 +51,13 @@ HANLO_SAMPLE_TEXT = (
 UNICODES = ",".join([
     "U+0020-007E",
     "U+00A0-017F",
-    "U+01CD-01DC",
-    "U+01F8-01F9",
+    "U+0180-024F",  # Latin Extended-B (ǹ ȳ ȷ and the other precomposed POJ/coastal/Hakka letters)
     "U+02BC-02DC",
     "U+0300-030F",
     "U+0324",
     "U+0358",
     "U+1D3A",
-    "U+1E3E-1E3F",
-    "U+1E72-1E73",
+    "U+1E00-1EFF",  # Latin Extended Additional (ḿ ṳ ẙ ỳ …)
     "U+2010-2026",
     "U+207F",
     "U+3000-303F",
@@ -96,13 +102,11 @@ UPSTREAM_URLS = {
 results = []
 for fid, family, ttf_name, css_name, cat, designer, mode, desc in FAMILIES:
     if mode == "upstream-ready":
-        src_ttf = ORIG_DIR / ttf_name
-        src_spec = ORIG_SPEC / ttf_name.replace(".ttf", ".png")
+        src_ttf = UPSTREAM_DIR / ttf_name
         repo_url, ttf_url = UPSTREAM_URLS[ttf_name]
     else:
-        src_ttf = BUILT_DIR / ttf_name
-        src_spec = BUILT_SPEC / ttf_name.replace(".ttf", ".png")
         info = PUSHED[ttf_name]
+        src_ttf = pushed_ttf(info)
         repo_url = info["repo_url"]
         ttf_url = info["raw_url"]
 
@@ -141,7 +145,14 @@ for fid, family, ttf_name, css_name, cat, designer, mode, desc in FAMILIES:
     if notdefs:
         raise RuntimeError(f"WOFF2 subset {woff2_name} has {notdefs} notdefs!")
 
-    shutil.copy2(src_spec, out_spec)
+    # Fresh HarfBuzz outline specimen from the same source font
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([PYTHON, str(REPO_ROOT / "tools/poj_specimen.py"), tmp, str(src_ttf)], check=True,
+                       stdout=subprocess.DEVNULL)
+        pngs = sorted(Path(tmp).glob("*.png"))
+        if len(pngs) != 1:
+            raise RuntimeError(f"expected one specimen PNG for {ttf_name}, got {[p.name for p in pngs]}")
+        shutil.copy2(pngs[0], out_spec)
 
     rec = {
         "id": fid,
