@@ -128,7 +128,3 @@ tools/
 ```
 
 The scripts were written for a single run, and their input and output paths are hard-coded relative to the working directory.
-
-## Sample text copyright
-
-© Tân Lûi (陳雷). Permission to use this POJ and Han-Lo sample was granted only to Tá-káu Tâi-gí-bûn Chhiok-chìn Hia̍p-hōe (打狗台語文促進協會). The passage is not free to reuse. If you fork this repository, remove `sample-text.txt` and any copies of the passage. [Original copyright notice](https://github.com/PehoejiKesi/PehoejiLayoutScript/blob/layout-script-0.9.0/README.md#sample-text-copyright)
