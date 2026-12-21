@@ -1,0 +1,74 @@
+{
+  "ChironGoRoundTC-Regular.ttf": {
+    "repo": "chiron-go-round-tc",
+    "branch": "release",
+    "raw_url": "https://github.com/PehoejiFont/chiron-go-round-tc/raw/release/fonts/poj/ChironGoRoundTC-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/chiron-go-round-tc"
+  },
+  "LXGWMarkerGothic-Regular.ttf": {
+    "repo": "LxgwMarkerGothic",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/LxgwMarkerGothic/raw/main/fonts/poj/LXGWMarkerGothic-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/LxgwMarkerGothic"
+  },
+  "NotoSansTC-Regular.ttf": {
+    "repo": "noto-cjk",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/noto-cjk/raw/main/fonts/poj/NotoSansTC-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/noto-cjk"
+  },
+  "NotoSerifTC-Regular.ttf": {
+    "repo": "noto-cjk",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/noto-cjk/raw/main/fonts/poj/NotoSerifTC-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/noto-cjk"
+  },
+  "UoqMunThenKhung-Regular.ttf": {
+    "repo": "ThenKhung",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/ThenKhung/raw/main/fonts/poj/UoqMunThenKhung-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/ThenKhung"
+  },
+  "CactusClassicalSerif-Regular.ttf": {
+    "repo": "CactusSerif",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/CactusSerif/raw/main/fonts/poj/CactusClassicalSerif-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/CactusSerif"
+  },
+  "ChironHeiHK-Regular.ttf": {
+    "repo": "chiron-hei-hk",
+    "branch": "release",
+    "raw_url": "https://github.com/PehoejiFont/chiron-hei-hk/raw/release/fonts/poj/ChironHeiHK-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/chiron-hei-hk"
+  },
+  "ChironSungHK-Regular.ttf": {
+    "repo": "chiron-sung-hk",
+    "branch": "release",
+    "raw_url": "https://github.com/PehoejiFont/chiron-sung-hk/raw/release/fonts/poj/ChironSungHK-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/chiron-sung-hk"
+  },
+  "ChocolateClassicalSans-Regular.ttf": {
+    "repo": "ChocolateSans",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/ChocolateSans/raw/main/fonts/poj/ChocolateClassicalSans-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/ChocolateSans"
+  },
+  "LXGWWenKaiTC-Regular.ttf": {
+    "repo": "LxgwWenkaiTC",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiTC-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/LxgwWenkaiTC"
+  },
+  "LXGWWenKaiMonoTC-Regular.ttf": {
+    "repo": "LxgwWenkaiTC",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiMonoTC-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/LxgwWenkaiTC"
+  },
+  "WDXLLubrifontTC-Regular.ttf": {
+    "repo": "WDXL-Lubrifont",
+    "branch": "release",
+    "raw_url": "https://github.com/PehoejiFont/WDXL-Lubrifont/raw/release/fonts/poj/WDXLLubrifontTC-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/WDXL-Lubrifont"
+  }
+}

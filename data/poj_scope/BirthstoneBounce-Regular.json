@@ -1,0 +1,25 @@
+{
+ "rule": "PehoejiFont POJ audit scope (2026-12-18 COMMON rules): positional/ornament features, f/y/Y contexts and the Hakka ring U+030A are outside the Taigi POJ gate",
+ "out_of_scope_features": [
+  "fina",
+  "init",
+  "medi",
+  "ornm",
+  "isol"
+ ],
+ "out_of_scope_chars": "yYfF̊",
+ "visual_false_positives": [
+  {
+   "feature": "salt",
+   "text": "E̍h",
+   "reason": "salt/ss01 swash E: tone-8 line sits between the top swash and the E body without touching; flag from swash bbox enclosing it.",
+   "evidence": "evidence/BirthstoneBounce-Regular_Eh.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "E̍h",
+   "reason": "salt/ss01 swash E: tone-8 line sits between the top swash and the E body without touching; flag from swash bbox enclosing it.",
+   "evidence": "evidence/BirthstoneBounce-Regular_Eh.png"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "rule": "PehoejiFont POJ audit scope (2026-12-18 COMMON rules): positional/ornament features, f/y/Y contexts and the Hakka ring U+030A are outside the Taigi POJ gate",
+ "out_of_scope_features": [
+  "fina",
+  "init",
+  "medi",
+  "ornm",
+  "isol"
+ ],
+ "out_of_scope_chars": "yYfF̊"
+}

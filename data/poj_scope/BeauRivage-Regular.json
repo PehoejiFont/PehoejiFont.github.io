@@ -1,0 +1,97 @@
+{
+ "rule": "PehoejiFont POJ audit scope (2026-12-18 COMMON rules): positional/ornament features, f/y/Y contexts and the Hakka ring U+030A are outside the Taigi POJ gate",
+ "out_of_scope_features": [
+  "fina",
+  "init",
+  "medi",
+  "ornm",
+  "isol"
+ ],
+ "out_of_scope_chars": "yYfF̊",
+ "visual_false_positives": [
+  {
+   "feature": "salt",
+   "text": "O̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "salt",
+   "text": "O̤̍h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ò̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ó̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ô̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ō̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ŏ̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "O̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "O̤̍h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ò̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ó̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ô̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ō̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ŏ̤h",
+   "reason": "salt/ss01 O tail passes below the bowl; both dots clear the tail; bbox still encloses them.",
+   "evidence": "evidence/O0324_BeauRivage_salt_before_after.png"
+  }
+ ]
+}

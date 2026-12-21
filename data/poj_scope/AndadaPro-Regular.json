@@ -1,0 +1,12 @@
+{
+ "rule": "PehoejiFont POJ audit scope (2026-12-18 COMMON rules): positional/ornament features, f/y/Y contexts and the Hakka ring U+030A are outside the Taigi POJ gate; AndadaPro ss05 is the geometric dingbat set (ornament set)",
+ "out_of_scope_features": [
+  "fina",
+  "init",
+  "medi",
+  "ornm",
+  "isol",
+  "ss05"
+ ],
+ "out_of_scope_chars": "yYfF̊"
+}

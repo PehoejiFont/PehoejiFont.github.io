@@ -1,0 +1,229 @@
+{
+ "rule": "PehoejiFont POJ audit scope (2026-12-18 COMMON rules): positional/ornament features, f/y/Y contexts and the Hakka ring U+030A are outside the Taigi POJ gate",
+ "out_of_scope_features": [
+  "fina",
+  "init",
+  "medi",
+  "ornm",
+  "isol"
+ ],
+ "out_of_scope_chars": "yYfF̊",
+ "visual_false_positives": [
+  {
+   "feature": "default",
+   "text": "O̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "default",
+   "text": "Ò̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "default",
+   "text": "Ó̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "default",
+   "text": "Ô̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "default",
+   "text": "Ō̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "default",
+   "text": "Ŏ̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "salt",
+   "text": "O̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ò̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ó̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ô̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "salt",
+   "text": "ò͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "salt",
+   "text": "ó͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "salt",
+   "text": "ô͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ō̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "salt",
+   "text": "ō͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "salt",
+   "text": "Ŏ̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "salt",
+   "text": "ŏ͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "salt",
+   "text": "ő͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "O̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ò̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ó̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ô̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "ò͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "ó͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "ô͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ō̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "ō͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "Ŏ̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "ŏ͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "ss01",
+   "text": "ő͘h",
+   "reason": "salt/ss01 toned o͘ renders identically to the default ligature; flag comes from tone-raised base bbox.",
+   "evidence": "evidence/Ballet_odot_crop.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "O̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "Ò̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "Ó̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "Ô̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "Ō̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "Ŏ̤h",
+   "reason": "O̤ under-dots sit below the bowl inside the outer swash loop, with clear space to every stroke; the swash makes the bbox enclose them.",
+   "evidence": "evidence/O0324_Ballet_default_zoom.png"
+  }
+ ]
+}

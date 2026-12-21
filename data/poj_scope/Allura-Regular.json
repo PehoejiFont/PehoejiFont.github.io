@@ -1,0 +1,37 @@
+{
+ "rule": "PehoejiFont POJ audit scope (2026-12-18 COMMON rules): positional/ornament features, f/y/Y contexts and the Hakka ring U+030A are outside the Taigi POJ gate",
+ "out_of_scope_features": [
+  "fina",
+  "init",
+  "medi",
+  "ornm",
+  "isol"
+ ],
+ "out_of_scope_chars": "yYfF̊",
+ "visual_false_positives": [
+  {
+   "feature": "ss02",
+   "text": "ò͘h",
+   "reason": "ss02 toned o͘: dot renders exactly where it does on plain o͘ (unflagged); flag comes from the tone raising the base bbox.",
+   "evidence": "evidence/Allura_ss02_before_after.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "ó͘h",
+   "reason": "ss02 toned o͘: dot renders exactly where it does on plain o͘ (unflagged); flag comes from the tone raising the base bbox.",
+   "evidence": "evidence/Allura_ss02_before_after.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "ō͘h",
+   "reason": "ss02 toned o͘: dot renders exactly where it does on plain o͘ (unflagged); flag comes from the tone raising the base bbox.",
+   "evidence": "evidence/Allura_ss02_before_after.png"
+  },
+  {
+   "feature": "ss02",
+   "text": "ő͘h",
+   "reason": "ss02 toned o͘: dot renders exactly where it does on plain o͘ (unflagged); flag comes from the tone raising the base bbox.",
+   "evidence": "evidence/Allura_ss02_before_after.png"
+  }
+ ]
+}
