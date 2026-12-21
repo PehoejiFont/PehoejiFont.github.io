@@ -856,7 +856,24 @@ def _remap_feature_indices(ot_table, old_to_new: dict):
 
 
 def attach_feature(ot_table, feat_tag, lookup_idx, prepend=False):
-    # Ensure DFLT and latn each have a DefaultLangSys
+    """Make lookup_idx reachable through feat_tag in every DFLT/latn language system.
+
+    Never gives a language system a second feat_tag feature (HarfBuzz uses only the first one per
+    language system, so a second one hides either the font's own lookups or ours):
+    - a feat_tag FeatureRecord used only by DFLT/latn gets the lookup in place;
+    - one shared with other scripts is cloned (its own lookups + ours) and the clone replaces it in
+      DFLT/latn only, so other scripts are untouched; FeatureVariations substitutions are mirrored;
+    - DFLT/latn language systems without any feat_tag feature get one new feature holding the lookup.
+    """
+    import copy
+
+    def add(flist):
+        if lookup_idx not in flist:
+            if prepend:
+                flist.insert(0, lookup_idx)
+            else:
+                flist.append(lookup_idx)
+
     latin_srecs = [s for s in ot_table.ScriptList.ScriptRecord if s.ScriptTag in ("DFLT", "latn")]
     for srec in latin_srecs:
         if srec.Script.DefaultLangSys is None:
@@ -867,96 +884,101 @@ def attach_feature(ot_table, feat_tag, lookup_idx, prepend=False):
             dls.FeatureCount = 0
             srec.Script.DefaultLangSys = dls
 
-    # Collect feature indices currently referenced by DFLT/latn vs non-Latin scripts
-    latin_fidxs = set()
+    def latin_langsys():
+        for srec in latin_srecs:
+            yield srec.Script.DefaultLangSys
+            for lrec in (srec.Script.LangSysRecord or []):
+                yield lrec.LangSys
+
     other_fidxs = set()
     for srec in ot_table.ScriptList.ScriptRecord:
-        target_set = latin_fidxs if srec.ScriptTag in ("DFLT", "latn") else other_fidxs
+        if srec.ScriptTag in ("DFLT", "latn"):
+            continue
         if srec.Script.DefaultLangSys:
-            target_set.update(srec.Script.DefaultLangSys.FeatureIndex or [])
+            other_fidxs.update(srec.Script.DefaultLangSys.FeatureIndex or [])
         for lrec in (srec.Script.LangSysRecord or []):
-            target_set.update(lrec.LangSys.FeatureIndex or [])
+            other_fidxs.update(lrec.LangSys.FeatureIndex or [])
 
     recs = ot_table.FeatureList.FeatureRecord
-    matched = [
-        fidx for fidx, rec in enumerate(recs)
-        if rec.FeatureTag == feat_tag and fidx in latin_fidxs and fidx not in other_fidxs
-    ]
-    if not matched:
-        # If DFLT/latn already references a shared FeatureRecord for feat_tag, clone it for DFLT/latn
-        shared_latin = [
-            fidx for fidx, rec in enumerate(recs)
-            if rec.FeatureTag == feat_tag and fidx in latin_fidxs
-        ]
-        if shared_latin:
-            base_lidxs = list(recs[shared_latin[0]].Feature.LookupListIndex or [])
-        else:
-            base_lidxs = []
+    used = sorted({fi for ls in latin_langsys() for fi in (ls.FeatureIndex or [])
+                   if recs[fi].FeatureTag == feat_tag})
+    fv = getattr(ot_table, "FeatureVariations", None)
+    fv_subs = []
+    if fv and getattr(fv, "FeatureVariationRecord", None):
+        for fvr in fv.FeatureVariationRecord:
+            fts = getattr(fvr, "FeatureTableSubstitution", None)
+            if fts and getattr(fts, "SubstitutionRecord", None):
+                fv_subs.append(fts)
+
+    # 1. Latin-only records: in place (incl. their FeatureVariations substitutions)
+    for fi in used:
+        if fi not in other_fidxs:
+            flist = recs[fi].Feature.LookupListIndex
+            add(flist)
+            recs[fi].Feature.LookupCount = len(flist)
+            for fts in fv_subs:
+                for sub in fts.SubstitutionRecord:
+                    if sub.FeatureIndex == fi and sub.Feature:
+                        add(sub.Feature.LookupListIndex)
+                        sub.Feature.LookupCount = len(sub.Feature.LookupListIndex)
+
+    # 2. New records to insert: a clone per shared record, plus one for Latin langsys without feat_tag
+    pending = []  # (key, Feature, source fidx or None)
+    for fi in used:
+        if fi in other_fidxs:
+            feat = copy.deepcopy(recs[fi].Feature)
+            add(feat.LookupListIndex)
+            feat.LookupCount = len(feat.LookupListIndex)
+            pending.append((fi, feat, fi))
+    if any(not any(recs[fi].FeatureTag == feat_tag for fi in (ls.FeatureIndex or [])) for ls in latin_langsys()):
         feat = ot.Feature()
         feat.FeatureParams = None
-        feat.LookupListIndex = ([lookup_idx] + base_lidxs) if prepend else (base_lidxs + [lookup_idx])
-        feat.LookupCount = len(feat.LookupListIndex)
-        new_rec = ot.FeatureRecord()
-        new_rec.FeatureTag = feat_tag
-        new_rec.Feature = feat
+        feat.LookupListIndex = [lookup_idx]
+        feat.LookupCount = 1
+        pending.append((None, feat, None))
+    if not pending:
+        return
 
-        # Insert in alphabetical FeatureTag order and remap FeatureIndex references
+    new_index = {}
+    for key, feat, src in pending:
+        recs = ot_table.FeatureList.FeatureRecord
         insert_pos = 0
         while insert_pos < len(recs) and recs[insert_pos].FeatureTag <= feat_tag:
             insert_pos += 1
         old_to_new = {i: (i if i < insert_pos else i + 1) for i in range(len(recs))}
+        new_rec = ot.FeatureRecord()
+        new_rec.FeatureTag = feat_tag
+        new_rec.Feature = feat
         recs.insert(insert_pos, new_rec)
         ot_table.FeatureList.FeatureCount = len(recs)
         _remap_feature_indices(ot_table, old_to_new)
-        primary = insert_pos
-        remapped_shared = {old_to_new[fi] for fi in shared_latin}
-        for srec in latin_srecs:
-            lang_list = [srec.Script.DefaultLangSys] + [lrec.LangSys for lrec in (srec.Script.LangSysRecord or [])]
-            for ls in lang_list:
-                if remapped_shared:
-                    ls.FeatureIndex = sorted(
-                        primary if fi in remapped_shared else fi for fi in (ls.FeatureIndex or [])
-                    )
-                if primary not in ls.FeatureIndex:
-                    ls.FeatureIndex.append(primary)
-                    ls.FeatureIndex.sort()
-                ls.FeatureCount = len(ls.FeatureIndex)
-        return
+        new_index = {k: old_to_new[v] for k, v in new_index.items()}
+        used = [old_to_new[f] for f in used]
+        pending = [(k if k is None else old_to_new[k], f, s if s is None else old_to_new[s]) for k, f, s in pending]
+        new_index[id(feat)] = insert_pos
 
-    for fidx in matched:
-        flist = recs[fidx].Feature.LookupListIndex
-        if lookup_idx not in flist:
-            if prepend:
-                flist.insert(0, lookup_idx)
-            else:
-                flist.append(lookup_idx)
-            recs[fidx].Feature.LookupCount = len(flist)
-
-    # Mirror into any FeatureVariations substitutions targeting matched features
-    fv = getattr(ot_table, "FeatureVariations", None)
-    if fv and getattr(fv, "FeatureVariationRecord", None):
-        matched_set = set(matched)
-        for fvr in fv.FeatureVariationRecord:
-            fts = getattr(fvr, "FeatureTableSubstitution", None)
-            if fts and getattr(fts, "SubstitutionRecord", None):
-                for srec in fts.SubstitutionRecord:
-                    if srec.FeatureIndex in matched_set and srec.Feature:
-                        flist = srec.Feature.LookupListIndex
-                        if lookup_idx not in flist:
-                            if prepend:
-                                flist.insert(0, lookup_idx)
-                            else:
-                                flist.append(lookup_idx)
-                            srec.Feature.LookupCount = len(flist)
-
-    primary = matched[0]
-    for srec in latin_srecs:
-        lang_list = [srec.Script.DefaultLangSys] + [lrec.LangSys for lrec in (srec.Script.LangSysRecord or [])]
-        for ls in lang_list:
-            if not any(fi in ls.FeatureIndex for fi in matched):
-                ls.FeatureIndex.append(primary)
-                ls.FeatureIndex.sort()
-                ls.FeatureCount = len(ls.FeatureIndex)
+    for key, feat, src in pending:
+        ni = new_index[id(feat)]
+        for ls in latin_langsys():
+            fl = list(ls.FeatureIndex or [])
+            if src is not None:
+                if src in fl:
+                    fl = [ni if f == src else f for f in fl]
+            elif not any(ot_table.FeatureList.FeatureRecord[f].FeatureTag == feat_tag for f in fl):
+                fl.append(ni)
+            ls.FeatureIndex = sorted(set(fl))
+            ls.FeatureCount = len(ls.FeatureIndex)
+        if src is not None:
+            for fts in fv_subs:
+                for sub in list(fts.SubstitutionRecord):
+                    if sub.FeatureIndex == src and sub.Feature:
+                        ns = copy.deepcopy(sub)
+                        ns.FeatureIndex = ni
+                        add(ns.Feature.LookupListIndex)
+                        ns.Feature.LookupCount = len(ns.Feature.LookupListIndex)
+                        fts.SubstitutionRecord.append(ns)
+                fts.SubstitutionRecord.sort(key=lambda r: r.FeatureIndex)
+                fts.SubstitutionCount = len(fts.SubstitutionRecord)
 
 
 def detect_monospace_cell(hmtx, cmap):
