@@ -57,6 +57,40 @@ That gives **1,471 families**. I checked each one's main font file for the POJ c
 | Has POJ characters | 55 | Has all three POJ characters and all five tone marks |
 | Not Latin | 23 | No basic Latin letters, out of scope |
 
+### Reserved names: rename before publishing
+
+POJ support is prepared for these 23 projects (28 families), but a modified version may not keep a reserved name without permission, so our versions are not published. Later batches must skip or rename them.
+
+The survey above read only the license copies in `google/fonts`, so these families are still counted in the 1,471. Before publishing any font, check three places for a Reserved Font Name: the upstream project's current license files, the `google/fonts` copy, and the font's own name table (fields 0 and 13). The same list is in [`data/reserved-names.json`](data/reserved-names.json).
+
+| Font family | Reserved name | Where it is declared | Upstream project |
+|---|---|---|---|
+| Alegreya, Alegreya SC | Alegreya, Alegreya SC | `LICENSE.md` | [huertatipografica/Alegreya](https://github.com/huertatipografica/Alegreya) |
+| Alegreya Sans, Alegreya Sans SC | Alegreya Sans | `LICENSE.md` | [huertatipografica/Alegreya-Sans](https://github.com/huertatipografica/Alegreya-Sans) |
+| Archivo Black | Archivo | `OFL.txt` and font name table | [Omnibus-Type/ArchivoBlack](https://github.com/Omnibus-Type/ArchivoBlack) |
+| Dhyana | Dhyana | `OFL.txt` | [vernnobile/DhyanaFont](https://github.com/vernnobile/DhyanaFont) |
+| Englebert | Englebert | `OFL.txt` | [librefonts/englebert](https://github.com/librefonts/englebert) |
+| Finlandica Headline | Finlandica Headline | `LICENSE` | [HelsinkiTypeStudio/FinlandicaHeadline](https://github.com/HelsinkiTypeStudio/FinlandicaHeadline) |
+| Finlandica Text | Finlandica Text | `LICENSE` | [HelsinkiTypeStudio/FinlandicaText](https://github.com/HelsinkiTypeStudio/FinlandicaText) |
+| IM Fell DW Pica | IM FELL DW Pica Roman | Font name table | [librefonts/imfelldwpica](https://github.com/librefonts/imfelldwpica) |
+| IM Fell DW Pica SC | IM FELL DW Pica SC | Font name table | [librefonts/imfelldwpicasc](https://github.com/librefonts/imfelldwpicasc) |
+| IM Fell English | IM FELL English Roman | Font name table | [librefonts/imfellenglish](https://github.com/librefonts/imfellenglish) |
+| IM Fell English SC | IM FELL English SC | Font name table | [librefonts/imfellenglishsc](https://github.com/librefonts/imfellenglishsc) |
+| IM Fell French Canon | IM FELL French Canon Roman | Font name table | [librefonts/imfellfrenchcanon](https://github.com/librefonts/imfellfrenchcanon) |
+| IM Fell French Canon SC | IM FELL French Canon SC | Font name table | [librefonts/imfellfrenchcanonsc](https://github.com/librefonts/imfellfrenchcanonsc) |
+| IM Fell Great Primer | IM FELL Great Primer Roman | Font name table | [librefonts/imfellgreatprimer](https://github.com/librefonts/imfellgreatprimer) |
+| IM Fell Great Primer SC | IM FELL Great Primer SC | Font name table | [librefonts/imfellgreatprimersc](https://github.com/librefonts/imfellgreatprimersc) |
+| Jaldi | Jaldi, Asap | Font name table | [Omnibus-Type/Jaldi](https://github.com/Omnibus-Type/Jaldi) |
+| Mountains of Christmas | Mountains of Christmas | Font name table (the license file is Apache 2.0) | [googlefonts/mountainsofchristmas](https://github.com/googlefonts/mountainsofchristmas) |
+| Nixie One | Nixie | Font name table | [googlefonts/nixieone](https://github.com/googlefonts/nixieone) |
+| Questrial | Questrial | Name table of version 1.000, the file our build starts from (the current `OFL.txt` reserves no name) | [googlefonts/questrial](https://github.com/googlefonts/questrial) |
+| Red Hat Display, Red Hat Mono, Red Hat Text | Red Hat | `LICENSE` | [RedHatOfficial/RedHatFont](https://github.com/RedHatOfficial/RedHatFont) |
+| OFL Sorts Mill Goudy TT, Sorts Mill Goudy | OFL Sorts Mill Goudy | Font name table | [theleagueof/sorts-mill-goudy](https://github.com/theleagueof/sorts-mill-goudy) |
+| Source Serif 4 | Source | `LICENSE.md` and font name table | [adobe-fonts/source-serif](https://github.com/adobe-fonts/source-serif) |
+| Sumana | Sumana | Font name table | [cyrealtype/Sumana](https://github.com/cyrealtype/Sumana) |
+
+### What needs work
+
 Of the 1,393 that need work:
 - 1,242 are missing all three POJ characters.
 - 371 are also missing one or more combining tone marks.
