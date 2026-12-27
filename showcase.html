@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14 Han-Lo + 87 Pure POJ Fonts — PehoejiFont</title>
-<meta name="description" content="Interactive live display of 87 Google Fonts open-source families upgraded with native Taiwanese Pe̍h-ōe-jī (POJ) support.">
+<title>14 Han-Lo + 85 Pure POJ Fonts — PehoejiFont</title>
+<meta name="description" content="Interactive live display of 85 Google Fonts open-source families upgraded with native Taiwanese Pe̍h-ōe-jī (POJ) support.">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="alternate" hreflang="zh-Hant-TW" href="zh-tw/showcase.html">
 <style>
@@ -217,7 +217,7 @@
       <ul>
         <li><a href="./">Home</a></li>
         <li><a href="maintainers.html">For font maintainers</a></li>
-        <li><a href="showcase.html" aria-current="page">101 Han-Lo &amp; POJ Fonts</a></li>
+        <li><a href="showcase.html" aria-current="page">99 Han-Lo &amp; POJ Fonts</a></li>
         <li><a href="test.html">Live POJ Test Bench</a></li>
       </ul>
     </div>
@@ -246,13 +246,13 @@
   </aside>
 
   <main class="doc-main">
-    <div class="breadcrumb"><a href="./">Home</a> › <span>Start here</span> › <span>101 Han-Lo &amp; POJ Fonts</span></div>
-    <h1>14 Han-Lo (zh-tw) + 87 Pure POJ Fonts</h1>
-    <p class="lead">This showcase is organized into two tracks: <strong>14 Han-Lo (<code>zh-tw</code> Traditional Chinese + POJ)</strong> families and <strong>87 Pure POJ</strong> families (<strong>101 open-source fonts</strong> total). Each build implements <strong>Technique B + A</strong> (<code>ccmp</code> ligatures + GPOS <code>mark</code> anchors) and is verified in HarfBuzz across NFC and NFD.</p>
+    <div class="breadcrumb"><a href="./">Home</a> › <span>Start here</span> › <span>99 Han-Lo &amp; POJ Fonts</span></div>
+    <h1>14 Han-Lo (zh-tw) + 85 Pure POJ Fonts</h1>
+    <p class="lead">This showcase is organized into two tracks: <strong>14 Han-Lo (<code>zh-tw</code> Traditional Chinese + POJ)</strong> families and <strong>85 Pure POJ</strong> families (<strong>99 open-source fonts</strong> total). Each build implements <strong>Technique B + A</strong> (<code>ccmp</code> ligatures + GPOS <code>mark</code> anchors) and is verified in HarfBuzz across NFC and NFD.</p>
 
     <div class="showcase-controls">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">Test text across all 101 fonts:</label>
+        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">Test text across all 99 fonts:</label>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn" type="button" onclick="setSample('Pe̍h-ōe-jī sī Tâi-oân-ōe siāng chē lâng sú-iōng ê Lô-má-jī.')">Proverb</button>
           <button class="btn" type="button" onclick="setSample('Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!')">Dialogue</button>
@@ -267,9 +267,9 @@
       </div>
       <div class="showcase-toolbar" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);">
         <strong style="color:var(--ink);">Track filter:</strong>
-        <button class="btn primary" type="button" data-track-filter="all" onclick="filterTrack('all', this)">All (101)</button>
+        <button class="btn primary" type="button" data-track-filter="all" onclick="filterTrack('all', this)">All (99)</button>
         <button class="btn" type="button" data-track-filter="hanlo" onclick="filterTrack('hanlo', this)">Han-Lo zh-tw (14)</button>
-        <button class="btn" type="button" data-track-filter="poj-only" onclick="filterTrack('poj-only', this)">POJ Only (87)</button>
+        <button class="btn" type="button" data-track-filter="poj-only" onclick="filterTrack('poj-only', this)">POJ Only (85)</button>
       </div>
     </div>
 
@@ -752,7 +752,7 @@
     <section class="showcase-section" data-group="poj-only" id="section-poj-only">
       <div class="showcase-section-header">
         <div>
-          <h2>POJ Only — 87 Fonts</h2>
+          <h2>POJ Only — 85 Fonts</h2>
           <p class="showcase-section-desc">All fonts are listed for POJ coverage only; none include Taiwan-standard Hanji. BIZ UDGothic / BIZ UDMincho contain Japanese kanji (JIS forms), which are not counted as Hanji. For Han-Lo text, put a POJ font first in a CSS <code>font-family</code> stack ahead of a Traditional Chinese font.</p>
         </div>
       </div>
@@ -1190,39 +1190,6 @@
       <div class="font-card" data-script="poj-only">
         <div class="font-header">
           <div>
-            <span class="font-title">Archivo Black</span>
-            <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Omnibus-Type</span>
-          </div>
-          <div class="font-badges">
-            <span class="font-badge poj-only">POJ Only</span>
-            <span class="font-badge">Display</span>
-            <span class="font-badge">SIL OFL 1.1</span>
-            <span class="font-badge success">✓ 26/26 Clusters OK</span>
-          </div>
-        </div>
-        <div class="font-preview" id="prev-archivo-black" style="font-family:'Archivo Black POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
-        </div>
-        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
-          <summary style="cursor: pointer; user-select: none;">View HarfBuzz Outline Specimen (NFC vs NFD)</summary>
-          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
-            <img src="assets/img/second10/ArchivoBlack-Regular.png" alt="HarfBuzz specimen for Archivo Black" style="max-width: 100%; height: auto; display: block;">
-          </div>
-          <a class="specimen-link" href="assets/img/second10/ArchivoBlack-Regular.png" target="_blank" rel="noopener">Open full-size specimen</a>
-        </details>
-        <div class="font-meta">
-          <span>Technique B + A · Ultra-bold headline sans serif built for maximum punch and clarity</span>
-          <div class="font-actions">
-            <a class="btn-download" href="assets/fonts/poj/ArchivoBlack-Regular.woff2" download>WOFF2 (38 KB)</a>
-            <a class="btn-download" href="assets/fonts/poj/ArchivoBlack-Regular.ttf" download>TTF (102 KB)</a>
-            <a class="btn-download" href="https://github.com/PehoejiFont/ArchivoBlack" target="_blank" rel="noopener">Repo ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="font-card" data-script="poj-only">
-        <div class="font-header">
-          <div>
             <span class="font-title">Atkinson Hyperlegible</span>
             <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Braille Institute</span>
           </div>
@@ -1546,39 +1513,6 @@
             <a class="btn-download" href="assets/fonts/poj/Alyamama-Regular.woff2" download>WOFF2 (80 KB)</a>
             <a class="btn-download" href="assets/fonts/poj/Alyamama-Regular.ttf" download>TTF (226 KB)</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/AlYamama" target="_blank" rel="noopener">Repo ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="font-card" data-script="poj-only">
-        <div class="font-header">
-          <div>
-            <span class="font-title">Alegreya Sans SC</span>
-            <span style="color:var(--muted); font-size:14px; margin-left:8px;">by Juan Pablo del Peral, HT Fonts</span>
-          </div>
-          <div class="font-badges">
-            <span class="font-badge poj-only">POJ Only</span>
-            <span class="font-badge">Sans Serif</span>
-            <span class="font-badge">SIL OFL 1.1</span>
-            <span class="font-badge success">✓ 26/26 Clusters OK</span>
-          </div>
-        </div>
-        <div class="font-preview" id="prev-alegreya-sans-sc" style="font-family:'Alegreya Sans SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
-        </div>
-        <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
-          <summary style="cursor: pointer; user-select: none;">View HarfBuzz Outline Specimen (NFC vs NFD)</summary>
-          <div style="margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; overflow-x: auto;">
-            <img loading="lazy" src="assets/img/batch3/AlegreyaSans-Regular.png" alt="HarfBuzz specimen for Alegreya Sans SC" style="max-width: 100%; height: auto; display: block;">
-          </div>
-          <a class="specimen-link" href="assets/img/batch3/AlegreyaSans-Regular.png" target="_blank" rel="noopener">Open full-size specimen</a>
-        </details>
-        <div class="font-meta">
-          <span>Technique B + A · Batch 3 · Native POJ upgrade (Sans Serif)</span>
-          <div class="font-actions">
-            <a class="btn-download" href="assets/fonts/poj/AlegreyaSans-Regular.woff2" download>WOFF2 (88 KB)</a>
-            <a class="btn-download" href="assets/fonts/poj/AlegreyaSans-Regular.ttf" download>TTF (253 KB)</a>
-            <a class="btn-download" href="https://github.com/PehoejiFont/Alegreya-Sans" target="_blank" rel="noopener">Repo ↗</a>
           </div>
         </div>
       </div>

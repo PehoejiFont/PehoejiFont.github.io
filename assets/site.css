@@ -125,13 +125,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Archivo Black POJ";
-  src: url("fonts/poj/ArchivoBlack-Regular.woff2") format("woff2"), url("fonts/poj/ArchivoBlack-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: "Atkinson Hyperlegible POJ";
   src: url("fonts/poj/AtkinsonHyperlegible-Regular.woff2") format("woff2"), url("fonts/poj/AtkinsonHyperlegible-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -199,13 +192,6 @@
 @font-face {
   font-family: "Alyamama POJ";
   src: url("fonts/poj/Alyamama-Regular.woff2") format("woff2"), url("fonts/poj/Alyamama-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Alegreya Sans SC POJ";
-  src: url("fonts/poj/AlegreyaSans-Regular.woff2") format("woff2"), url("fonts/poj/AlegreyaSans-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
