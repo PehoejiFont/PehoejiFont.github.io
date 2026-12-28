@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Fonts 普查與 989 個上游 Fork — 白話字（POJ）字型技術文件</title>
-<meta name="description" content="全部 2,067 款 Google Fonts 字型家族授權普查、1,471 款 POJ 候選清單互動篩選表、55 款已有字元清單、989 個上游 GitHub Fork 目錄與標準推動工作。">
+<meta name="description" content="全部 2,067 款 Google Fonts 字型家族授權普查、1,472 款 POJ 候選清單互動篩選表、55 款已有字元清單、989 個上游 GitHub Fork 目錄與標準推動工作。">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="alternate" hreflang="en" href="../catalog.html">
 </head>
@@ -73,8 +73,8 @@
 
     <div class="stat-grid">
       <div class="stat-card"><div class="stat-num">2,067</div><div class="stat-label">完成普查的 Google Fonts 家族總數</div></div>
-      <div class="stat-card"><div class="stat-num">1,471</div><div class="stat-label">符合開源＋無 RFN＋GitHub 的候選家族</div></div>
-      <div class="stat-card"><div class="stat-num">1,393</div><div class="stat-label">候選清單中缺少 POJ 字元的家族</div></div>
+      <div class="stat-card"><div class="stat-num" data-n="shortlist">1,472</div><div class="stat-label">符合開源＋無 RFN＋GitHub 的候選家族</div></div>
+      <div class="stat-card"><div class="stat-num" data-n="fixed">1,240</div><div class="stat-label">已修好的家族（原本缺少 POJ 字元的共 <span data-n="missing">1,394</span> 款）</div></div>
       <div class="stat-card"><div class="stat-num">989</div><div class="stat-label">已 Fork 至 <span class="mono">PehoejiFont</span> 的獨立儲存庫</div></div>
     </div>
 
@@ -91,29 +91,30 @@
     </table></div>
     <p>OFL 衍生字型必須持續採用 OFL 且不可單獨販售。若修改被原本的上游專案合併釋出，無論原授權是否含 RFN，官方新版都能保留原名。逐家族原始資料見 <a href="../data/google-fonts.json"><code>data/google-fonts.json</code></a>。</p>
 
-    <h2 id="shortlist">候選清單與字元覆蓋分析（1,471 款家族）</h2>
+    <h2 id="shortlist">候選清單與字元覆蓋分析（<span data-n="shortlist">1,472</span> 款家族）</h2>
     <p>本計畫優先投入同時符合以下三個條件的字型家族：</p>
     <ol>
       <li><strong>採用開源授權</strong>（SIL OFL 1.1 或 Apache 2.0）。</li>
       <li><strong>無保留字型名稱（RFN）</strong>，確保衍生版本可直接沿用原名釋出。</li>
       <li><strong>原始碼儲存庫位於 GitHub</strong>，方便以 Pull Request 回饋上游。</li>
     </ol>
-    <p>我們下載了全部 <strong>1,471 款候選家族</strong>的主要字型檔，掃描三個核心 POJ 字元（<code>U+0358</code>、<code>U+030D</code>、<code>U+207F</code>）、五個組合聲調與 GPOS <code>mark</code> 功能：</p>
+    <p>我們下載了全部 <strong><span data-n="shortlist">1,472</span> 款候選家族</strong>的主要字型檔，掃描三個核心 POJ 字元（<code>U+0358</code>、<code>U+030D</code>、<code>U+207F</code>）、五個組合聲調與 GPOS <code>mark</code> 功能：</p>
 
     <div class="table-wrap"><table>
       <thead><tr><th>狀態</th><th>家族數</th><th>說明</th></tr></thead>
       <tbody>
-        <tr><td><span class="tag warn">待補字</span></td><td><strong>1,393</strong></td><td>至少缺少一個核心 POJ 字元</td></tr>
+        <tr><td><span class="tag good">已修好</span></td><td><strong data-n="fixed">1,240</strong></td><td>原本至少缺少一個核心 POJ 字元，我們已補上白話字支援並公開修改版。其中 <span data-n="fixed-card">1,175</span> 款列於<a href="showcase.html">展示頁</a>，展示頁另有 <span data-n="cards-ready">9</span> 款原本就有 POJ 字元的漢羅字型（共 <span data-n="cards">1,184</span> 款）。</td></tr>
+        <tr><td><span class="tag warn">待補字</span></td><td><strong data-n="todo">154</strong></td><td>至少缺少一個核心 POJ 字元，且尚無公開的修改版。包含 <span data-n="reserved">28</span> 款<a href="#reserved-names">因保留名稱而未釋出</a>的家族，以及 <span data-n="skipped">3</span> 款略過的注音字型。</td></tr>
         <tr><td><span class="tag good">已有 POJ 字元</span></td><td><strong>55</strong></td><td>已收錄全部三個 POJ 字元與五個聲調符號</td></tr>
         <tr><td><span class="tag neutral">非拉丁文字型</span></td><td><strong>23</strong></td><td>未含基本拉丁字母，不在範圍內</td></tr>
       </tbody>
     </table></div>
 
-    <p>在 <strong>1,393 款待補字的家族</strong>中：</p>
+    <p>在 Google Fonts 上<strong>原本缺少 POJ 字元的 <span data-n="missing">1,394</span> 款家族</strong>中：</p>
     <ul>
-      <li><strong>1,242 款</strong>同時缺少全部三個 POJ 字元（<code>U+0358</code>、<code>U+030D</code>、<code>U+207F</code>）。</li>
-      <li><strong>371 款</strong>連基本組合聲調符號也至少缺少一個。</li>
-      <li><strong>365 款</strong>完全<strong>沒有 GPOS <code>mark</code> 定位功能</strong>，錨點必須從頭建立。</li>
+      <li><strong><span data-n="no-poj-char">1,243</span> 款</strong>同時缺少全部三個 POJ 字元（<code>U+0358</code>、<code>U+030D</code>、<code>U+207F</code>）。</li>
+      <li><strong><span data-n="no-tone">372</span> 款</strong>連基本組合聲調符號也至少缺少一個。</li>
+      <li><strong><span data-n="no-mark">365</span> 款</strong>完全<strong>沒有 GPOS <code>mark</code> 定位功能</strong>，錨點必須從頭建立。</li>
     </ul>
 
     <h3 id="ready-55">55 款已收錄 POJ 字元的候選字型家族</h3>
@@ -125,7 +126,7 @@
 
     <h3 id="reserved-names">授權保留字型名稱、未釋出的字型（28 款家族）</h3>
     <p><span class="tag bad">保留名稱：須改名，未釋出</span></p>
-    <p>我們已為以下 23 個專案備妥台語白話字（POJ）支援，但未經許可，修改版不得沿用保留的字型名稱，因此未釋出這些版本。上方普查只讀取 <code>google/fonts</code> 內的授權檔；以下保留名稱載於上游專案的授權檔或字型名稱表，所以這些家族仍計入 1,471 款候選清單。</p>
+    <p>我們已為以下 23 個專案備妥台語白話字（POJ）支援，但未經許可，修改版不得沿用保留的字型名稱，因此未釋出這些版本。上方普查只讀取 <code>google/fonts</code> 內的授權檔；以下保留名稱載於上游專案的授權檔或字型名稱表，所以這些家族仍計入 <span data-n="shortlist">1,472</span> 款候選清單。</p>
     <div class="table-wrap"><table class="compact">
       <thead><tr><th>字型家族</th><th>保留名稱</th><th>出處</th><th>上游專案</th></tr></thead>
       <tbody>
@@ -158,13 +159,14 @@
     <h2 id="two-tracks">雙軌字型清單：漢羅（<code>zh-tw</code>）與純白話字（POJ）</h2>
     <p>PehoejiFont 將所有字型清單拆分為兩條建置軌道，優先完成<strong>漢羅（支援台灣繁體中文 <code>zh-tw</code>＋白話字）</strong>字型，再推進<strong>純白話字（Pure POJ）</strong>（僅拉丁文／非 <code>zh-tw</code>）字型：</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>建置軌道</th><th>全部 Google Fonts</th><th>候選清單</th><th>待補字</th><th>已有 POJ 字元</th><th>資料檔案</th></tr></thead>
+      <thead><tr><th>建置軌道</th><th>全部 Google Fonts</th><th>候選清單</th><th>原本缺字</th><th>已修好</th><th>已有 POJ 字元</th><th>資料檔案</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>漢羅（<code>zh-tw</code>）</strong> <span class="tag good">優先建置</span></td>
           <td><strong>17</strong>（14 款啟用、3 款注音字型略過）</td>
           <td><strong>17</strong>（14 款啟用）</td>
-          <td><strong>5</strong> 款（4 個儲存庫）</td>
+          <td><strong data-n="missing-hanlo">5</strong> 款（4 個儲存庫）</td>
+          <td><strong data-n="fixed-hanlo">5</strong> 款</td>
           <td><strong>9</strong> 款（全數複檢 POJ 塑形）</td>
           <td><a href="../data/google-fonts-hanlo.json"><code>google-fonts-hanlo.json</code></a> · <a href="../data/shortlist-hanlo.json"><code>shortlist-hanlo.json</code></a> · <a href="../data/fork-list-hanlo.tsv"><code>fork-list-hanlo.tsv</code></a></td>
         </tr>
@@ -172,16 +174,17 @@
           <td><strong>純白話字（Pure POJ）</strong> <span class="tag neutral">第二軌</span></td>
           <td><strong>2,050</strong></td>
           <td><strong>1,455</strong></td>
-          <td><strong>1,386</strong>（985 個儲存庫）</td>
+          <td><strong data-n="missing-poj">1,386</strong>（985 個儲存庫）</td>
+          <td><strong data-n="fixed-poj">1,235</strong></td>
           <td><strong>46</strong></td>
           <td><a href="../data/google-fonts-poj.json"><code>google-fonts-poj.json</code></a> · <a href="../data/shortlist-poj.json"><code>shortlist-poj.json</code></a> · <a href="../data/fork-list-poj.tsv"><code>fork-list-poj.tsv</code></a></td>
         </tr>
       </tbody>
     </table></div>
-    <p class="legend"><strong>14 款啟用的漢羅（<code>zh-tw</code>）家族：</strong><em>待補字（5 款）：</em>Chiron GoRound TC、LXGW Marker Gothic、Noto Sans TC、Noto Serif TC、UoqMunThenKhung。<em>已有 POJ 字元（9 款，全數複檢完整 POJ 規則）：</em>Cactus Classical Serif、Chiron Hei HK、Chiron Sung HK、Chocolate Classical Sans、Huninn、Iansui、LXGW WenKai Mono TC、LXGW WenKai TC、WDXL Lubrifont TC。（<em>略過的注音 IVS 字型：</em>Bpmf Huninn、Bpmf Iansui、Bpmf Zihi Kai Std。註：Noto Sans TC 的 OFL 僅保留 <code>'Source'</code>，不影響沿用 <code>Noto Sans TC</code> 名稱。）</p>
+    <p class="legend"><strong>14 款啟用的漢羅（<code>zh-tw</code>）家族：</strong><em>已修好（5 款）：</em>Chiron GoRound TC、LXGW Marker Gothic、Noto Sans TC、Noto Serif TC、UoqMunThenKhung。<em>已有 POJ 字元（9 款，全數複檢完整 POJ 規則）：</em>Cactus Classical Serif、Chiron Hei HK、Chiron Sung HK、Chocolate Classical Sans、Huninn、Iansui、LXGW WenKai Mono TC、LXGW WenKai TC、WDXL Lubrifont TC。（<em>略過的注音 IVS 字型：</em>Bpmf Huninn、Bpmf Iansui、Bpmf Zihi Kai Std。註：Noto Sans TC 的 OFL 僅保留 <code>'Source'</code>，不影響沿用 <code>Noto Sans TC</code> 名稱。）</p>
 
     <h2 id="shortlist-explorer">1,472 款候選字型互動篩選表</h2>
-    <p>依建置軌道（漢羅 <code>zh-tw</code>／純 POJ）、字型名稱、設計師、儲存庫、POJ 狀態、分類、GPOS <code>mark</code> 與可變字型即時搜尋與篩選 <a href="../data/shortlist.json"><code>data/shortlist.json</code></a>：</p>
+    <p>依建置軌道（漢羅 <code>zh-tw</code>／純 POJ）、字型名稱、設計師、儲存庫、POJ 狀態、分類、GPOS <code>mark</code> 與可變字型即時搜尋與篩選 <a href="../data/shortlist.json"><code>data/shortlist.json</code></a>。狀態右側的欄位描述的是 Google Fonts 上的原始字型檔，因此已修好的家族仍會列出原檔缺少的字元：</p>
 
     <div class="filter-bar">
       <input type="search" id="sl-search" placeholder="搜尋字型家族、設計師或 GitHub 儲存庫…">
@@ -194,7 +197,8 @@
       <select id="sl-status" aria-label="依狀態篩選">
         <option value="all">全部狀態（1,472）</option>
         <option value="has-poj-chars">已有 POJ 字元（55）</option>
-        <option value="needs-work">待補字（1,394）</option>
+        <option value="fixed" data-n="fixed">已修好（1,240）</option>
+        <option value="needs-work" data-n="todo">待補字（154）</option>
         <option value="not-latin">非拉丁文字型（23）</option>
       </select>
       <select id="sl-cat" aria-label="依分類篩選">
@@ -224,7 +228,7 @@
     <div class="pager" id="sl-pager"></div>
 
     <h2 id="forks-explorer">989 個上游 Fork 儲存庫目錄</h2>
-    <p>上述 1,393 款待補字家族對應至 <strong>989 個獨立 GitHub 儲存庫</strong>（已排除舊 Mercurial 歷史封存庫 <code>googlefonts/googlefontdirectory-hg</code>）。這 989 個專案均已僅擷取預設分支 Fork 至 <a href="https://github.com/PehoejiFont">PehoejiFont GitHub 組織</a>；其中 23 個專案因<a href="#reserved-names">授權保留字型名稱</a>而未釋出，已在清單中標示。</p>
+    <p>上述 <span data-n="missing">1,394</span> 款原本缺少 POJ 字元的家族對應至 <strong>989 個獨立 GitHub 儲存庫</strong>（已排除舊 Mercurial 歷史封存庫 <code>googlefonts/googlefontdirectory-hg</code>）。這 989 個專案均已僅擷取預設分支 Fork 至 <a href="https://github.com/PehoejiFont">PehoejiFont GitHub 組織</a>；其中 23 個專案因<a href="#reserved-names">授權保留字型名稱</a>而未釋出，已在清單中標示。</p>
     <p>其中三個儲存庫名稱在不同擁有者下重複出現（<code>baloo2-variable</code>、<code>signika</code>、<code>wixmadefor</code>），其 Fork 以 <code>&lt;owner&gt;-&lt;repo&gt;</code> 命名避免衝突。即時瀏覽 <a href="../data/fork-list.tsv"><code>data/fork-list.tsv</code></a>：</p>
 
     <div class="filter-bar">
@@ -291,7 +295,8 @@
   var PAGE_SIZE = 30;
 
   // Fonts held back because their license reserves the name (data/reserved-names.json)
-  var heldFamilies = {}, heldForks = {};
+  // Families with a published fixed version (data/fixed-fonts.json, written by tools/build_catalog_status.py)
+  var heldFamilies = {}, heldForks = {}, fixedFamilies = {};
   var HELD_TAG = '<a class="tag bad" style="margin-top:4px" href="#reserved-names">保留名稱：須改名，未釋出</a>';
   var heldReady = fetch('../data/reserved-names.json')
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
@@ -343,6 +348,7 @@
         ? '<span class="tag neutral">略過（注音）</span>'
         : (x.status === 'has-poj-chars'
           ? '<span class="tag good">已有 POJ</span>'
+          : x.status === 'fixed' ? '<span class="tag good">已修好</span>'
           : (x.status === 'needs-work' ? '<span class="tag warn">待補字</span>' : '<span class="tag neutral">非拉丁文</span>'));
       var trackTag = x.zhtw ? ' <span class="tag good" style="font-size:11px">漢羅 zh-tw</span>' : '';
       var miss = (x.missing_poj && x.missing_poj.length) ? x.missing_poj.map(function (c) { return '<code>' + esc(c) + '</code>'; }).join(' ') : '<span class="muted">—</span>';
@@ -369,9 +375,14 @@
 
   Promise.all([
     fetch('../data/shortlist.json').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }),
-    heldReady
+    heldReady,
+    fetch('../data/fixed-fonts.json').then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
   ])
-    .then(function (res) { slData = res[0]; renderShortlist(); })
+    .then(function (res) {
+      slData = res[0]; fixedFamilies = res[2];
+      slData.forEach(function (x) { if (x.status === 'needs-work' && fixedFamilies[x.name] && !heldFamilies[x.name]) x.status = 'fixed'; });
+      renderShortlist();
+    })
     .catch(function () {
       slCount.innerHTML = '請透過 HTTP 伺服器（GitHub Pages 或 <code>python3 -m http.server</code>）開啟以互動查詢 <code>data/shortlist.json</code>。';
     });

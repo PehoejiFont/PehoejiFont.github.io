@@ -49,11 +49,12 @@ This project works on fonts that meet all three conditions:
 2. **No reserved name**, so a modified version can be released under the same name.
 3. Source repository **on GitHub**, so the change can be sent upstream as a pull request.
 
-That gives **1,471 families**. I checked each one's main font file for the POJ characters:
+That gives **1,472 families**. I checked each one's main font file for the POJ characters:
 
 | Status | Families | Meaning |
 |---|---|---|
-| Needs work | 1,393 | Missing at least one POJ character |
+| Fixed | 1,240 | Was missing at least one POJ character; this project published a version with POJ support |
+| Needs work | 154 | Missing at least one POJ character, no fixed version published (includes the reserved names below) |
 | Has POJ characters | 55 | Has all three POJ characters and all five tone marks |
 | Not Latin | 23 | No basic Latin letters, out of scope |
 
@@ -61,7 +62,7 @@ That gives **1,471 families**. I checked each one's main font file for the POJ c
 
 POJ support is prepared for these 23 projects (28 families), but a modified version may not keep a reserved name without permission, so our versions are not published. Later batches must skip or rename them.
 
-The survey above read only the license copies in `google/fonts`, so these families are still counted in the 1,471. Before publishing any font, check three places for a Reserved Font Name: the upstream project's current license files, the `google/fonts` copy, and the font's own name table (fields 0 and 13). The same list is in [`data/reserved-names.json`](data/reserved-names.json).
+The survey above read only the license copies in `google/fonts`, so these families are still counted in the 1,472. Before publishing any font, check three places for a Reserved Font Name: the upstream project's current license files, the `google/fonts` copy, and the font's own name table (fields 0 and 13). The same list is in [`data/reserved-names.json`](data/reserved-names.json).
 
 | Font family | Reserved name | Where it is declared | Upstream project |
 |---|---|---|---|
@@ -91,18 +92,18 @@ The survey above read only the license copies in `google/fonts`, so these famili
 
 ### What needs work
 
-Of the 1,393 that need work:
-- 1,242 are missing all three POJ characters.
-- 371 are also missing one or more combining tone marks.
+Of the 1,394 that were missing POJ characters:
+- 1,243 are missing all three POJ characters.
+- 372 are also missing one or more combining tone marks.
 - 365 have no `mark` positioning feature at all, so the marks need anchors built from scratch.
 
-Fonts that already have the characters include Noto Sans, Noto Serif, Montserrat, Inter Tight, Arimo, Cousine, the Cormorant and Libertinus families, and LXGW WenKai TC. Full list: [`data/shortlist.json`](data/shortlist.json) (filter on `"status": "has-poj-chars"`).
+Fonts that already have the characters include Noto Sans, Noto Serif, Montserrat, Inter Tight, Arimo, Cousine, the Cormorant and Libertinus families, and LXGW WenKai TC. Full list: [`data/shortlist.json`](data/shortlist.json) (filter on `"status": "has-poj-chars"`). The statuses in that file describe the original Google Fonts files; the families this project has fixed are in [`data/fixed-fonts.json`](data/fixed-fonts.json).
 
 This check only reads which characters each font maps. It doesn't confirm that the marks are positioned well, so even the "has POJ characters" fonts should be checked visually.
 
 ## Forks
 
-The 1,393 families that need work come from 989 unique GitHub repositories, after leaving out `googlefonts/googlefontdirectory-hg`, an archive of the old Mercurial repo rather than a real source. Each one is forked into the [PehoejiFont](https://github.com/PehoejiFont) organization, using only its default branch. The list is in [`data/fork-list.tsv`](data/fork-list.tsv) (columns: upstream, fork name, families).
+The 1,394 families that were missing POJ characters come from 989 unique GitHub repositories, after leaving out `googlefonts/googlefontdirectory-hg`, an archive of the old Mercurial repo rather than a real source. Each one is forked into the [PehoejiFont](https://github.com/PehoejiFont) organization, using only its default branch. The list is in [`data/fork-list.tsv`](data/fork-list.tsv) (columns: upstream, fork name, families).
 
 Three repo names exist under more than one owner (`baloo2-variable`, `signika`, `wixmadefor`). Those forks are named `<owner>-<repo>` so they don't collide.
 
@@ -141,6 +142,7 @@ data/
   shortlist.json           the 1,472 shortlisted families with POJ coverage results & zhtw/type
   shortlist-hanlo.json     Han-Lo (zh-tw) shortlisted families (14 active + 3 skipped Bpmf)
   shortlist-poj.json       Pure POJ shortlisted families (1,455)
+  fixed-fonts.json         families with a published fixed version (written by tools/build_catalog_status.py)
   fork-list.tsv            upstream repo → fork name → families
   fork-list-hanlo.tsv      Han-Lo (zh-tw) upstream repos prioritized first
   fork-list-poj.tsv        Pure POJ upstream repos
@@ -153,6 +155,7 @@ tools/
   build_catalog.py    builds google-fonts.json from a sparse checkout of google/fonts
   download_fonts.py   downloads one main font file per family
   check_coverage.py   checks POJ characters and the mark feature (needs fonttools)
+  build_catalog_status.py  finds the fixed families and updates every count on the site (needs fonttools); run it after adding fonts
   fork_repos.sh       forks the repos in fork-list.tsv into the org
   poj_font_audit.py   per-font POJ audit: cmap, features, anchors, IVS, PUA (needs fonttools, uharfbuzz)
   poj_shape_test.py   HarfBuzz test: how each POJ cluster is built, NFC vs NFD

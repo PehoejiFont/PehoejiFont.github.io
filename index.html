@@ -42,7 +42,7 @@
         <h1><span class="poj">Pe̍h-ōe-jī</span> is Taigi’s first standardized writing system, in use for over 150 years.</h1>
         <p class="lead">In use since 1870, it has the largest written record of any Taigi script, yet most public fonts still can’t fully support it. This project aims to change that. <span class="poj">Pe̍h-ōe-jī</span> (白話字, POJ) is the Latin-letter way of writing Taigi, used in Taiwan in newspapers, Bibles, novels and letters home since 1865. On today’s screens its letters often break: the dot of <span class="poj">o͘</span> drifts away, tone marks collide, or empty boxes appear. We’re fixing that, one open-source font at a time, and giving every fix back to the people who made the font.</p>
         <div class="hero-actions">
-          <a class="hbtn solid" href="showcase.html">See the 1,170 fixed fonts</a>
+          <a class="hbtn solid" data-n="cards" href="showcase.html">See the 1,184 fonts</a>
           <a class="hbtn line" href="maintainers.html">I maintain a font</a>
         </div>
       </div>
@@ -158,13 +158,13 @@
       <p class="intro">Instead of asking people to switch to a handful of special fonts, we add POJ to the fonts people already use, and send the change to each font’s designers so it ships in the next official release.</p>
       <ol class="steps">
         <li><h3>Survey every font</h3><p>We checked all 2,067 font families on Google Fonts for their license and for each POJ letter.</p></li>
-        <li><h3>Pick the ones we can fix</h3><p>1,471 families have an open license and source code on GitHub. 1,393 of them are missing at least one POJ letter.</p></li>
+        <li><h3>Pick the ones we can fix</h3><p><span data-n="shortlist">1,472</span> families have an open license and source code on GitHub. <span data-n="missing">1,394</span> of them are missing at least one POJ letter.</p></li>
         <li><h3>Draw the missing pieces</h3><p>We add the dot, the 8th-tone line and the raised n in each font’s own style, then test every combination.</p></li>
         <li><h3>Give it back</h3><p>We send each change to the font’s own project as a pull request, so the fix reaches everyone who uses that font.</p></li>
       </ol>
       <div class="progress">
-        <div class="progress-head"><strong>1,170 fonts fixed and tested</strong><span>out of 1,393 that need work</span></div>
-        <div class="bar" role="img" aria-label="1,170 of 1,393 fonts fixed"><i style="width:84.0%"></i></div>
+        <div class="progress-head"><strong data-n="fixed">1,240 fonts fixed and tested</strong><span data-n="missing">out of 1,394 that needed work</span></div>
+        <div class="bar" role="img" aria-label="1,240 of 1,394 fonts fixed"><i style="width:89.0%"></i></div>
         <p>Every one passes all 26 POJ letter tests, however the text was typed. <a href="showcase.html">Try them with your own words</a>.</p>
       </div>
     </div>
@@ -196,7 +196,7 @@
         <a href="letters.html"><h3>How computers store POJ</h3><p>Unicode characters, combining marks, NFC and NFD, mark order, the dotless i, the raised n, legacy encodings and the double hyphen.</p></a>
         <a href="fonts.html"><h3>How fonts draw POJ</h3><p>The four techniques fonts use, the OpenType features involved, and how Google Fonts’ web delivery can strip POJ marks.</p></a>
         <a href="choose.html"><h3>24 fonts tested letter by letter</h3><p>Which fonts to use today for POJ and for Hanji mixed with POJ, with a full HarfBuzz audit and specimens.</p></a>
-        <a href="catalog.html"><h3>Google Fonts survey</h3><p>Licenses of all 2,067 families, the 1,471-family shortlist with POJ status, and the 989 repositories we forked.</p></a>
+        <a href="catalog.html"><h3>Google Fonts survey</h3><p>Licenses of all 2,067 families, the <span data-n="shortlist">1,472</span>-family shortlist with POJ status, and the 989 repositories we forked.</p></a>
         <a href="problems.html"><h3>Troubleshooting</h3><p>Empty boxes, floating dots, a dotted <span class="poj">i̍</span>, lost <span class="poj">ⁿ</span>, search misses, PDFs, and how macOS and Windows differ.</p></a>
         <a href="makers.html"><h3>Font maker’s guide</h3><p>The complete recipe: glyphs, anchors, copy-ready OpenType feature code, metrics, variable fonts and visual checks.</p></a>
         <a href="skill.html"><h3>AI auto-refine skill (Why &amp; How)</h3><p>Full background knowledge, 11 visual failure patterns (I-01–I-11), and the 3-stage closed-loop agent pipeline.</p></a>
@@ -207,7 +207,7 @@
       <div class="quick">
         <h3>Looking for a font to use right now?</h3>
         <ul>
-          <li><b>For POJ text:</b> Lesson One, POJ Chhiu-ki, Charis SIL, Gentium, TASA Explorer, or any of <a href="showcase.html">our 1,170 fixed fonts</a>.</li>
+          <li><b>For POJ text:</b> Lesson One, POJ Chhiu-ki, Charis SIL, Gentium, TASA Explorer, or any of <a href="showcase.html">our <span data-n="cards-poj">1,170</span> fixed POJ fonts</a>.</li>
           <li><b>For Hanji mixed with POJ (漢羅):</b> jf open 粉圓 Huninn, 芫荽 Iansui, WD-XL Lubrifont, 源樣明體 GenYo Min or 一點明體 I.Ming. <a href="choose.html#hanlo">Compare them</a>.</li>
           <li><b>For a website:</b> host the whole font yourself. Google Fonts’ split-up files can drop the POJ marks. <a href="fonts.html#google-fonts">Why</a>.</li>
         </ul>

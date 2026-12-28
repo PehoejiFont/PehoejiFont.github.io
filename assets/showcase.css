@@ -19,7 +19,6 @@
 .showcase-controls .filter-bar { margin: 12px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
 .showcase-controls .filter-status { margin: 8px 0 0; }
 
-.showcase-controls .filter-bar select { padding-block: 0; height: 40px; line-height: 1.5; }
 @font-face { font-family: "Aclonica POJ"; src: url("fonts/poj/Aclonica-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Calligraffitti POJ"; src: url("fonts/poj/Calligraffitti-Regular.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Castoro POJ"; src: url("fonts/poj/Castoro-Regular.woff2") format("woff2"); font-display: swap; }
