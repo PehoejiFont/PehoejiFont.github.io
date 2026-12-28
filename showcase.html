@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14 Han-Lo + 85 Pure POJ Fonts — PehoejiFont</title>
-<meta name="description" content="Interactive live display of 85 Google Fonts open-source families upgraded with native Taiwanese Pe̍h-ōe-jī (POJ) support.">
+<title>14 Han-Lo + 1,170 Pure POJ Fonts — PehoejiFont</title>
+<meta name="description" content="Interactive live display of 1,170 Google Fonts open-source families upgraded with native Taiwanese Pe̍h-ōe-jī (POJ) support.">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/showcase.css">
 <link rel="alternate" hreflang="zh-Hant-TW" href="zh-tw/showcase.html">
 <style>
   .showcase-controls {
@@ -217,7 +218,7 @@
       <ul>
         <li><a href="./">Home</a></li>
         <li><a href="maintainers.html">For font maintainers</a></li>
-        <li><a href="showcase.html" aria-current="page">99 Han-Lo &amp; POJ Fonts</a></li>
+        <li><a href="showcase.html" aria-current="page">1,184 Han-Lo &amp; POJ Fonts</a></li>
         <li><a href="test.html">Live POJ Test Bench</a></li>
       </ul>
     </div>
@@ -246,13 +247,13 @@
   </aside>
 
   <main class="doc-main">
-    <div class="breadcrumb"><a href="./">Home</a> › <span>Start here</span> › <span>99 Han-Lo &amp; POJ Fonts</span></div>
-    <h1>14 Han-Lo (zh-tw) + 85 Pure POJ Fonts</h1>
-    <p class="lead">This showcase is organized into two tracks: <strong>14 Han-Lo (<code>zh-tw</code> Traditional Chinese + POJ)</strong> families and <strong>85 Pure POJ</strong> families (<strong>99 open-source fonts</strong> total). Each build implements <strong>Technique B + A</strong> (<code>ccmp</code> ligatures + GPOS <code>mark</code> anchors) and is verified in HarfBuzz across NFC and NFD.</p>
+    <div class="breadcrumb"><a href="./">Home</a> › <span>Start here</span> › <span>1,184 Han-Lo &amp; POJ Fonts</span></div>
+    <h1>14 Han-Lo (zh-tw) + 1,170 Pure POJ Fonts</h1>
+    <p class="lead">This showcase is organized into two tracks: <strong>14 Han-Lo (<code>zh-tw</code> Traditional Chinese + POJ)</strong> families and <strong>1,170 Pure POJ</strong> families (<strong>1,184 open-source fonts</strong> total). Each build implements <strong>Technique B + A</strong> (<code>ccmp</code> ligatures + GPOS <code>mark</code> anchors) and is verified in HarfBuzz across NFC and NFD.</p>
 
     <div class="showcase-controls">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">Test text across all 99 fonts:</label>
+        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">Test text across all 1,184 fonts:</label>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn" type="button" onclick="setSample('Pe̍h-ōe-jī sī Tâi-oân-ōe siāng chē lâng sú-iōng ê Lô-má-jī.')">Proverb</button>
           <button class="btn" type="button" onclick="setSample('Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!')">Dialogue</button>
@@ -267,10 +268,22 @@
       </div>
       <div class="showcase-toolbar" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);">
         <strong style="color:var(--ink);">Track filter:</strong>
-        <button class="btn primary" type="button" data-track-filter="all" onclick="filterTrack('all', this)">All (99)</button>
+        <button class="btn primary" type="button" data-track-filter="all" onclick="filterTrack('all', this)">All (1,184)</button>
         <button class="btn" type="button" data-track-filter="hanlo" onclick="filterTrack('hanlo', this)">Han-Lo zh-tw (14)</button>
-        <button class="btn" type="button" data-track-filter="poj-only" onclick="filterTrack('poj-only', this)">POJ Only (85)</button>
+        <button class="btn" type="button" data-track-filter="poj-only" onclick="filterTrack('poj-only', this)">POJ Only (1,170)</button>
       </div>
+      <div class="filter-bar">
+        <input type="search" id="font-search" placeholder="Search by font or designer name…" aria-label="Search fonts">
+        <select id="font-category" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option value="Sans Serif">Sans Serif</option>
+          <option value="Serif">Serif</option>
+          <option value="Display">Display</option>
+          <option value="Handwriting">Handwriting</option>
+          <option value="Monospace">Monospace</option>
+        </select>
+      </div>
+      <p class="filter-status" id="font-count" role="status"></p>
     </div>
 
 
@@ -752,7 +765,7 @@
     <section class="showcase-section" data-group="poj-only" id="section-poj-only">
       <div class="showcase-section-header">
         <div>
-          <h2>POJ Only — 85 Fonts</h2>
+          <h2>POJ Only — 1,170 Fonts</h2>
           <p class="showcase-section-desc">All fonts are listed for POJ coverage only; none include Taiwan-standard Hanji. BIZ UDGothic / BIZ UDMincho contain Japanese kanji (JIS forms), which are not counted as Hanji. For Han-Lo text, put a POJ font first in a CSS <code>font-family</code> stack ahead of a Traditional Chinese font.</p>
         </div>
       </div>
@@ -3627,5 +3640,6 @@
     });
   };
 </script>
+<script src="assets/showcase.js"></script>
 </body>
 </html>

@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14 套漢羅＋85 套純 POJ 開源字型展示 — PehoejiFont</title>
-<meta name="description" content="85 套完成台語白話字（POJ）原生支援升級的 Google Fonts 開源字型家族互動展示頁。">
+<title>14 套漢羅＋1,170 套純 POJ 開源字型展示 — PehoejiFont</title>
+<meta name="description" content="1,170 套完成台語白話字（POJ）原生支援升級的 Google Fonts 開源字型家族互動展示頁。">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/showcase.css">
 <link rel="alternate" hreflang="en" href="../showcase.html">
 <style>
   .showcase-controls {
@@ -217,7 +218,7 @@
       <ul>
         <li><a href="./">首頁</a></li>
         <li><a href="maintainers.html">給字型維護者</a></li>
-        <li><a href="showcase.html" aria-current="page">99 套漢羅與 POJ 字型</a></li>
+        <li><a href="showcase.html" aria-current="page">1,184 套漢羅與 POJ 字型</a></li>
         <li><a href="test.html">即時 POJ 測試台</a></li>
       </ul>
     </div>
@@ -246,13 +247,13 @@
   </aside>
 
   <main class="doc-main">
-    <div class="breadcrumb"><a href="./">首頁</a> › <span>快速開始</span> › <span>99 套漢羅與 POJ 字型</span></div>
-    <h1>14 套漢羅（zh-tw）＋85 套純 POJ 開源字型</h1>
-    <p class="lead">本展示頁分為兩條建置軌道：<strong>14 套漢羅（<code>zh-tw</code> 繁體中文＋POJ）</strong>字型與 <strong>85 套純白話字（POJ Only）</strong>字型，共 <strong>99 套</strong>開源字型。每套字型皆採 <strong>方式 B + A</strong>（<code>ccmp</code> 連字＋GPOS <code>mark</code> 錨點）建置並通過 HarfBuzz NFC／NFD 驗證。</p>
+    <div class="breadcrumb"><a href="./">首頁</a> › <span>快速開始</span> › <span>1,184 套漢羅與 POJ 字型</span></div>
+    <h1>14 套漢羅（zh-tw）＋1,170 套純 POJ 開源字型</h1>
+    <p class="lead">本展示頁分為兩條建置軌道：<strong>14 套漢羅（<code>zh-tw</code> 繁體中文＋POJ）</strong>字型與 <strong>1,170 套純白話字（POJ Only）</strong>字型，共 <strong>1,184 套</strong>開源字型。每套字型皆採 <strong>方式 B + A</strong>（<code>ccmp</code> 連字＋GPOS <code>mark</code> 錨點）建置並通過 HarfBuzz NFC／NFD 驗證。</p>
 
     <div class="showcase-controls">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">即時預覽文字（99 套字型同步渲染）：</label>
+        <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">即時預覽文字（1,184 套字型同步渲染）：</label>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn" type="button" onclick="setSample('Pe̍h-ōe-jī sī Tâi-oân-ōe siāng chē lâng sú-iōng ê Lô-má-jī.')">台語格言</button>
           <button class="btn" type="button" onclick="setSample('Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!')">對話例句</button>
@@ -267,10 +268,22 @@
       </div>
       <div class="showcase-toolbar" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);">
         <strong style="color:var(--ink);">篩選軌道：</strong>
-        <button class="btn primary" type="button" data-track-filter="all" onclick="filterTrack('all', this)">全部（99）</button>
+        <button class="btn primary" type="button" data-track-filter="all" onclick="filterTrack('all', this)">全部（1,184）</button>
         <button class="btn" type="button" data-track-filter="hanlo" onclick="filterTrack('hanlo', this)">漢羅 zh-tw（14）</button>
-        <button class="btn" type="button" data-track-filter="poj-only" onclick="filterTrack('poj-only', this)">純 POJ（85）</button>
+        <button class="btn" type="button" data-track-filter="poj-only" onclick="filterTrack('poj-only', this)">純 POJ（1,170）</button>
       </div>
+      <div class="filter-bar">
+        <input type="search" id="font-search" placeholder="搜尋字型或設計者名稱…" aria-label="搜尋字型">
+        <select id="font-category" aria-label="依分類篩選">
+          <option value="">全部分類</option>
+          <option value="Sans Serif">無襯線體</option>
+          <option value="Serif">襯線體</option>
+          <option value="Display">展示字體</option>
+          <option value="Handwriting">手寫體</option>
+          <option value="Monospace">等寬字體</option>
+        </select>
+      </div>
+      <p class="filter-status" id="font-count" role="status"></p>
     </div>
 
 
@@ -752,7 +765,7 @@
     <section class="showcase-section" data-group="poj-only" id="section-poj-only">
       <div class="showcase-section-header">
         <div>
-          <h2>僅支援 POJ — 85 套</h2>
+          <h2>僅支援 POJ — 1,170 套</h2>
           <p class="showcase-section-desc">所有字型皆僅以 POJ 白話字支援列出，均不含台灣標準字形漢字。BIZ UDGothic / BIZ UDMincho 所含為日本漢字（JIS 字形），不計為台灣漢字。漢羅混排時，請於 CSS <code>font-family</code> 將 POJ 字型置前、台灣繁體中文字型置後。</p>
         </div>
       </div>
@@ -3627,5 +3640,6 @@
     });
   };
 </script>
+<script src="../assets/showcase.js"></script>
 </body>
 </html>

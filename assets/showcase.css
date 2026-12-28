@@ -1,0 +1,1107 @@
+/* Showcase page only: card list with search, and the fonts of batch 10 (rules below are generated). */
+.font-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 270px;
+}
+.font-card[hidden] { display: none; }
+.font-designer { color: var(--muted); font-size: 14px; margin-left: 8px; }
+.font-outline { margin: 8px 0 12px; font-size: 13px; color: var(--muted); }
+.font-outline summary { cursor: pointer; user-select: none; }
+.font-outline > div {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+  overflow-x: auto;
+}
+.font-outline img { max-width: 100%; height: auto; display: block; }
+.showcase-controls .filter-bar { margin: 12px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.showcase-controls .filter-status { margin: 8px 0 0; }
+
+.showcase-controls .filter-bar select { padding-block: 0; height: 40px; line-height: 1.5; }
+@font-face { font-family: "Aclonica POJ"; src: url("fonts/poj/Aclonica-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Calligraffitti POJ"; src: url("fonts/poj/Calligraffitti-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Castoro POJ"; src: url("fonts/poj/Castoro-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Castoro Titling POJ"; src: url("fonts/poj/CastoroTitling-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Catamaran POJ"; src: url("fonts/poj/Catamaran-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cause POJ"; src: url("fonts/poj/Cause-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caveat POJ"; src: url("fonts/poj/Caveat-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Caveat Brush POJ"; src: url("fonts/poj/CaveatBrush-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cedarville Cursive POJ"; src: url("fonts/poj/Cedarville-Cursive.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chakra Petch POJ"; src: url("fonts/poj/ChakraPetch-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Changa POJ"; src: url("fonts/poj/Changa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Charm POJ"; src: url("fonts/poj/Charm-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Charmonman POJ"; src: url("fonts/poj/Charmonman-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chathura POJ"; src: url("fonts/poj/Chathura-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cherish POJ"; src: url("fonts/poj/Cherish-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cherry Bomb One POJ"; src: url("fonts/poj/CherryBombOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cherry Cream Soda POJ"; src: url("fonts/poj/CherryCreamSoda-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cherry Swash POJ"; src: url("fonts/poj/CherrySwash-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chewy POJ"; src: url("fonts/poj/Chewy-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chilanka POJ"; src: url("fonts/poj/Chilanka-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chivo POJ"; src: url("fonts/poj/Chivo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chivo Mono POJ"; src: url("fonts/poj/ChivoMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chokokutai POJ"; src: url("fonts/poj/Chokokutai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Chonburi POJ"; src: url("fonts/poj/Chonburi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cinzel POJ"; src: url("fonts/poj/Cinzel-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Clarity City POJ"; src: url("fonts/poj/ClarityCity-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Climate Crisis POJ"; src: url("fonts/poj/ClimateCrisis-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Coiny POJ"; src: url("fonts/poj/Coiny-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Comforter POJ"; src: url("fonts/poj/Comforter-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Comforter Brush POJ"; src: url("fonts/poj/ComforterBrush-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Comic Neue POJ"; src: url("fonts/poj/ComicNeue-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Comic Relief POJ"; src: url("fonts/poj/ComicRelief-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Coming Soon POJ"; src: url("fonts/poj/ComingSoon-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Comme POJ"; src: url("fonts/poj/Comme-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Commissioner POJ"; src: url("fonts/poj/Commissioner-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Coral Pixels POJ"; src: url("fonts/poj/CoralPixels-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Corinthia POJ"; src: url("fonts/poj/Corinthia-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cormorant Upright POJ"; src: url("fonts/poj/CormorantUpright-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cossette Texte POJ"; src: url("fonts/poj/CossetteTexte-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cossette Titre POJ"; src: url("fonts/poj/CossetteTitre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Courier Prime POJ"; src: url("fonts/poj/CourierPrime-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Coustard POJ"; src: url("fonts/poj/Coustard-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Covered By Your Grace POJ"; src: url("fonts/poj/CoveredByYourGrace.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Crafty Girls POJ"; src: url("fonts/poj/CraftyGirls-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Creepster Caps POJ"; src: url("fonts/poj/CreepsterCaps-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Crimson Pro POJ"; src: url("fonts/poj/CrimsonPro-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Crimson Text POJ"; src: url("fonts/poj/CrimsonText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Crushed POJ"; src: url("fonts/poj/Crushed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cute Font POJ"; src: url("fonts/poj/CuteFont-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Cutive Mono POJ"; src: url("fonts/poj/CutiveMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Damion POJ"; src: url("fonts/poj/Damion-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dangrek POJ"; src: url("fonts/poj/Dangrek-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Darker Grotesque POJ"; src: url("fonts/poj/DarkerGrotesque-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Darumadrop One POJ"; src: url("fonts/poj/DarumadropOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Datatype POJ"; src: url("fonts/poj/Datatype-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dawning of a New Day POJ"; src: url("fonts/poj/DawningofaNewDay.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dekko POJ"; src: url("fonts/poj/Dekko-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dela Gothic One POJ"; src: url("fonts/poj/DelaGothicOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Delicious Handrawn POJ"; src: url("fonts/poj/DeliciousHandrawn-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dhurjati POJ"; src: url("fonts/poj/Dhurjati-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Didact Gothic POJ"; src: url("fonts/poj/DidactGothic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Digital Numbers POJ"; src: url("fonts/poj/DigitalNumbers-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Diphylleia POJ"; src: url("fonts/poj/Diphylleia-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Mono POJ"; src: url("fonts/poj/DMMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans POJ"; src: url("fonts/poj/DMSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Do Hyeon POJ"; src: url("fonts/poj/DoHyeon-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dokdo POJ"; src: url("fonts/poj/Dokdo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dongle POJ"; src: url("fonts/poj/Dongle-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dosis POJ"; src: url("fonts/poj/Dosis-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DotGothic16 POJ"; src: url("fonts/poj/DotGothic16-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Doto POJ"; src: url("fonts/poj/Doto-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dotum POJ"; src: url("fonts/poj/Dotum-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DotumChe POJ"; src: url("fonts/poj/DotumChe-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "DynaPuff POJ"; src: url("fonts/poj/DynaPuff-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "East Sea Dokdo POJ"; src: url("fonts/poj/EastSeaDokdo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "EB Garamond POJ"; src: url("fonts/poj/EBGaramond-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Eczar POJ"; src: url("fonts/poj/Eczar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu AU VIC WA NT Arrows POJ"; src: url("fonts/poj/EduAUVICWANTArrows-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu AU VIC WA NT Dots POJ"; src: url("fonts/poj/EduAUVICWANTDots-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu AU VIC WA NT Guides POJ"; src: url("fonts/poj/EduAUVICWANTGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu AU VIC WA NT Hand POJ"; src: url("fonts/poj/EduAUVICWANTHand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu AU VIC WA NT Pre POJ"; src: url("fonts/poj/EduAUVICWANTPre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu NSW ACT Foundation POJ"; src: url("fonts/poj/EduNSWACTFoundation-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu QLD Beginner POJ"; src: url("fonts/poj/EduQLDBeginner-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu SA Beginner POJ"; src: url("fonts/poj/EduSABeginner-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu TAS Beginner POJ"; src: url("fonts/poj/EduTASBeginner-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Edu VIC WA NT Beginner POJ"; src: url("fonts/poj/EduVICWANTBeginner-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ek Mukta POJ"; src: url("fonts/poj/EkMukta-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "El Messiri POJ"; src: url("fonts/poj/ElMessiri-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ephesis POJ"; src: url("fonts/poj/Ephesis-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Epilogue POJ"; src: url("fonts/poj/Epilogue-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Epunda Sans POJ"; src: url("fonts/poj/EpundaSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Epunda Slab POJ"; src: url("fonts/poj/EpundaSlab-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Estedad POJ"; src: url("fonts/poj/Estedad-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Estonia POJ"; src: url("fonts/poj/Estonia-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Exile POJ"; src: url("fonts/poj/Exile-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Exo POJ"; src: url("fonts/poj/Exo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Exo 2 POJ"; src: url("fonts/poj/Exo2-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Expletus Sans POJ"; src: url("fonts/poj/ExpletusSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Explora POJ"; src: url("fonts/poj/Explora-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Faculty Glyphic POJ"; src: url("fonts/poj/FacultyGlyphic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fahkwang POJ"; src: url("fonts/poj/Fahkwang-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk POJ"; src: url("fonts/poj/FamiljenGrotesk-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fanwood Text POJ"; src: url("fonts/poj/FanwoodText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Farro POJ"; src: url("fonts/poj/Farro-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Farsan POJ"; src: url("fonts/poj/Farsan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fasthand POJ"; src: url("fonts/poj/Fasthand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Faustina POJ"; src: url("fonts/poj/Faustina-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Festive POJ"; src: url("fonts/poj/Festive-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Figtree POJ"; src: url("fonts/poj/Figtree-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Finlandica POJ"; src: url("fonts/poj/Finlandica-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fira Code POJ"; src: url("fonts/poj/FiraCode-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fira Mono POJ"; src: url("fonts/poj/FiraMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fira Sans POJ"; src: url("fonts/poj/FiraSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fira Sans Condensed POJ"; src: url("fonts/poj/FiraSansCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fira Sans Extra Condensed POJ"; src: url("fonts/poj/FiraSansExtraCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Firjar POJ"; src: url("fonts/poj/Firjar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fjalla One POJ"; src: url("fonts/poj/FjallaOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fleur De Leah POJ"; src: url("fonts/poj/FleurDeLeah-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Flow Block POJ"; src: url("fonts/poj/FlowBlock-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Flow Circular POJ"; src: url("fonts/poj/FlowCircular-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Flow Rounded POJ"; src: url("fonts/poj/FlowRounded-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Foldit POJ"; src: url("fonts/poj/Foldit-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fontdiner Swanky POJ"; src: url("fonts/poj/FontdinerSwanky-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fragment Mono POJ"; src: url("fonts/poj/FragmentMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fragment Mono SC POJ"; src: url("fonts/poj/FragmentMonoSC-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Francois One POJ"; src: url("fonts/poj/FrancoisOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Frank Ruhl Libre POJ"; src: url("fonts/poj/FrankRuhlLibre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fraunces POJ"; src: url("fonts/poj/Fraunces-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fredoka POJ"; src: url("fonts/poj/Fredoka-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Freehand POJ"; src: url("fonts/poj/Freehand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fruktur POJ"; src: url("fonts/poj/Fruktur-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fuggles POJ"; src: url("fonts/poj/Fuggles-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Funnel Display POJ"; src: url("fonts/poj/FunnelDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Funnel Sans POJ"; src: url("fonts/poj/FunnelSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fustat POJ"; src: url("fonts/poj/Fustat-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fuzzy Bubbles POJ"; src: url("fonts/poj/FuzzyBubbles-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ga Maamli POJ"; src: url("fonts/poj/GaMaamli-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gabarito POJ"; src: url("fonts/poj/Gabarito-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gajraj One POJ"; src: url("fonts/poj/GajrajOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gamja Flower POJ"; src: url("fonts/poj/GamjaFlower-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gantari POJ"; src: url("fonts/poj/Gantari-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gasoek One POJ"; src: url("fonts/poj/GasoekOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gayathri POJ"; src: url("fonts/poj/Gayathri-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist POJ"; src: url("fonts/poj/Geist-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist Mono POJ"; src: url("fonts/poj/GeistMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist Pixel POJ"; src: url("fonts/poj/GeistPixel-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geist Serif POJ"; src: url("fonts/poj/GeistSerif-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gelasio POJ"; src: url("fonts/poj/Gelasio-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gemunu Libre POJ"; src: url("fonts/poj/GemunuLibre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Genos POJ"; src: url("fonts/poj/Genos-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geologica POJ"; src: url("fonts/poj/Geologica-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geom POJ"; src: url("fonts/poj/Geom-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Geomini POJ"; src: url("fonts/poj/Geomini-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Georama POJ"; src: url("fonts/poj/Georama-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gideon Roman POJ"; src: url("fonts/poj/GideonRoman-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gidole POJ"; src: url("fonts/poj/Gidole-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gidugu POJ"; src: url("fonts/poj/Gidugu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Girassol POJ"; src: url("fonts/poj/Girassol-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Give You Glory POJ"; src: url("fonts/poj/GiveYouGlory.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Glegoo POJ"; src: url("fonts/poj/Glegoo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gloock POJ"; src: url("fonts/poj/Gloock-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gloria Hallelujah POJ"; src: url("fonts/poj/GloriaHallelujah.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Glory POJ"; src: url("fonts/poj/Glory-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gluten POJ"; src: url("fonts/poj/Gluten-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Goldman POJ"; src: url("fonts/poj/Goldman-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Golos Text POJ"; src: url("fonts/poj/GolosText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Google Sans POJ"; src: url("fonts/poj/GoogleSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Google Sans Code POJ"; src: url("fonts/poj/GoogleSansCode-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Google Sans Flex POJ"; src: url("fonts/poj/GoogleSansFlex-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gotu POJ"; src: url("fonts/poj/Gotu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Goudy Bookletter 1911 POJ"; src: url("fonts/poj/GoudyBookletter1911.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gowun Batang POJ"; src: url("fonts/poj/GowunBatang-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gowun Dodum POJ"; src: url("fonts/poj/GowunDodum-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Grandiflora One POJ"; src: url("fonts/poj/GrandifloraOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Grandstander POJ"; src: url("fonts/poj/Grandstander-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Grape Nuts POJ"; src: url("fonts/poj/GrapeNuts-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Grechen Fuemen POJ"; src: url("fonts/poj/GrechenFuemen-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Grenze POJ"; src: url("fonts/poj/Grenze-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Grenze Gotisch POJ"; src: url("fonts/poj/GrenzeGotisch-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Grey Qo POJ"; src: url("fonts/poj/GreyQo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gruppo POJ"; src: url("fonts/poj/Gruppo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gugi POJ"; src: url("fonts/poj/Gugi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gulim POJ"; src: url("fonts/poj/Gulim-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "GulimChe POJ"; src: url("fonts/poj/GulimChe-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gulzar POJ"; src: url("fonts/poj/Gulzar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gupter POJ"; src: url("fonts/poj/Gupter-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gveret Levin POJ"; src: url("fonts/poj/GveretLevin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gwendolyn POJ"; src: url("fonts/poj/Gwendolyn-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hachi Maru Pop POJ"; src: url("fonts/poj/HachiMaruPop-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hahmlet POJ"; src: url("fonts/poj/Hahmlet-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Halant POJ"; src: url("fonts/poj/Halant-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Handjet POJ"; src: url("fonts/poj/Handjet-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hanken Grotesk POJ"; src: url("fonts/poj/HankenGrotesk-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hanuman POJ"; src: url("fonts/poj/Hanuman-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hedvig Letters Sans POJ"; src: url("fonts/poj/HedvigLettersSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hedvig Letters Serif POJ"; src: url("fonts/poj/HedvigLettersSerif-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Heebo POJ"; src: url("fonts/poj/Heebo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hepta Slab POJ"; src: url("fonts/poj/HeptaSlab-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hi Melody POJ"; src: url("fonts/poj/HiMelody-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hibur Mono POJ"; src: url("fonts/poj/HiburMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hina Mincho POJ"; src: url("fonts/poj/HinaMincho-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind POJ"; src: url("fonts/poj/Hind-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Colombo POJ"; src: url("fonts/poj/HindColombo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Guntur POJ"; src: url("fonts/poj/HindGuntur-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Jalandhar POJ"; src: url("fonts/poj/HindJalandhar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Kochi POJ"; src: url("fonts/poj/HindKochi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Madurai POJ"; src: url("fonts/poj/HindMadurai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Mysuru POJ"; src: url("fonts/poj/HindMysuru-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Siliguri POJ"; src: url("fonts/poj/HindSiliguri-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hind Vadodara POJ"; src: url("fonts/poj/HindVadodara-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Holtwood One SC POJ"; src: url("fonts/poj/HoltwoodOneSC-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Homemade Apple POJ"; src: url("fonts/poj/HomemadeApple-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Honk POJ"; src: url("fonts/poj/Honk-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Host Grotesk POJ"; src: url("fonts/poj/HostGrotesk-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hubballi POJ"; src: url("fonts/poj/Hubballi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hurricane POJ"; src: url("fonts/poj/Hurricane-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ibarra Real Nova POJ"; src: url("fonts/poj/IbarraRealNova-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Imbue POJ"; src: url("fonts/poj/Imbue-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Imperial Script POJ"; src: url("fonts/poj/ImperialScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inclusive Sans POJ"; src: url("fonts/poj/InclusiveSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inconsolata POJ"; src: url("fonts/poj/Inconsolata-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Indie Flower POJ"; src: url("fonts/poj/IndieFlower-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ingrid Darling POJ"; src: url("fonts/poj/IngridDarling-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inknut Antiqua POJ"; src: url("fonts/poj/InknutAntiqua-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inria Sans POJ"; src: url("fonts/poj/InriaSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inria Serif POJ"; src: url("fonts/poj/InriaSerif-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inspiration POJ"; src: url("fonts/poj/Inspiration-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans POJ"; src: url("fonts/poj/InstrumentSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif POJ"; src: url("fonts/poj/InstrumentSerif-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter POJ"; src: url("fonts/poj/Inter-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Island Moments POJ"; src: url("fonts/poj/IslandMoments-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Isometra POJ"; src: url("fonts/poj/Isometra-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Italianno POJ"; src: url("fonts/poj/Italianno-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Itim POJ"; src: url("fonts/poj/Itim-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jacquard 12 POJ"; src: url("fonts/poj/Jacquard12-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jacquard 12 Charted POJ"; src: url("fonts/poj/Jacquard12Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jacquard 24 POJ"; src: url("fonts/poj/Jacquard24-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jacquard 24 Charted POJ"; src: url("fonts/poj/Jacquard24Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jacquarda Bastarda 9 POJ"; src: url("fonts/poj/JacquardaBastarda9-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jacquarda Bastarda 9 Charted POJ"; src: url("fonts/poj/JacquardaBastarda9Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jaini POJ"; src: url("fonts/poj/Jaini-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jaini Purva POJ"; src: url("fonts/poj/JainiPurva-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 10 POJ"; src: url("fonts/poj/Jersey10-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 10 Charted POJ"; src: url("fonts/poj/Jersey10Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 15 POJ"; src: url("fonts/poj/Jersey15-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 15 Charted POJ"; src: url("fonts/poj/Jersey15Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 20 POJ"; src: url("fonts/poj/Jersey20-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 20 Charted POJ"; src: url("fonts/poj/Jersey20Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 25 POJ"; src: url("fonts/poj/Jersey25-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jersey 25 Charted POJ"; src: url("fonts/poj/Jersey25Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "JetBrains Mono POJ"; src: url("fonts/poj/JetBrainsMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Joan POJ"; src: url("fonts/poj/Joan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jomhuria POJ"; src: url("fonts/poj/Jomhuria-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jost POJ"; src: url("fonts/poj/Jost-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jua POJ"; src: url("fonts/poj/Jua-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Judson POJ"; src: url("fonts/poj/Judson-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Jura POJ"; src: url("fonts/poj/Jura-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Just Another Hand POJ"; src: url("fonts/poj/JustAnotherHand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Just Me Again Down Here POJ"; src: url("fonts/poj/JustMeAgainDownHere.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "K2D POJ"; src: url("fonts/poj/K2D-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kablammo POJ"; src: url("fonts/poj/Kablammo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kadwa POJ"; src: url("fonts/poj/Kadwa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kaisei Decol POJ"; src: url("fonts/poj/KaiseiDecol-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kaisei HarunoUmi POJ"; src: url("fonts/poj/KaiseiHarunoUmi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kaisei Opti POJ"; src: url("fonts/poj/KaiseiOpti-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kaisei Tokumin POJ"; src: url("fonts/poj/KaiseiTokumin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kalam POJ"; src: url("fonts/poj/Kalam-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kalnia POJ"; src: url("fonts/poj/Kalnia-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kalnia Glaze POJ"; src: url("fonts/poj/KalniaGlaze-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kameron POJ"; src: url("fonts/poj/Kameron-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kanit POJ"; src: url("fonts/poj/Kanit-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kantumruy Pro POJ"; src: url("fonts/poj/KantumruyPro-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kapakana POJ"; src: url("fonts/poj/Kapakana-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Karantina POJ"; src: url("fonts/poj/Karantina-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Karla POJ"; src: url("fonts/poj/Karla-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Karma POJ"; src: url("fonts/poj/Karma-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Katibeh POJ"; src: url("fonts/poj/Katibeh-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kavivanar POJ"; src: url("fonts/poj/Kavivanar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kdam Thmor Pro POJ"; src: url("fonts/poj/KdamThmorPro-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Khand POJ"; src: url("fonts/poj/Khand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Khula POJ"; src: url("fonts/poj/Khula-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kings POJ"; src: url("fonts/poj/Kings-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kirang Haerang POJ"; src: url("fonts/poj/KirangHaerang-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kiwi Maru POJ"; src: url("fonts/poj/KiwiMaru-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Klee One POJ"; src: url("fonts/poj/KleeOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kodchasan POJ"; src: url("fonts/poj/Kodchasan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kode Mono POJ"; src: url("fonts/poj/KodeMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Koh Santepheap POJ"; src: url("fonts/poj/KohSantepheap-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "KoHo POJ"; src: url("fonts/poj/KoHo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kolker Brush POJ"; src: url("fonts/poj/KolkerBrush-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Konkhmer Sleokchher POJ"; src: url("fonts/poj/KonkhmerSleokchher-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kosugi POJ"; src: url("fonts/poj/Kosugi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kosugi Maru POJ"; src: url("fonts/poj/KosugiMaru-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Koulen POJ"; src: url("fonts/poj/Koulen-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kranky POJ"; src: url("fonts/poj/Kranky-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kripa POJ"; src: url("fonts/poj/Kripa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Krub POJ"; src: url("fonts/poj/Krub-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kufam POJ"; src: url("fonts/poj/Kufam-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kulim Park POJ"; src: url("fonts/poj/KulimPark-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kumar One POJ"; src: url("fonts/poj/KumarOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kumbh Sans POJ"; src: url("fonts/poj/KumbhSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Kurale POJ"; src: url("fonts/poj/Kurale-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Labrada POJ"; src: url("fonts/poj/Labrada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lacquer POJ"; src: url("fonts/poj/Lacquer-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Laila POJ"; src: url("fonts/poj/Laila-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lakki Reddy POJ"; src: url("fonts/poj/LakkiReddy-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lalezar POJ"; src: url("fonts/poj/Lalezar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Langar POJ"; src: url("fonts/poj/Langar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lavishly Yours POJ"; src: url("fonts/poj/LavishlyYours-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "League Gothic POJ"; src: url("fonts/poj/LeagueGothic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "League Script POJ"; src: url("fonts/poj/LeagueScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "League Spartan POJ"; src: url("fonts/poj/LeagueSpartan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lekton POJ"; src: url("fonts/poj/Lekton-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lemonada POJ"; src: url("fonts/poj/Lemonada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Libertinus Keyboard POJ"; src: url("fonts/poj/LibertinusKeyboard-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Bodoni POJ"; src: url("fonts/poj/LibreBodoni-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Caslon Condensed POJ"; src: url("fonts/poj/LibreCaslonCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Caslon Display POJ"; src: url("fonts/poj/LibreCaslonDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Caslon Text POJ"; src: url("fonts/poj/LibreCaslonText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Libre Franklin POJ"; src: url("fonts/poj/LibreFranklin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Licorice POJ"; src: url("fonts/poj/Licorice-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Life Savers POJ"; src: url("fonts/poj/LifeSavers-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lilex POJ"; src: url("fonts/poj/Lilex-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Linden Hill POJ"; src: url("fonts/poj/LindenHill-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "LINE Seed JP POJ"; src: url("fonts/poj/LINESeedJP-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Liter POJ"; src: url("fonts/poj/Liter-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Literata POJ"; src: url("fonts/poj/Literata-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Liu Jian Mao Cao POJ"; src: url("fonts/poj/LiuJianMaoCao-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Livvic POJ"; src: url("fonts/poj/Livvic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Long Cang POJ"; src: url("fonts/poj/LongCang-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Love Light POJ"; src: url("fonts/poj/LoveLight-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Love Ya Like A Sister POJ"; src: url("fonts/poj/LoveYaLikeASister.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Loved by the King POJ"; src: url("fonts/poj/LovedbytheKing.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lovers Quarrel POJ"; src: url("fonts/poj/LoversQuarrel-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lugrasimo POJ"; src: url("fonts/poj/Lugrasimo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lumanosimo POJ"; src: url("fonts/poj/Lumanosimo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Lunasima POJ"; src: url("fonts/poj/Lunasima-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Luxurious Roman POJ"; src: url("fonts/poj/LuxuriousRoman-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Luxurious Script POJ"; src: url("fonts/poj/LuxuriousScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "M PLUS 1 POJ"; src: url("fonts/poj/MPLUS1-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "M PLUS 1 Code POJ"; src: url("fonts/poj/MPLUS1Code-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "M PLUS 2 POJ"; src: url("fonts/poj/MPLUS2-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "M PLUS Code Latin POJ"; src: url("fonts/poj/MPLUSCodeLatin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "M PLUS U POJ"; src: url("fonts/poj/MPLUSU-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ma Shan Zheng POJ"; src: url("fonts/poj/MaShanZheng-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Madhuban POJ"; src: url("fonts/poj/Madhuban-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Madimi One POJ"; src: url("fonts/poj/MadimiOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Maitree POJ"; src: url("fonts/poj/Maitree-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Major Mono Display POJ"; src: url("fonts/poj/MajorMonoDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mako POJ"; src: url("fonts/poj/Mako-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mali POJ"; src: url("fonts/poj/Mali-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Maname POJ"; src: url("fonts/poj/Maname-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Manrope POJ"; src: url("fonts/poj/Manrope-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mansalva POJ"; src: url("fonts/poj/Mansalva-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Manuale POJ"; src: url("fonts/poj/Manuale-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Manufacturing Consent POJ"; src: url("fonts/poj/ManufacturingConsent-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Marhey POJ"; src: url("fonts/poj/Marhey-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Markazi Text POJ"; src: url("fonts/poj/MarkaziText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Marmelad POJ"; src: url("fonts/poj/Marmelad-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Martel Sans POJ"; src: url("fonts/poj/MartelSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Martian Mono POJ"; src: url("fonts/poj/MartianMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Matangi POJ"; src: url("fonts/poj/Matangi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Matemasie POJ"; src: url("fonts/poj/Matemasie-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mea Culpa POJ"; src: url("fonts/poj/MeaCulpa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Meera Inimai POJ"; src: url("fonts/poj/MeeraInimai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Megrim POJ"; src: url("fonts/poj/Megrim.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Menbere POJ"; src: url("fonts/poj/Menbere-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Meow Script POJ"; src: url("fonts/poj/MeowScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Metal POJ"; src: url("fonts/poj/Metal-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Metal Mania POJ"; src: url("fonts/poj/MetalMania-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Michroma POJ"; src: url("fonts/poj/Michroma-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Micro 5 POJ"; src: url("fonts/poj/Micro5-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Micro 5 Charted POJ"; src: url("fonts/poj/Micro5Charted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Miltonian POJ"; src: url("fonts/poj/Miltonian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Miltonian Tattoo POJ"; src: url("fonts/poj/MiltonianTattoo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Miranda Sans POJ"; src: url("fonts/poj/MirandaSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Miriam Libre POJ"; src: url("fonts/poj/MiriamLibre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mirza POJ"; src: url("fonts/poj/Mirza-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mitr POJ"; src: url("fonts/poj/Mitr-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mochiy Pop One POJ"; src: url("fonts/poj/MochiyPopOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mochiy Pop P One POJ"; src: url("fonts/poj/MochiyPopPOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Modak POJ"; src: url("fonts/poj/Modak-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Moderustic POJ"; src: url("fonts/poj/Moderustic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mogra POJ"; src: url("fonts/poj/Mogra-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mohave POJ"; src: url("fonts/poj/Mohave-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Moirai One POJ"; src: url("fonts/poj/MoiraiOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Momo Signature POJ"; src: url("fonts/poj/MomoSignature-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Momo Trust Display POJ"; src: url("fonts/poj/MomoTrustDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Momo Trust Sans POJ"; src: url("fonts/poj/MomoTrustSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Monda POJ"; src: url("fonts/poj/Monda-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Monomakh POJ"; src: url("fonts/poj/Monomakh-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Monomaniac One POJ"; src: url("fonts/poj/MonomaniacOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Montagu Slab POJ"; src: url("fonts/poj/MontaguSlab-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "MonteCarlo POJ"; src: url("fonts/poj/MonteCarlo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Montenegrin Gothic One POJ"; src: url("fonts/poj/MontenegrinGothicOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Montserrat Alternates POJ"; src: url("fonts/poj/MontserratAlternates-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Moo Lah Lah POJ"; src: url("fonts/poj/MooLahLah-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mooli POJ"; src: url("fonts/poj/Mooli-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Moon Dance POJ"; src: url("fonts/poj/MoonDance-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Moul POJ"; src: url("fonts/poj/Moul-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Moulpali POJ"; src: url("fonts/poj/Moulpali-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mozilla Headline POJ"; src: url("fonts/poj/MozillaHeadline-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mozilla Text POJ"; src: url("fonts/poj/MozillaText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ms Madi POJ"; src: url("fonts/poj/MsMadi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mukta POJ"; src: url("fonts/poj/Mukta-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mukta Mahee POJ"; src: url("fonts/poj/MuktaMahee-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mukta Malar POJ"; src: url("fonts/poj/MuktaMalar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mukta Vaani POJ"; src: url("fonts/poj/MuktaVaani-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mulish POJ"; src: url("fonts/poj/Mulish-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Murecho POJ"; src: url("fonts/poj/Murecho-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "MuseoModerno POJ"; src: url("fonts/poj/MuseoModerno-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "My Soul POJ"; src: url("fonts/poj/MySoul-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mynerve POJ"; src: url("fonts/poj/Mynerve-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nabla POJ"; src: url("fonts/poj/Nabla-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nata Sans POJ"; src: url("fonts/poj/NataSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "National Park POJ"; src: url("fonts/poj/NationalPark-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Neonderthaw POJ"; src: url("fonts/poj/Neonderthaw-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nerko One POJ"; src: url("fonts/poj/NerkoOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nevermind POJ"; src: url("fonts/poj/Nevermind-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "New Amsterdam POJ"; src: url("fonts/poj/NewAmsterdam-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "New Tegomin POJ"; src: url("fonts/poj/NewTegomin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Newsreader POJ"; src: url("fonts/poj/Newsreader-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Niramit POJ"; src: url("fonts/poj/Niramit-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nokora POJ"; src: url("fonts/poj/Nokora-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Norican POJ"; src: url("fonts/poj/Norican-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Notable POJ"; src: url("fonts/poj/Notable-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nothing You Could Do POJ"; src: url("fonts/poj/NothingYouCouldDo.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Kufi Arabic POJ"; src: url("fonts/poj/NotoKufiArabic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Music POJ"; src: url("fonts/poj/NotoMusic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Naskh Arabic POJ"; src: url("fonts/poj/NotoNaskhArabic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Nastaliq Urdu POJ"; src: url("fonts/poj/NotoNastaliqUrdu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Rashi Hebrew POJ"; src: url("fonts/poj/NotoRashiHebrew-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Adlam POJ"; src: url("fonts/poj/NotoSansAdlam-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Adlam Unjoined POJ"; src: url("fonts/poj/NotoSansAdlamUnjoined-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Anatolian Hieroglyphs POJ"; src: url("fonts/poj/NotoSansAnatolianHieroglyphs-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic POJ"; src: url("fonts/poj/NotoSansArabic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Armenian POJ"; src: url("fonts/poj/NotoSansArmenian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Avestan POJ"; src: url("fonts/poj/NotoSansAvestan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Balinese POJ"; src: url("fonts/poj/NotoSansBalinese-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Bamum POJ"; src: url("fonts/poj/NotoSansBamum-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Bassa Vah POJ"; src: url("fonts/poj/NotoSansBassaVah-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Batak POJ"; src: url("fonts/poj/NotoSansBatak-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Bengali POJ"; src: url("fonts/poj/NotoSansBengali-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Bhaiksuki POJ"; src: url("fonts/poj/NotoSansBhaiksuki-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Brahmi POJ"; src: url("fonts/poj/NotoSansBrahmi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Buginese POJ"; src: url("fonts/poj/NotoSansBuginese-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Buhid POJ"; src: url("fonts/poj/NotoSansBuhid-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Canadian Aboriginal POJ"; src: url("fonts/poj/NotoSansCanadianAboriginal-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Carian POJ"; src: url("fonts/poj/NotoSansCarian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Caucasian Albanian POJ"; src: url("fonts/poj/NotoSansCaucasianAlbanian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Chakma POJ"; src: url("fonts/poj/NotoSansChakma-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Cham POJ"; src: url("fonts/poj/NotoSansCham-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Cherokee POJ"; src: url("fonts/poj/NotoSansCherokee-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Chorasmian POJ"; src: url("fonts/poj/NotoSansChorasmian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Coptic POJ"; src: url("fonts/poj/NotoSansCoptic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Cuneiform POJ"; src: url("fonts/poj/NotoSansCuneiform-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Cypriot POJ"; src: url("fonts/poj/NotoSansCypriot-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Cypro Minoan POJ"; src: url("fonts/poj/NotoSansCyproMinoan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Deseret POJ"; src: url("fonts/poj/NotoSansDeseret-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Devanagari POJ"; src: url("fonts/poj/NotoSansDevanagari-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Duployan POJ"; src: url("fonts/poj/NotoSansDuployan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Egyptian Hieroglyphs POJ"; src: url("fonts/poj/NotoSansEgyptianHieroglyphs-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Elbasan POJ"; src: url("fonts/poj/NotoSansElbasan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Elymaic POJ"; src: url("fonts/poj/NotoSansElymaic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Ethiopic POJ"; src: url("fonts/poj/NotoSansEthiopic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Georgian POJ"; src: url("fonts/poj/NotoSansGeorgian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Glagolitic POJ"; src: url("fonts/poj/NotoSansGlagolitic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Gothic POJ"; src: url("fonts/poj/NotoSansGothic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Grantha POJ"; src: url("fonts/poj/NotoSansGrantha-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Gujarati POJ"; src: url("fonts/poj/NotoSansGujarati-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Gunjala Gondi POJ"; src: url("fonts/poj/NotoSansGunjalaGondi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Gurmukhi POJ"; src: url("fonts/poj/NotoSansGurmukhi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Hanifi Rohingya POJ"; src: url("fonts/poj/NotoSansHanifiRohingya-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Hanunoo POJ"; src: url("fonts/poj/NotoSansHanunoo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Hatran POJ"; src: url("fonts/poj/NotoSansHatran-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Hebrew POJ"; src: url("fonts/poj/NotoSansHebrew-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Imperial Aramaic POJ"; src: url("fonts/poj/NotoSansImperialAramaic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Indic Siyaq Numbers POJ"; src: url("fonts/poj/NotoSansIndicSiyaqNumbers-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Inscriptional Pahlavi POJ"; src: url("fonts/poj/NotoSansInscriptionalPahlavi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Inscriptional Parthian POJ"; src: url("fonts/poj/NotoSansInscriptionalParthian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Javanese POJ"; src: url("fonts/poj/NotoSansJavanese-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Kaithi POJ"; src: url("fonts/poj/NotoSansKaithi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Kannada POJ"; src: url("fonts/poj/NotoSansKannada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Kawi POJ"; src: url("fonts/poj/NotoSansKawi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Kayah Li POJ"; src: url("fonts/poj/NotoSansKayahLi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Kharoshthi POJ"; src: url("fonts/poj/NotoSansKharoshthi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Khmer POJ"; src: url("fonts/poj/NotoSansKhmer-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Khojki POJ"; src: url("fonts/poj/NotoSansKhojki-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Khudawadi POJ"; src: url("fonts/poj/NotoSansKhudawadi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Lao POJ"; src: url("fonts/poj/NotoSansLao-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Lao Looped POJ"; src: url("fonts/poj/NotoSansLaoLooped-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Lepcha POJ"; src: url("fonts/poj/NotoSansLepcha-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Limbu POJ"; src: url("fonts/poj/NotoSansLimbu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Linear A POJ"; src: url("fonts/poj/NotoSansLinearA-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Linear B POJ"; src: url("fonts/poj/NotoSansLinearB-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Lisu POJ"; src: url("fonts/poj/NotoSansLisu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Lycian POJ"; src: url("fonts/poj/NotoSansLycian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Lydian POJ"; src: url("fonts/poj/NotoSansLydian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Mahajani POJ"; src: url("fonts/poj/NotoSansMahajani-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Malayalam POJ"; src: url("fonts/poj/NotoSansMalayalam-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Mandaic POJ"; src: url("fonts/poj/NotoSansMandaic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Manichaean POJ"; src: url("fonts/poj/NotoSansManichaean-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Marchen POJ"; src: url("fonts/poj/NotoSansMarchen-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Masaram Gondi POJ"; src: url("fonts/poj/NotoSansMasaramGondi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Math POJ"; src: url("fonts/poj/NotoSansMath-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Mayan Numerals POJ"; src: url("fonts/poj/NotoSansMayanNumerals-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Medefaidrin POJ"; src: url("fonts/poj/NotoSansMedefaidrin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Meetei Mayek POJ"; src: url("fonts/poj/NotoSansMeeteiMayek-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Mende Kikakui POJ"; src: url("fonts/poj/NotoSansMendeKikakui-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Meroitic POJ"; src: url("fonts/poj/NotoSansMeroitic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Miao POJ"; src: url("fonts/poj/NotoSansMiao-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Modi POJ"; src: url("fonts/poj/NotoSansModi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Mongolian POJ"; src: url("fonts/poj/NotoSansMongolian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Mro POJ"; src: url("fonts/poj/NotoSansMro-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Multani POJ"; src: url("fonts/poj/NotoSansMultani-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Myanmar POJ"; src: url("fonts/poj/NotoSansMyanmar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Nabataean POJ"; src: url("fonts/poj/NotoSansNabataean-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Nag Mundari POJ"; src: url("fonts/poj/NotoSansNagMundari-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Nandinagari POJ"; src: url("fonts/poj/NotoSansNandinagari-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans New Tai Lue POJ"; src: url("fonts/poj/NotoSansNewTaiLue-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Newa POJ"; src: url("fonts/poj/NotoSansNewa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans NKo POJ"; src: url("fonts/poj/NotoSansNKo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans NKo Unjoined POJ"; src: url("fonts/poj/NotoSansNKoUnjoined-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Nushu POJ"; src: url("fonts/poj/NotoSansNushu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Ogham POJ"; src: url("fonts/poj/NotoSansOgham-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Ol Chiki POJ"; src: url("fonts/poj/NotoSansOlChiki-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old Hungarian POJ"; src: url("fonts/poj/NotoSansOldHungarian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old Italic POJ"; src: url("fonts/poj/NotoSansOldItalic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old North Arabian POJ"; src: url("fonts/poj/NotoSansOldNorthArabian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old Permic POJ"; src: url("fonts/poj/NotoSansOldPermic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old Persian POJ"; src: url("fonts/poj/NotoSansOldPersian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old Sogdian POJ"; src: url("fonts/poj/NotoSansOldSogdian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old South Arabian POJ"; src: url("fonts/poj/NotoSansOldSouthArabian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Old Turkic POJ"; src: url("fonts/poj/NotoSansOldTurkic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Oriya POJ"; src: url("fonts/poj/NotoSansOriya-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Osage POJ"; src: url("fonts/poj/NotoSansOsage-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Osmanya POJ"; src: url("fonts/poj/NotoSansOsmanya-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Pahawh Hmong POJ"; src: url("fonts/poj/NotoSansPahawhHmong-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Palmyrene POJ"; src: url("fonts/poj/NotoSansPalmyrene-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Pau Cin Hau POJ"; src: url("fonts/poj/NotoSansPauCinHau-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans PhagsPa POJ"; src: url("fonts/poj/NotoSansPhagsPa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Phoenician POJ"; src: url("fonts/poj/NotoSansPhoenician-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Psalter Pahlavi POJ"; src: url("fonts/poj/NotoSansPsalterPahlavi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Rejang POJ"; src: url("fonts/poj/NotoSansRejang-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Runic POJ"; src: url("fonts/poj/NotoSansRunic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Samaritan POJ"; src: url("fonts/poj/NotoSansSamaritan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Saurashtra POJ"; src: url("fonts/poj/NotoSansSaurashtra-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Sharada POJ"; src: url("fonts/poj/NotoSansSharada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Shavian POJ"; src: url("fonts/poj/NotoSansShavian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Siddham POJ"; src: url("fonts/poj/NotoSansSiddham-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans SignWriting POJ"; src: url("fonts/poj/NotoSansSignWriting-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Sinhala POJ"; src: url("fonts/poj/NotoSansSinhala-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Sogdian POJ"; src: url("fonts/poj/NotoSansSogdian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Sora Sompeng POJ"; src: url("fonts/poj/NotoSansSoraSompeng-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Soyombo POJ"; src: url("fonts/poj/NotoSansSoyombo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Sundanese POJ"; src: url("fonts/poj/NotoSansSundanese-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Sunuwar POJ"; src: url("fonts/poj/NotoSansSunuwar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Syloti Nagri POJ"; src: url("fonts/poj/NotoSansSylotiNagri-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols POJ"; src: url("fonts/poj/NotoSansSymbols-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Symbols 2 POJ"; src: url("fonts/poj/NotoSansSymbols2-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Syriac POJ"; src: url("fonts/poj/NotoSansSyriac-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Syriac Eastern POJ"; src: url("fonts/poj/NotoSansSyriacEastern-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Syriac Western POJ"; src: url("fonts/poj/NotoSansSyriacWestern-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tagalog POJ"; src: url("fonts/poj/NotoSansTagalog-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tagbanwa POJ"; src: url("fonts/poj/NotoSansTagbanwa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tai Le POJ"; src: url("fonts/poj/NotoSansTaiLe-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tai Tham POJ"; src: url("fonts/poj/NotoSansTaiTham-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tai Viet POJ"; src: url("fonts/poj/NotoSansTaiViet-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Takri POJ"; src: url("fonts/poj/NotoSansTakri-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tamil POJ"; src: url("fonts/poj/NotoSansTamil-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tamil Supplement POJ"; src: url("fonts/poj/NotoSansTamilSupplement-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tangsa POJ"; src: url("fonts/poj/NotoSansTangsa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Telugu POJ"; src: url("fonts/poj/NotoSansTelugu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Thaana POJ"; src: url("fonts/poj/NotoSansThaana-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Thai POJ"; src: url("fonts/poj/NotoSansThai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Thai Looped POJ"; src: url("fonts/poj/NotoSansThaiLooped-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tifinagh POJ"; src: url("fonts/poj/NotoSansTifinagh-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Tirhuta POJ"; src: url("fonts/poj/NotoSansTirhuta-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Ugaritic POJ"; src: url("fonts/poj/NotoSansUgaritic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Vai POJ"; src: url("fonts/poj/NotoSansVai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Vithkuqi POJ"; src: url("fonts/poj/NotoSansVithkuqi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Wancho POJ"; src: url("fonts/poj/NotoSansWancho-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Warang Citi POJ"; src: url("fonts/poj/NotoSansWarangCiti-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Yi POJ"; src: url("fonts/poj/NotoSansYi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Sans Zanabazar Square POJ"; src: url("fonts/poj/NotoSansZanabazarSquare-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Ahom POJ"; src: url("fonts/poj/NotoSerifAhom-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Armenian POJ"; src: url("fonts/poj/NotoSerifArmenian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Balinese POJ"; src: url("fonts/poj/NotoSerifBalinese-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Bengali POJ"; src: url("fonts/poj/NotoSerifBengali-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Devanagari POJ"; src: url("fonts/poj/NotoSerifDevanagari-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Dives Akuru POJ"; src: url("fonts/poj/NotoSerifDivesAkuru-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Dogra POJ"; src: url("fonts/poj/NotoSerifDogra-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Ethiopic POJ"; src: url("fonts/poj/NotoSerifEthiopic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Georgian POJ"; src: url("fonts/poj/NotoSerifGeorgian-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Grantha POJ"; src: url("fonts/poj/NotoSerifGrantha-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Gujarati POJ"; src: url("fonts/poj/NotoSerifGujarati-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Gurmukhi POJ"; src: url("fonts/poj/NotoSerifGurmukhi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Hebrew POJ"; src: url("fonts/poj/NotoSerifHebrew-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Hentaigana POJ"; src: url("fonts/poj/NotoSerifHentaigana-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Kannada POJ"; src: url("fonts/poj/NotoSerifKannada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Khitan Small Script POJ"; src: url("fonts/poj/NotoSerifKhitanSmallScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Khmer POJ"; src: url("fonts/poj/NotoSerifKhmer-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Khojki POJ"; src: url("fonts/poj/NotoSerifKhojki-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Lao POJ"; src: url("fonts/poj/NotoSerifLao-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Makasar POJ"; src: url("fonts/poj/NotoSerifMakasar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Malayalam POJ"; src: url("fonts/poj/NotoSerifMalayalam-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif NP Hmong POJ"; src: url("fonts/poj/NotoSerifNPHmong-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Old Uyghur POJ"; src: url("fonts/poj/NotoSerifOldUyghur-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Oriya POJ"; src: url("fonts/poj/NotoSerifOriya-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Ottoman Siyaq POJ"; src: url("fonts/poj/NotoSerifOttomanSiyaq-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Sinhala POJ"; src: url("fonts/poj/NotoSerifSinhala-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Tamil POJ"; src: url("fonts/poj/NotoSerifTamil-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Tangut POJ"; src: url("fonts/poj/NotoSerifTangut-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Telugu POJ"; src: url("fonts/poj/NotoSerifTelugu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Thai POJ"; src: url("fonts/poj/NotoSerifThai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Tibetan POJ"; src: url("fonts/poj/NotoSerifTibetan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Todhri POJ"; src: url("fonts/poj/NotoSerifTodhri-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Toto POJ"; src: url("fonts/poj/NotoSerifToto-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Vithkuqi POJ"; src: url("fonts/poj/NotoSerifVithkuqi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Serif Yezidi POJ"; src: url("fonts/poj/NotoSerifYezidi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Traditional Nushu POJ"; src: url("fonts/poj/NotoTraditionalNushu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Noto Znamenny Musical Notation POJ"; src: url("fonts/poj/NotoZnamennyMusicalNotation-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito POJ"; src: url("fonts/poj/Nunito-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito Sans POJ"; src: url("fonts/poj/NunitoSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Odibee Sans POJ"; src: url("fonts/poj/OdibeeSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Odor Mean Chey POJ"; src: url("fonts/poj/OdorMeanChey-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ole POJ"; src: url("fonts/poj/Ole-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Onest POJ"; src: url("fonts/poj/Onest-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Oooh Baby POJ"; src: url("fonts/poj/OoohBaby-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Open Sans POJ"; src: url("fonts/poj/OpenSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Orbit POJ"; src: url("fonts/poj/Orbit-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Oswald POJ"; src: url("fonts/poj/Oswald-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Otomanopee One POJ"; src: url("fonts/poj/OtomanopeeOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Outfit POJ"; src: url("fonts/poj/Outfit-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Over the Rainbow POJ"; src: url("fonts/poj/OvertheRainbow.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Overpass POJ"; src: url("fonts/poj/Overpass-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Overpass Mono POJ"; src: url("fonts/poj/OverpassMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Oxanium POJ"; src: url("fonts/poj/Oxanium-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pacifico POJ"; src: url("fonts/poj/Pacifico-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Padyakke Expanded One POJ"; src: url("fonts/poj/PadyakkeExpandedOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Palanquin POJ"; src: url("fonts/poj/Palanquin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Palanquin Dark POJ"; src: url("fonts/poj/PalanquinDark-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Palette Mosaic POJ"; src: url("fonts/poj/PaletteMosaic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pangolin POJ"; src: url("fonts/poj/Pangolin-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Paprika POJ"; src: url("fonts/poj/Paprika-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Parastoo POJ"; src: url("fonts/poj/Parastoo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Parkinsans POJ"; src: url("fonts/poj/Parkinsans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Passions Conflict POJ"; src: url("fonts/poj/PassionsConflict-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pathway Extreme POJ"; src: url("fonts/poj/PathwayExtreme-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Patrick Hand POJ"; src: url("fonts/poj/PatrickHand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pavanam POJ"; src: url("fonts/poj/Pavanam-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Permanent Marker POJ"; src: url("fonts/poj/PermanentMarker-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Petemoss POJ"; src: url("fonts/poj/Petemoss-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Petrona POJ"; src: url("fonts/poj/Petrona-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Philosopher POJ"; src: url("fonts/poj/Philosopher-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Phudu POJ"; src: url("fonts/poj/Phudu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Piazzolla POJ"; src: url("fonts/poj/Piazzolla-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pinyon Script POJ"; src: url("fonts/poj/PinyonScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pixelify Sans POJ"; src: url("fonts/poj/PixelifySans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Platypi POJ"; src: url("fonts/poj/Platypi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playball POJ"; src: url("fonts/poj/Playball-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playpen Sans POJ"; src: url("fonts/poj/PlaypenSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playpen Sans Arabic POJ"; src: url("fonts/poj/PlaypenSansArabic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playpen Sans Deva POJ"; src: url("fonts/poj/PlaypenSansDeva-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playpen Sans Hebrew POJ"; src: url("fonts/poj/PlaypenSansHebrew-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playpen Sans Thai POJ"; src: url("fonts/poj/PlaypenSansThai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AR POJ"; src: url("fonts/poj/PlaywriteAR-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AR Guides POJ"; src: url("fonts/poj/PlaywriteARGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AT POJ"; src: url("fonts/poj/PlaywriteAT-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AT Guides POJ"; src: url("fonts/poj/PlaywriteATGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU NSW POJ"; src: url("fonts/poj/PlaywriteAUNSW-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU NSW Guides POJ"; src: url("fonts/poj/PlaywriteAUNSWGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU QLD POJ"; src: url("fonts/poj/PlaywriteAUQLD-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU QLD Guides POJ"; src: url("fonts/poj/PlaywriteAUQLDGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU SA POJ"; src: url("fonts/poj/PlaywriteAUSA-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU SA Guides POJ"; src: url("fonts/poj/PlaywriteAUSAGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU TAS POJ"; src: url("fonts/poj/PlaywriteAUTAS-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU TAS Guides POJ"; src: url("fonts/poj/PlaywriteAUTASGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU VIC POJ"; src: url("fonts/poj/PlaywriteAUVIC-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite AU VIC Guides POJ"; src: url("fonts/poj/PlaywriteAUVICGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite BE VLG POJ"; src: url("fonts/poj/PlaywriteBEVLG-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite BE VLG Guides POJ"; src: url("fonts/poj/PlaywriteBEVLGGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite BE WAL POJ"; src: url("fonts/poj/PlaywriteBEWAL-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite BE WAL Guides POJ"; src: url("fonts/poj/PlaywriteBEWALGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite BR POJ"; src: url("fonts/poj/PlaywriteBR-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite BR Guides POJ"; src: url("fonts/poj/PlaywriteBRGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CA POJ"; src: url("fonts/poj/PlaywriteCA-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CA Guides POJ"; src: url("fonts/poj/PlaywriteCAGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CL POJ"; src: url("fonts/poj/PlaywriteCL-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CL Guides POJ"; src: url("fonts/poj/PlaywriteCLGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CO POJ"; src: url("fonts/poj/PlaywriteCO-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CO Guides POJ"; src: url("fonts/poj/PlaywriteCOGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CU POJ"; src: url("fonts/poj/PlaywriteCU-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CU Guides POJ"; src: url("fonts/poj/PlaywriteCUGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CZ POJ"; src: url("fonts/poj/PlaywriteCZ-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite CZ Guides POJ"; src: url("fonts/poj/PlaywriteCZGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE Grund POJ"; src: url("fonts/poj/PlaywriteDEGrund-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE Grund Guides POJ"; src: url("fonts/poj/PlaywriteDEGrundGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE LA POJ"; src: url("fonts/poj/PlaywriteDELA-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE LA Guides POJ"; src: url("fonts/poj/PlaywriteDELAGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE SAS POJ"; src: url("fonts/poj/PlaywriteDESAS-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE SAS Guides POJ"; src: url("fonts/poj/PlaywriteDESASGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE VA POJ"; src: url("fonts/poj/PlaywriteDEVA-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DE VA Guides POJ"; src: url("fonts/poj/PlaywriteDEVAGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DK Loopet POJ"; src: url("fonts/poj/PlaywriteDKLoopet-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DK Loopet Guides POJ"; src: url("fonts/poj/PlaywriteDKLoopetGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DK Uloopet POJ"; src: url("fonts/poj/PlaywriteDKUloopet-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite DK Uloopet Guides POJ"; src: url("fonts/poj/PlaywriteDKUloopetGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ES POJ"; src: url("fonts/poj/PlaywriteES-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ES Deco POJ"; src: url("fonts/poj/PlaywriteESDeco-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ES Deco Guides POJ"; src: url("fonts/poj/PlaywriteESDecoGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ES Guides POJ"; src: url("fonts/poj/PlaywriteESGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite FR Moderne POJ"; src: url("fonts/poj/PlaywriteFRModerne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite FR Moderne Guides POJ"; src: url("fonts/poj/PlaywriteFRModerneGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite FR Trad POJ"; src: url("fonts/poj/PlaywriteFRTrad-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite FR Trad Guides POJ"; src: url("fonts/poj/PlaywriteFRTradGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite GB J POJ"; src: url("fonts/poj/PlaywriteGBJ-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite GB J Guides POJ"; src: url("fonts/poj/PlaywriteGBJGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite GB S POJ"; src: url("fonts/poj/PlaywriteGBS-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite GB S Guides POJ"; src: url("fonts/poj/PlaywriteGBSGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite HR POJ"; src: url("fonts/poj/PlaywriteHR-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite HR Guides POJ"; src: url("fonts/poj/PlaywriteHRGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite HR Lijeva POJ"; src: url("fonts/poj/PlaywriteHRLijeva-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite HR Lijeva Guides POJ"; src: url("fonts/poj/PlaywriteHRLijevaGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite HU POJ"; src: url("fonts/poj/PlaywriteHU-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite HU Guides POJ"; src: url("fonts/poj/PlaywriteHUGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ID POJ"; src: url("fonts/poj/PlaywriteID-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ID Guides POJ"; src: url("fonts/poj/PlaywriteIDGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IE POJ"; src: url("fonts/poj/PlaywriteIE-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IE Guides POJ"; src: url("fonts/poj/PlaywriteIEGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IN POJ"; src: url("fonts/poj/PlaywriteIN-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IN Guides POJ"; src: url("fonts/poj/PlaywriteINGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IS POJ"; src: url("fonts/poj/PlaywriteIS-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IS Guides POJ"; src: url("fonts/poj/PlaywriteISGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IT Moderna POJ"; src: url("fonts/poj/PlaywriteITModerna-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IT Moderna Guides POJ"; src: url("fonts/poj/PlaywriteITModernaGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IT Trad POJ"; src: url("fonts/poj/PlaywriteITTrad-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite IT Trad Guides POJ"; src: url("fonts/poj/PlaywriteITTradGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite MX POJ"; src: url("fonts/poj/PlaywriteMX-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite MX Guides POJ"; src: url("fonts/poj/PlaywriteMXGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NG Modern POJ"; src: url("fonts/poj/PlaywriteNGModern-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NG Modern Guides POJ"; src: url("fonts/poj/PlaywriteNGModernGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NL POJ"; src: url("fonts/poj/PlaywriteNL-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NL Guides POJ"; src: url("fonts/poj/PlaywriteNLGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NO POJ"; src: url("fonts/poj/PlaywriteNO-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NO Guides POJ"; src: url("fonts/poj/PlaywriteNOGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NZ POJ"; src: url("fonts/poj/PlaywriteNZ-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NZ Basic POJ"; src: url("fonts/poj/PlaywriteNZBasic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite NZ Guides POJ"; src: url("fonts/poj/PlaywriteNZGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite PE POJ"; src: url("fonts/poj/PlaywritePE-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite PE Guides POJ"; src: url("fonts/poj/PlaywritePEGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite PL POJ"; src: url("fonts/poj/PlaywritePL-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite PL Guides POJ"; src: url("fonts/poj/PlaywritePLGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite PT POJ"; src: url("fonts/poj/PlaywritePT-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite PT Guides POJ"; src: url("fonts/poj/PlaywritePTGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite RO POJ"; src: url("fonts/poj/PlaywriteRO-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite RO Guides POJ"; src: url("fonts/poj/PlaywriteROGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite SK POJ"; src: url("fonts/poj/PlaywriteSK-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite SK Guides POJ"; src: url("fonts/poj/PlaywriteSKGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite TZ POJ"; src: url("fonts/poj/PlaywriteTZ-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite TZ Guides POJ"; src: url("fonts/poj/PlaywriteTZGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite US Modern POJ"; src: url("fonts/poj/PlaywriteUSModern-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite US Modern Guides POJ"; src: url("fonts/poj/PlaywriteUSModernGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite US Trad POJ"; src: url("fonts/poj/PlaywriteUSTrad-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite US Trad Guides POJ"; src: url("fonts/poj/PlaywriteUSTradGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite VN POJ"; src: url("fonts/poj/PlaywriteVN-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite VN Guides POJ"; src: url("fonts/poj/PlaywriteVNGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ZA POJ"; src: url("fonts/poj/PlaywriteZA-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playwrite ZA Guides POJ"; src: url("fonts/poj/PlaywriteZAGuides-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pliant POJ"; src: url("fonts/poj/Pliant-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans POJ"; src: url("fonts/poj/PlusJakartaSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pochaevsk POJ"; src: url("fonts/poj/Pochaevsk-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Podkova POJ"; src: url("fonts/poj/Podkova-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poiret One POJ"; src: url("fonts/poj/PoiretOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poltawski Nowy POJ"; src: url("fonts/poj/PoltawskiNowy-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ponomar POJ"; src: url("fonts/poj/Ponomar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pontano Sans POJ"; src: url("fonts/poj/PontanoSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poor Story POJ"; src: url("fonts/poj/PoorStory-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Poppins POJ"; src: url("fonts/poj/Poppins-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Porter Sans Block POJ"; src: url("fonts/poj/PorterSansBlock-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Potta One POJ"; src: url("fonts/poj/PottaOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pragati Narrow POJ"; src: url("fonts/poj/PragatiNarrow-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Praise POJ"; src: url("fonts/poj/Praise-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Prata POJ"; src: url("fonts/poj/Prata-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Preahvihear POJ"; src: url("fonts/poj/Preahvihear-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Pridi POJ"; src: url("fonts/poj/Pridi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Prociono POJ"; src: url("fonts/poj/Prociono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Prompt POJ"; src: url("fonts/poj/Prompt-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Protest Guerrilla POJ"; src: url("fonts/poj/ProtestGuerrilla-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Protest Revolution POJ"; src: url("fonts/poj/ProtestRevolution-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Protest Riot POJ"; src: url("fonts/poj/ProtestRiot-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Protest Strike POJ"; src: url("fonts/poj/ProtestStrike-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Proza Libre POJ"; src: url("fonts/poj/ProzaLibre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Public Sans POJ"; src: url("fonts/poj/PublicSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Puppies Play POJ"; src: url("fonts/poj/PuppiesPlay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Qahiri POJ"; src: url("fonts/poj/Qahiri-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Qwigley POJ"; src: url("fonts/poj/Qwigley-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Qwitcher Grypen POJ"; src: url("fonts/poj/QwitcherGrypen-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Radio Canada POJ"; src: url("fonts/poj/RadioCanada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Radio Canada Big POJ"; src: url("fonts/poj/RadioCanadaBig-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Radley POJ"; src: url("fonts/poj/Radley-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rajdhani POJ"; src: url("fonts/poj/Rajdhani-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rakkas POJ"; src: url("fonts/poj/Rakkas-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ramabhadra POJ"; src: url("fonts/poj/Ramabhadra-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rampart One POJ"; src: url("fonts/poj/RampartOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rancho POJ"; src: url("fonts/poj/Rancho-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ranga POJ"; src: url("fonts/poj/Ranga-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rasa POJ"; src: url("fonts/poj/Rasa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Recursive POJ"; src: url("fonts/poj/Recursive-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Red Rose POJ"; src: url("fonts/poj/RedRose-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redacted POJ"; src: url("fonts/poj/Redacted-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redacted Script POJ"; src: url("fonts/poj/RedactedScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redaction POJ"; src: url("fonts/poj/Redaction-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redaction 10 POJ"; src: url("fonts/poj/Redaction10-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redaction 100 POJ"; src: url("fonts/poj/Redaction100-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redaction 20 POJ"; src: url("fonts/poj/Redaction20-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redaction 35 POJ"; src: url("fonts/poj/Redaction35-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redaction 50 POJ"; src: url("fonts/poj/Redaction50-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Redaction 70 POJ"; src: url("fonts/poj/Redaction70-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Reddit Mono POJ"; src: url("fonts/poj/RedditMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Reddit Sans POJ"; src: url("fonts/poj/RedditSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Reddit Sans Condensed POJ"; src: url("fonts/poj/RedditSansCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Reenie Beanie POJ"; src: url("fonts/poj/ReenieBeanie.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Reggae One POJ"; src: url("fonts/poj/ReggaeOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "REM POJ"; src: url("fonts/poj/REM-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rethink Sans POJ"; src: url("fonts/poj/RethinkSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rhodium Libre POJ"; src: url("fonts/poj/RhodiumLibre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Road Rage POJ"; src: url("fonts/poj/RoadRage-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Roboto POJ"; src: url("fonts/poj/Roboto-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Roboto Condensed POJ"; src: url("fonts/poj/RobotoCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Roboto Flex POJ"; src: url("fonts/poj/RobotoFlex-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Roboto Mono POJ"; src: url("fonts/poj/RobotoMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Roboto Serif POJ"; src: url("fonts/poj/RobotoSerif-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Roboto Slab POJ"; src: url("fonts/poj/RobotoSlab-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rochester POJ"; src: url("fonts/poj/Rochester-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rock 3D POJ"; src: url("fonts/poj/Rock3D-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rock Salt POJ"; src: url("fonts/poj/RockSalt-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "RocknRoll One POJ"; src: url("fonts/poj/RocknRollOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rokkitt POJ"; src: url("fonts/poj/Rokkitt-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rosario POJ"; src: url("fonts/poj/Rosario-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rowdies POJ"; src: url("fonts/poj/Rowdies-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rozha One POJ"; src: url("fonts/poj/RozhaOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik POJ"; src: url("fonts/poj/Rubik-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik 80s Fade POJ"; src: url("fonts/poj/Rubik80sFade-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Beastly POJ"; src: url("fonts/poj/RubikBeastly-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Broken Fax POJ"; src: url("fonts/poj/RubikBrokenFax-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Bubbles POJ"; src: url("fonts/poj/RubikBubbles-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Burned POJ"; src: url("fonts/poj/RubikBurned-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Dirt POJ"; src: url("fonts/poj/RubikDirt-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Distressed POJ"; src: url("fonts/poj/RubikDistressed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Doodle Shadow POJ"; src: url("fonts/poj/RubikDoodleShadow-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Doodle Triangles POJ"; src: url("fonts/poj/RubikDoodleTriangles-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Gemstones POJ"; src: url("fonts/poj/RubikGemstones-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Glitch POJ"; src: url("fonts/poj/RubikGlitch-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Glitch Pop POJ"; src: url("fonts/poj/RubikGlitchPop-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Iso POJ"; src: url("fonts/poj/RubikIso-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Lines POJ"; src: url("fonts/poj/RubikLines-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Maps POJ"; src: url("fonts/poj/RubikMaps-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Marker Hatch POJ"; src: url("fonts/poj/RubikMarkerHatch-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Maze POJ"; src: url("fonts/poj/RubikMaze-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Microbe POJ"; src: url("fonts/poj/RubikMicrobe-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Mono One POJ"; src: url("fonts/poj/RubikMonoOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Moonrocks POJ"; src: url("fonts/poj/RubikMoonrocks-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik One POJ"; src: url("fonts/poj/RubikOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Pixels POJ"; src: url("fonts/poj/RubikPixels-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Puddles POJ"; src: url("fonts/poj/RubikPuddles-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Scribble POJ"; src: url("fonts/poj/RubikScribble-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Spray Paint POJ"; src: url("fonts/poj/RubikSprayPaint-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Storm POJ"; src: url("fonts/poj/RubikStorm-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Vinyl POJ"; src: url("fonts/poj/RubikVinyl-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Rubik Wet Paint POJ"; src: url("fonts/poj/RubikWetPaint-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ruda POJ"; src: url("fonts/poj/Ruda-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ruge Boogie POJ"; src: url("fonts/poj/RugeBoogie-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ruthie POJ"; src: url("fonts/poj/Ruthie-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sahitya POJ"; src: url("fonts/poj/Sahitya-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira POJ"; src: url("fonts/poj/Saira-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira Stencil POJ"; src: url("fonts/poj/SairaStencil-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Saira Stencil One POJ"; src: url("fonts/poj/SairaStencilOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sancreek POJ"; src: url("fonts/poj/Sancreek-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sansita POJ"; src: url("fonts/poj/Sansita-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sansita Swashed POJ"; src: url("fonts/poj/SansitaSwashed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sarabun POJ"; src: url("fonts/poj/Sarabun-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sarala POJ"; src: url("fonts/poj/Sarala-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sarpanch POJ"; src: url("fonts/poj/Sarpanch-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sassy Frass POJ"; src: url("fonts/poj/SassyFrass-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Satisfy POJ"; src: url("fonts/poj/Satisfy-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sawarabi Gothic POJ"; src: url("fonts/poj/SawarabiGothic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sawarabi Mincho POJ"; src: url("fonts/poj/SawarabiMincho-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Scada POJ"; src: url("fonts/poj/Scada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk POJ"; src: url("fonts/poj/SchibstedGrotesk-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Schoolbell POJ"; src: url("fonts/poj/Schoolbell-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Science Gothic POJ"; src: url("fonts/poj/ScienceGothic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Scope One POJ"; src: url("fonts/poj/ScopeOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Scoutie Sans POJ"; src: url("fonts/poj/ScoutieSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Secular One POJ"; src: url("fonts/poj/SecularOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sedan POJ"; src: url("fonts/poj/Sedan-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sedan SC POJ"; src: url("fonts/poj/SedanSC-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sedgwick Ave POJ"; src: url("fonts/poj/SedgwickAve-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sedgwick Ave Display POJ"; src: url("fonts/poj/SedgwickAveDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sekuya POJ"; src: url("fonts/poj/Sekuya-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sen POJ"; src: url("fonts/poj/Sen-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Send Flowers POJ"; src: url("fonts/poj/SendFlowers-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Seymour One POJ"; src: url("fonts/poj/SeymourOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shadows Into Light Two POJ"; src: url("fonts/poj/ShadowsIntoLightTwo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shafarik POJ"; src: url("fonts/poj/Shafarik-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shalimar POJ"; src: url("fonts/poj/Shalimar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shantell Sans POJ"; src: url("fonts/poj/ShantellSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shanti POJ"; src: url("fonts/poj/Shanti-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shippori Antique POJ"; src: url("fonts/poj/ShipporiAntique-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shippori Antique B1 POJ"; src: url("fonts/poj/ShipporiAntiqueB1-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shippori Mincho POJ"; src: url("fonts/poj/ShipporiMincho-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shippori Mincho B1 POJ"; src: url("fonts/poj/ShipporiMinchoB1-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shizuru POJ"; src: url("fonts/poj/Shizuru-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Shrikhand POJ"; src: url("fonts/poj/Shrikhand-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sigmar POJ"; src: url("fonts/poj/Sigmar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sigmar One POJ"; src: url("fonts/poj/SigmarOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Signika POJ"; src: url("fonts/poj/Signika-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Signika Negative POJ"; src: url("fonts/poj/SignikaNegative-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Silkscreen POJ"; src: url("fonts/poj/Silkscreen-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sirivennela POJ"; src: url("fonts/poj/Sirivennela-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sixtyfour POJ"; src: url("fonts/poj/Sixtyfour-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sixtyfour Convergence POJ"; src: url("fonts/poj/SixtyfourConvergence-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Slabo 13px POJ"; src: url("fonts/poj/Slabo13px-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Slabo 27px POJ"; src: url("fonts/poj/Slabo27px-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Slackey POJ"; src: url("fonts/poj/Slackey-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Slackside One POJ"; src: url("fonts/poj/SlacksideOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Smooch POJ"; src: url("fonts/poj/Smooch-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Smooch Sans POJ"; src: url("fonts/poj/SmoochSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "SN Pro POJ"; src: url("fonts/poj/SNPro-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sniglet POJ"; src: url("fonts/poj/Sniglet-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Sans POJ"; src: url("fonts/poj/SofiaSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Sans Condensed POJ"; src: url("fonts/poj/SofiaSansCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Sans Extra Condensed POJ"; src: url("fonts/poj/SofiaSansExtraCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sofia Sans Semi Condensed POJ"; src: url("fonts/poj/SofiaSansSemiCondensed-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Solitreo POJ"; src: url("fonts/poj/Solitreo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Solway POJ"; src: url("fonts/poj/Solway-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sometype Mono POJ"; src: url("fonts/poj/SometypeMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Song Myung POJ"; src: url("fonts/poj/SongMyung-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sono POJ"; src: url("fonts/poj/Sono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sora POJ"; src: url("fonts/poj/Sora-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sour Gummy POJ"; src: url("fonts/poj/SourGummy-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Space Grotesk POJ"; src: url("fonts/poj/SpaceGrotesk-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Space Mono POJ"; src: url("fonts/poj/SpaceMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Special Gothic POJ"; src: url("fonts/poj/SpecialGothic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Special Gothic Condensed One POJ"; src: url("fonts/poj/SpecialGothicCondensedOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Special Gothic Expanded One POJ"; src: url("fonts/poj/SpecialGothicExpandedOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Spectral POJ"; src: url("fonts/poj/Spectral-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Spectral SC POJ"; src: url("fonts/poj/SpectralSC-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Splash POJ"; src: url("fonts/poj/Splash-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Spline Sans POJ"; src: url("fonts/poj/SplineSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Spline Sans Mono POJ"; src: url("fonts/poj/SplineSansMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Square Peg POJ"; src: url("fonts/poj/SquarePeg-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sriracha POJ"; src: url("fonts/poj/Sriracha-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Srisakdi POJ"; src: url("fonts/poj/Srisakdi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Staatliches POJ"; src: url("fonts/poj/Staatliches-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Stack Sans Headline POJ"; src: url("fonts/poj/StackSansHeadline-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Stack Sans Notch POJ"; src: url("fonts/poj/StackSansNotch-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Stack Sans Text POJ"; src: url("fonts/poj/StackSansText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Stick POJ"; src: url("fonts/poj/Stick-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Stick No Bills POJ"; src: url("fonts/poj/StickNoBills-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Story Script POJ"; src: url("fonts/poj/StoryScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Strichpunkt Sans POJ"; src: url("fonts/poj/StrichpunktSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Style Script POJ"; src: url("fonts/poj/StyleScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Stylish POJ"; src: url("fonts/poj/Stylish-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Suez One POJ"; src: url("fonts/poj/SuezOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sulphur Point POJ"; src: url("fonts/poj/SulphurPoint-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sunflower POJ"; src: url("fonts/poj/Sunflower-Light.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sunshiney POJ"; src: url("fonts/poj/Sunshiney-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sura POJ"; src: url("fonts/poj/Sura-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "SUSE POJ"; src: url("fonts/poj/SUSE-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "SUSE Mono POJ"; src: url("fonts/poj/SUSEMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Suwannaphum POJ"; src: url("fonts/poj/Suwannaphum-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Swanky and Moo Moo POJ"; src: url("fonts/poj/SwankyandMooMoo.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tagesschrift POJ"; src: url("fonts/poj/Tagesschrift-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tajawal POJ"; src: url("fonts/poj/Tajawal-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tangerine POJ"; src: url("fonts/poj/Tangerine-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tapestry POJ"; src: url("fonts/poj/Tapestry-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Taprom POJ"; src: url("fonts/poj/Taprom-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Taviraj POJ"; src: url("fonts/poj/Taviraj-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Teachers POJ"; src: url("fonts/poj/Teachers-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Teko POJ"; src: url("fonts/poj/Teko-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tektur POJ"; src: url("fonts/poj/Tektur-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Texturina POJ"; src: url("fonts/poj/Texturina-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Thasadith POJ"; src: url("fonts/poj/Thasadith-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "The Girl Next Door POJ"; src: url("fonts/poj/TheGirlNextDoor.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "The Nautigal POJ"; src: url("fonts/poj/TheNautigal-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "TikTok Sans POJ"; src: url("fonts/poj/TikTokSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tillana POJ"; src: url("fonts/poj/Tillana-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tilt Neon POJ"; src: url("fonts/poj/TiltNeon-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tilt Prism POJ"; src: url("fonts/poj/TiltPrism-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tilt Warp POJ"; src: url("fonts/poj/TiltWarp-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Bangla POJ"; src: url("fonts/poj/TiroBangla-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Devanagari Hindi POJ"; src: url("fonts/poj/TiroDevanagariHindi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Devanagari Marathi POJ"; src: url("fonts/poj/TiroDevanagariMarathi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Devanagari Sanskrit POJ"; src: url("fonts/poj/TiroDevanagariSanskrit-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Gurmukhi POJ"; src: url("fonts/poj/TiroGurmukhi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Kannada POJ"; src: url("fonts/poj/TiroKannada-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Tamil POJ"; src: url("fonts/poj/TiroTamil-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tiro Telugu POJ"; src: url("fonts/poj/TiroTelugu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Titillium Web POJ"; src: url("fonts/poj/TitilliumWeb-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tomorrow POJ"; src: url("fonts/poj/Tomorrow-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tourney POJ"; src: url("fonts/poj/Tourney-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Train One POJ"; src: url("fonts/poj/TrainOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Triodion POJ"; src: url("fonts/poj/Triodion-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Trirong POJ"; src: url("fonts/poj/Trirong-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Trispace POJ"; src: url("fonts/poj/Trispace-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Trocchi POJ"; src: url("fonts/poj/Trocchi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Truculenta POJ"; src: url("fonts/poj/Truculenta-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Tsukimi Rounded POJ"; src: url("fonts/poj/TsukimiRounded-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Turret Road POJ"; src: url("fonts/poj/TurretRoad-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Twinkle Star POJ"; src: url("fonts/poj/TwinkleStar-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Unbounded POJ"; src: url("fonts/poj/Unbounded-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Unica One POJ"; src: url("fonts/poj/UnicaOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Unkempt POJ"; src: url("fonts/poj/Unkempt-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Unna POJ"; src: url("fonts/poj/Unna-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Updock POJ"; src: url("fonts/poj/Updock-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Urbanist POJ"; src: url("fonts/poj/Urbanist-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Valley Sans POJ"; src: url("fonts/poj/ValleySans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Varta POJ"; src: url("fonts/poj/Varta-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vazirmatn POJ"; src: url("fonts/poj/Vazirmatn-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vend Sans POJ"; src: url("fonts/poj/VendSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vesper Libre POJ"; src: url("fonts/poj/VesperLibre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Viaoda Libre POJ"; src: url("fonts/poj/ViaodaLibre-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vibes POJ"; src: url("fonts/poj/Vibes-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Victor Mono POJ"; src: url("fonts/poj/VictorMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vina Sans POJ"; src: url("fonts/poj/VinaSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vollkorn POJ"; src: url("fonts/poj/Vollkorn-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vollkorn SC POJ"; src: url("fonts/poj/VollkornSC-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Voltaire POJ"; src: url("fonts/poj/Voltaire-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "VT323 POJ"; src: url("fonts/poj/VT323-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vujahday Script POJ"; src: url("fonts/poj/VujahdayScript-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Walter Turncoat POJ"; src: url("fonts/poj/WalterTurncoat-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Water Brush POJ"; src: url("fonts/poj/WaterBrush-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Waterfall POJ"; src: url("fonts/poj/Waterfall-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Whisper POJ"; src: url("fonts/poj/Whisper-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "WindSong POJ"; src: url("fonts/poj/WindSong-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Winky Rough POJ"; src: url("fonts/poj/WinkyRough-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Winky Sans POJ"; src: url("fonts/poj/WinkySans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Wire One POJ"; src: url("fonts/poj/WireOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Wittgenstein POJ"; src: url("fonts/poj/Wittgenstein-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Wix Madefor Display POJ"; src: url("fonts/poj/WixMadeforDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Wix Madefor Text POJ"; src: url("fonts/poj/WixMadeforText-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Work Sans POJ"; src: url("fonts/poj/WorkSans-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Workbench POJ"; src: url("fonts/poj/Workbench-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Xanh Mono POJ"; src: url("fonts/poj/XanhMono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Xmind POJ"; src: url("fonts/poj/Xmind-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yaldevi POJ"; src: url("fonts/poj/Yaldevi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yaldevi Colombo POJ"; src: url("fonts/poj/YaldeviColombo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yanone Kaffeesatz POJ"; src: url("fonts/poj/YanoneKaffeesatz-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yantramanav POJ"; src: url("fonts/poj/Yantramanav-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yatra One POJ"; src: url("fonts/poj/YatraOne-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yeon Sung POJ"; src: url("fonts/poj/YeonSung-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yomogi POJ"; src: url("fonts/poj/Yomogi-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Young Serif POJ"; src: url("fonts/poj/YoungSerif-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yrsa POJ"; src: url("fonts/poj/Yrsa-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ysabeau POJ"; src: url("fonts/poj/Ysabeau-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ysabeau Infant POJ"; src: url("fonts/poj/YsabeauInfant-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ysabeau Office POJ"; src: url("fonts/poj/YsabeauOffice-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Ysabeau SC POJ"; src: url("fonts/poj/YsabeauSC-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuji Boku POJ"; src: url("fonts/poj/YujiBoku-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuji Hentaigana Akari POJ"; src: url("fonts/poj/YujiHentaiganaAkari-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuji Hentaigana Akebono POJ"; src: url("fonts/poj/YujiHentaiganaAkebono-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuji Mai POJ"; src: url("fonts/poj/YujiMai-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuji Syuku POJ"; src: url("fonts/poj/YujiSyuku-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yusei Magic POJ"; src: url("fonts/poj/YuseiMagic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuyu POJ"; src: url("fonts/poj/Yuyu-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Yuyu Short POJ"; src: url("fonts/poj/YuyuShort-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zain POJ"; src: url("fonts/poj/Zain-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ZCOOL KuaiLe POJ"; src: url("fonts/poj/ZCOOLKuaiLe-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ZCOOL QingKe HuangYou POJ"; src: url("fonts/poj/ZCOOLQingKeHuangYou-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "ZCOOL XiaoWei POJ"; src: url("fonts/poj/ZCOOLXiaoWei-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Antique POJ"; src: url("fonts/poj/ZenAntique-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Antique Soft POJ"; src: url("fonts/poj/ZenAntiqueSoft-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Dots POJ"; src: url("fonts/poj/ZenDots-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic Antique POJ"; src: url("fonts/poj/ZenKakuGothicAntique-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New POJ"; src: url("fonts/poj/ZenKakuGothicNew-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Kurenaido POJ"; src: url("fonts/poj/ZenKurenaido-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Loop POJ"; src: url("fonts/poj/ZenLoop-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic POJ"; src: url("fonts/poj/ZenMaruGothic-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Old Mincho POJ"; src: url("fonts/poj/ZenOldMincho-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Tokyo Zoo POJ"; src: url("fonts/poj/ZenTokyoZoo-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zhi Mang Xing POJ"; src: url("fonts/poj/ZhiMangXing-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zilla Slab POJ"; src: url("fonts/poj/ZillaSlab-Regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zilla Slab Highlight POJ"; src: url("fonts/poj/ZillaSlabHighlight-Regular.woff2") format("woff2"); font-display: swap; }

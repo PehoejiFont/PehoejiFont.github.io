@@ -97,7 +97,7 @@ def sidebar_html(lang: str) -> str:
       <ul>
         <li><a href="./">首頁</a></li>
         <li><a href="maintainers.html">給字型維護者</a></li>
-        <li><a href="showcase.html">99 套漢羅與 POJ 字型</a></li>
+        <li><a href="showcase.html">1,184 套漢羅與 POJ 字型</a></li>
         <li><a href="test.html">即時 POJ 測試台</a></li>
       </ul>
     </div>
@@ -130,7 +130,7 @@ def sidebar_html(lang: str) -> str:
       <ul>
         <li><a href="./">Home</a></li>
         <li><a href="maintainers.html">For font maintainers</a></li>
-        <li><a href="showcase.html">99 Han-Lo &amp; POJ Fonts</a></li>
+        <li><a href="showcase.html">1,184 Han-Lo &amp; POJ Fonts</a></li>
         <li><a href="test.html">Live POJ Test Bench</a></li>
       </ul>
     </div>
