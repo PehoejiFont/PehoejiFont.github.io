@@ -27,7 +27,7 @@
     },
     {
       "repo": "Bellota-Font",
-      "family": "Bellota Text",
+      "family": "Bellota",
       "category": "Display",
       "designer": "Kemie Guaida",
       "ttf_name": "Bellota-Regular.ttf",
@@ -87,7 +87,7 @@
     },
     {
       "repo": "Bodoni",
-      "family": "Bodoni Moda SC",
+      "family": "Bodoni Moda",
       "category": "Serif",
       "designer": "Owen Earl",
       "ttf_name": "BodoniModa-Regular.ttf",
@@ -99,7 +99,7 @@
     },
     {
       "repo": "Bona-Nova",
-      "family": "Bona Nova SC",
+      "family": "Bona Nova",
       "category": "Serif",
       "designer": "Capitalics, Mateusz Machalski, Andrzej Heidrich",
       "ttf_name": "BonaNova-Regular.ttf",

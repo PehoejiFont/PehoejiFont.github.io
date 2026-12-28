@@ -39,7 +39,7 @@
     },
     {
       "repo": "Arsenal",
-      "family": "Arsenal SC",
+      "family": "Arsenal",
       "category": "Sans Serif",
       "designer": "Andrij Shevchenko",
       "ttf_name": "Arsenal-Regular.ttf",
@@ -51,7 +51,7 @@
     },
     {
       "repo": "Asap",
-      "family": "Asap Condensed",
+      "family": "Asap",
       "category": "Sans Serif",
       "designer": "Omnibus-Type",
       "ttf_name": "Asap-Regular.ttf",
@@ -99,7 +99,7 @@
     },
     {
       "repo": "Bahiana",
-      "family": "Bahianita",
+      "family": "Bahiana",
       "category": "Display",
       "designer": "Omnibus-Type",
       "ttf_name": "Bahiana-Regular.ttf",

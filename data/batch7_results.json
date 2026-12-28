@@ -3,7 +3,7 @@
   "verified": [
     {
       "repo": "alumni",
-      "family": "Alumni Sans SC",
+      "family": "Alumni Sans",
       "category": "Sans Serif",
       "designer": "Robert Leuschke",
       "ttf_name": "AlumniSans-Regular.ttf",
@@ -15,7 +15,7 @@
     },
     {
       "repo": "alumni-sans-collegiate",
-      "family": "Alumni Sans Collegiate One SC",
+      "family": "Alumni Sans Collegiate One",
       "category": "Display",
       "designer": "Robert Leuschke",
       "ttf_name": "AlumniSansCollegiateOne-Regular.ttf",
