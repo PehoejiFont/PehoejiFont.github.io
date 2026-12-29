@@ -469,7 +469,7 @@ def render_en(offline: bool = False) -> str:
       </div>
       <div class="stage-card">
         <h3>Stage 2 · Evidence &amp; 2-Part Report</h3>
-        <p><code>poj-font-design-guideline</code> + <code>poj-shaping-audit</code> + <code>poj-webfont-subsetting</code> run 9 deterministic checks, render 10 fallback-free HarfBuzz PNG plates (`prepare.py`), embed <code>PojTofuTrap</code> live testing, and compile the 2-part report (`report.py`).</p>
+        <p><code>poj-font-design-guideline</code> + <code>poj-shaping-audit</code> + <code>poj-webfont-subsetting</code> run 10 deterministic checks, render 10 fallback-free HarfBuzz PNG plates (`prepare.py`), embed <code>PojTofuTrap</code> live testing, and compile the 2-part report (`report.py`).</p>
       </div>
       <div class="stage-card critic">
         <h3>Stage 3 · Fresh-Critic Auto-Loop</h3>
@@ -490,14 +490,14 @@ def render_en(offline: bool = False) -> str:
     </div>
 
     <h3 id="stage-2">Stage 2: 10 HarfBuzz Plates, `PojTofuTrap` &amp; 2-Part Report</h3>
-    <p>Each audit generates a self-contained two-part HTML report unlocked only when the `evidence.json` SHA-256 hash, all 10 PNG plate hashes, and all 9 deterministic hard gates align:</p>
+    <p>Each audit generates a self-contained two-part HTML report unlocked only when the `evidence.json` SHA-256 hash, all 10 PNG plate hashes, and all 10 deterministic hard gates align:</p>
     <div class="table-wrapper" tabindex="0" role="region" aria-label="Ten HarfBuzz specimen plates in Part 1 of the audit report">
       <table>
         <thead>
           <tr><th scope="col">Plate</th><th scope="col">Purpose</th><th scope="col">Critical Checks Covered</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Plate 1 · <code>01-alphabet.png</code></th><td>All POJ consonants, digraphs, vowels (`o͘`), nasals (`m n ng ⁿ ᴺ`) and the ambiguity strip (`i ı j l 1`, `o o͘`, `n ⁿ`).</td><td><code>I-01</code>, <code>I-02</code>, <code>I-05</code>, original donor comparison with red `NOTDEF` row badges.</td></tr>
+          <tr><th scope="row">Plate 1 · <code>01-alphabet.png</code></th><td>All POJ consonants, digraphs, vowels (`o͘`), nasals (`m n ng ⁿ ᴺ`) and the ambiguity strip (`i ı j l 1`, `o o͘`, `n ⁿ`).</td><td><code>I-01</code>, <code>I-02</code>, <code>I-05</code>, original donor comparison with red `NOTDEF` row badges; `I-06` style of every added mark beside the font's own accent of the same case.</td></tr>
           <tr><th scope="row">Plate 2 · <code>02-tone-variants.png</code></th><td>Every POJ tone-bearing base (`a i u o͘ e o m n ng`, lc &amp; UC) across Tones 1–9, plus a height band.</td><td><code>I-03</code>, <code>I-05</code>, <code>I-06</code>, <code>I-07</code>, <code>I-08</code> height band.</td></tr>
           <tr><th scope="row">Plate 3 · <code>03-spotlight-ou-nasal.png</code></th><td>68pt zoom on `o͘/O͘` (all tones) and `n ⁿ piⁿ íⁿ îⁿ īⁿ i̍ⁿh N ᴺ SIᴺ SIAᴺ-IM`, plus stop consonants, tone marks beside neighbouring letters (`jī lī tī kī Jī Tī Kī Pî chiū lâi īⁿ`) &amp; monospace grid alignment.</td><td><code>I-03</code>, <code>I-04</code> (`o͘` bowl clearance, `ⁿ`/`ᴺ` weight &amp; slant, hyphen tuck), <code>I-06</code> (tone mark clear of the dot of `j`, the bar of `T`, ascenders), <code>I-11</code> mono grid.</td></tr>
           <tr><th scope="row">Plate 4 · <code>04-combined-words.png</code></th><td>Attested ChhoeTaigi⁺ dictionary words across every POJ vowel, `m`/`ng`, and `ⁿ` compounds (`Khak-si̍t`, `nŏ͘-sín`).</td><td><code>I-01</code>, <code>I-03</code>, <code>I-04</code>, <code>I-05</code>, <code>I-07</code>, <code>I-08</code> real word rhythm.</td></tr>
@@ -510,7 +510,7 @@ def render_en(offline: bool = False) -> str:
         </tbody>
       </table>
     </div>
-    <p>Beneath the 10 static HarfBuzz plates, Part 1 mounts a live editable specimen powered by <code>PojTofuTrap</code>—an in-memory TrueType font mapping `U+0021–036F`, `U+1D00–1EFF`, and `U+2010–209F` to unmistakable crossed tofu boxes placed immediately behind the audited webfont—plus interactive `letter-spacing` toggles (`0em`, `+0.06em`, `+0.14em`) to expose any dependency on optional ligatures or missing glyphs. Part 2 pairs the 8 automated verification gates (`context_sweep.py`) with the AI inspection cards and copyable repair prompts.</p>
+    <p>Beneath the 10 static HarfBuzz plates, Part 1 mounts a live editable specimen powered by <code>PojTofuTrap</code>—an in-memory TrueType font mapping `U+0021–036F`, `U+1D00–1EFF`, and `U+2010–209F` to unmistakable crossed tofu boxes placed immediately behind the audited webfont—plus interactive `letter-spacing` toggles (`0em`, `+0.06em`, `+0.14em`) to expose any dependency on optional ligatures or missing glyphs. Part 2 pairs the 10 automated verification gates (`context_sweep.py`, `style_check.py`) with the AI inspection cards and copyable repair prompts.</p>
 
     <h3 id="stage-3">Stage 3: Closed-Loop Case Study (`Alkatra` Round 0 → Pass)</h3>
     <p>Rather than trusting the builder's own assumptions, <code>loop_runner.py</code> enforces strict role separation: each round generates fresh evidence plates and launches a brand-new read-only visual critic subagent with zero memory of how the fix was coded.</p>
@@ -708,7 +708,7 @@ def render_zh() -> str:
       </div>
       <div class="stage-card">
         <h3>第二階段 · 雙部報告與檢驗</h3>
-        <p><code>poj-font-design-guideline</code> ＋ <code>poj-shaping-audit</code> ＋ <code>poj-webfont-subsetting</code> 執行 8 道程式門檻、輸出 10 張零補字 HarfBuzz 圖版、嵌入 <code>PojTofuTrap</code> 互動區並編譯雙部 HTML 報告。</p>
+        <p><code>poj-font-design-guideline</code> ＋ <code>poj-shaping-audit</code> ＋ <code>poj-webfont-subsetting</code> 執行 10 道程式門檻、輸出 10 張零補字 HarfBuzz 圖版、嵌入 <code>PojTofuTrap</code> 互動區並編譯雙部 HTML 報告。</p>
       </div>
       <div class="stage-card critic">
         <h3>第三階段 · 獨立審查閉環</h3>
@@ -735,7 +735,7 @@ def render_zh() -> str:
           <tr><th scope="col">檢驗圖版</th><th scope="col">呈現內容與重點範圍</th><th scope="col">對應問題分類</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">圖版 1 · <code>01-alphabet.png</code></th><td>全體 POJ 子音、雙字母、母音（含 `o͘`）、鼻音（`m n ng ⁿ ᴺ`）與易混淆對照組（`i ı j l 1`、`o o͘`、`n ⁿ`）。</td><td><code>I-01</code>、<code>I-02</code>、<code>I-05</code>，並標示原始未修字型之紅底 `NOTDEF` 缺字列。</td></tr>
+          <tr><th scope="row">圖版 1 · <code>01-alphabet.png</code></th><td>全體 POJ 子音、雙字母、母音（含 `o͘`）、鼻音（`m n ng ⁿ ᴺ`）與易混淆對照組（`i ı j l 1`、`o o͘`、`n ⁿ`）。</td><td><code>I-01</code>、<code>I-02</code>、<code>I-05</code>，並標示原始未修字型之紅底 `NOTDEF` 缺字列；`I-06` 逐一並列新增調號與原字型同大小寫之調號，比對風格。</td></tr>
           <tr><th scope="row">圖版 2 · <code>02-tone-variants.png</code></th><td>所有 POJ 可帶調字母（`a i u o͘ e o m n ng` 大小寫）涵蓋 1–9 調，並附高度帶對照。</td><td><code>I-03</code>、<code>I-05</code>、<code>I-06</code>、<code>I-07</code>、<code>I-08</code> 高度帶。</td></tr>
           <tr><th scope="row">圖版 3 · <code>03-spotlight-ou-nasal.png</code></th><td>特寫放大（68pt）全調號 `o͘`/`O͘` 與 `n ⁿ piⁿ íⁿ îⁿ īⁿ i̍ⁿh N ᴺ SIᴺ SIAᴺ-IM`，另含閉口音節、調號與鄰字間距列（`jī lī tī kī Jī Tī Kī Pî chiū lâi īⁿ`）與等寬網格測試列。</td><td><code>I-03</code>、<code>I-04</code>（圓點 clearance、`ⁿ`/`ᴺ` 字距與字重）、<code>I-06</code>（調號不可碰到 `j` 的點、`T` 的橫畫或升部）、<code>I-11</code> 等寬格。</td></tr>
           <tr><th scope="row">圖版 4 · <code>04-combined-words.png</code></th><td>精選自 ChhoeTaigi⁺ 辭典之 POJ 字詞（`Khak-si̍t`、`nŏ͘-sín` 等），涵蓋每個母音、`m`/`ng` 與 `ⁿ` 組合。</td><td><code>I-01</code>、<code>I-03</code>、<code>I-04</code>、<code>I-05</code>、<code>I-07</code>、<code>I-08</code>。</td></tr>
@@ -748,7 +748,7 @@ def render_zh() -> str:
         </tbody>
       </table>
     </div>
-    <p>第一部報告下方隨附由 <code>PojTofuTrap</code> 保護之即時測試區（將拉丁與組合音調區全部對映至交叉豆腐字，置於待測字型正後方作為補字陷阱）與 `letter-spacing` 切換鈕；第二部則包含 9 項確定性自動化檢查表、11 類 AI 視覺檢驗卡片、可直接複製之修復提示詞，以及跨輪數 96pt 前後放大對比圖。</p>
+    <p>第一部報告下方隨附由 <code>PojTofuTrap</code> 保護之即時測試區（將拉丁與組合音調區全部對映至交叉豆腐字，置於待測字型正後方作為補字陷阱）與 `letter-spacing` 切換鈕；第二部則包含 10 項確定性自動化檢查表、11 類 AI 視覺檢驗卡片、可直接複製之修復提示詞，以及跨輪數 96pt 前後放大對比圖。</p>
 
     <h3 id="stage-3">第三階段：閉環實戰範例（`Alkatra` 第 0 輪 → 全數通過）</h3>
     <ol>

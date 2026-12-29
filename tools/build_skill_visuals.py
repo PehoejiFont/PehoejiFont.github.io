@@ -307,7 +307,7 @@ def build_architecture_svg() -> str:
   <text class="hd" x="284" y="60">Stage 2 · Evidence &amp; Gates</text>
   <text class="mut" x="284" y="80">prepare.py + context_sweep.py</text>
   <text class="sub" x="284" y="102">10 HarfBuzz PNG specimen plates</text>
-  <text class="sub" x="284" y="120">+ 9 deterministic gates</text>
+  <text class="sub" x="284" y="120">+ 10 deterministic gates</text>
   <text class="mut" x="284" y="142">SHA-256 lock · PojTofuTrap live</text>
 
   <line class="arr" x1="514" y1="98" x2="546" y2="98"/>

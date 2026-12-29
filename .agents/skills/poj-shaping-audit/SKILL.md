@@ -19,6 +19,12 @@ python3 <SKILL_DIR>/tools/context_sweep.py FONT [--original ORIG_FONT] --out swe
 
 `context_sweep.py` always exits `0`, prints `X/N faces flagged` to stderr, and writes `sweep.json` keyed by font stem (`{ "<stem>": { ... } }`), reporting `missing_codepoints`, `normalization_failures`, `normalization_warnings`, `double_hyphen_preserved`, `monospace_mismatches`, `lsb_mismatches`, `vmtx_missing_count`, `lost_original_features`, `context_sweep_flags`, and `neighbor_collisions` (a tone mark whose ink touches the letter beside it in a written pair such as `jī`, `Tī`, `chiū`, `īⁿ`; items are `[pair, gap in font units]`) (mapped to `I-01`–`I-11` per `references/poj-knowledge-and-issues.md` Section 4). Non-gating extras: `neighbor_advisory` (`tight`: a tone mark within 2.5% of the em of its neighbour; `native-overlap`: a touching pair whose neighbour already overlaps a plain `l` or `i`; review both at reading size), `context_sweep_advisory` (`inside-clear`: the mark is inside the base bbox but its rasterized ink is clear of the base and not enclosed on ≥3 sides — usually a swash/script loop; review visually, since a crowded mark can still be a defect) and `lsb_mismatches_other_count/_sample` (stale lsb on upstream non-POJ glyphs; with `--original`, any glyph new to the build is checked as hard `lsb_mismatches`).
 
+To check only whether the added marks are drawn like the font's own (line count, weight, size class, dot shape, per case), run the style gate on its own; it prints each `MISMATCH` / `advisory` item to stderr and always exits `0`; marks it could not measure are listed as `not compared`, which is not a pass:
+
+```sh
+python3 <SKILL_DIR>/tools/style_check.py FONT --original ORIG_FONT --out style.json
+```
+
 ## 2. Generate visual plates & targeted zooms
 
 When `sweep.json` flags a defect, shows `normalization_warnings`, or you need visual proof of spacing/style behavior (requires `Pillow` plus `hb-view`/`hb-shape` on `PATH`):
@@ -37,6 +43,6 @@ When comparing HarfBuzz against CoreText or DirectWrite, normalize test strings 
 
 ## 3. Completion criteria
 
-1. Inspect `sweep.json` (checking all 9 gate fields plus `normalization_warnings`) and account for every flagged item.
-2. Inspect rendered `prepare.py` plates (`01-alphabet.png`–`07-features.png`) or targeted `hb-view` zoom PNGs with your image-reading tool whenever defects or visual warnings are investigated.
+1. Inspect `sweep.json` (checking all 9 gate fields plus `normalization_warnings`, and `style_mismatches` from `style_check.py`, the tenth gate, whenever the original font is at hand) and account for every flagged item.
+2. Inspect rendered `prepare.py` plates (`01-alphabet.png`–`10-pfs.png`) or targeted `hb-view` zoom PNGs with your image-reading tool whenever defects or visual warnings are investigated.
 3. Report every unresolved failure with its failing cluster, OpenType feature, gate field, and visual observation.

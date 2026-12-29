@@ -402,7 +402,7 @@ code.nowrap { white-space: nowrap; }
   <text class="hd" x="284" y="60">Stage 2 · Evidence &amp; Gates</text>
   <text class="mut" x="284" y="80">prepare.py + context_sweep.py</text>
   <text class="sub" x="284" y="102">10 HarfBuzz PNG specimen plates</text>
-  <text class="sub" x="284" y="120">+ 9 deterministic gates</text>
+  <text class="sub" x="284" y="120">+ 10 deterministic gates</text>
   <text class="mut" x="284" y="142">SHA-256 lock · PojTofuTrap live</text>
 
   <line class="arr" x1="514" y1="98" x2="546" y2="98"/>
@@ -438,7 +438,7 @@ code.nowrap { white-space: nowrap; }
       </div>
       <div class="stage-card">
         <h3>第二階段 · 雙部報告與檢驗</h3>
-        <p><code>poj-font-design-guideline</code> ＋ <code>poj-shaping-audit</code> ＋ <code>poj-webfont-subsetting</code> 執行 9 道程式門檻、輸出 10 張零補字 HarfBuzz 圖版、嵌入 <code>PojTofuTrap</code> 互動區並編譯雙部 HTML 報告。</p>
+        <p><code>poj-font-design-guideline</code> ＋ <code>poj-shaping-audit</code> ＋ <code>poj-webfont-subsetting</code> 執行 10 道程式門檻、輸出 10 張零補字 HarfBuzz 圖版、嵌入 <code>PojTofuTrap</code> 互動區並編譯雙部 HTML 報告。</p>
       </div>
       <div class="stage-card critic">
         <h3>第三階段 · 獨立審查閉環</h3>
@@ -481,7 +481,7 @@ code.nowrap { white-space: nowrap; }
           <tr><th scope="col">檢驗圖版</th><th scope="col">呈現內容與重點範圍</th><th scope="col">對應問題分類</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">圖版 1 · <code>01-alphabet.png</code></th><td>全體 POJ 子音、雙字母、母音（含 <code>o͘</code>）、鼻音（<code>m n ng ⁿ ᴺ</code>）與易混淆對照組（<code>i ı j l 1</code>、<code>o o͘</code>、<code>n ⁿ</code>）。</td><td><code>I-01</code>、<code>I-02</code>、<code>I-05</code>，並標示原始未修字型之紅底 <code>NOTDEF</code> 缺字列。</td></tr>
+          <tr><th scope="row">圖版 1 · <code>01-alphabet.png</code></th><td>全體 POJ 子音、雙字母、母音（含 <code>o͘</code>）、鼻音（<code>m n ng ⁿ ᴺ</code>）與易混淆對照組（<code>i ı j l 1</code>、<code>o o͘</code>、<code>n ⁿ</code>）。</td><td><code>I-01</code>、<code>I-02</code>、<code>I-05</code>，並標示原始未修字型之紅底 <code>NOTDEF</code> 缺字列；<code>I-06</code> 逐一並列新增調號與原字型同大小寫之調號，比對風格。</td></tr>
           <tr><th scope="row">圖版 2 · <code>02-tone-variants.png</code></th><td>所有 POJ 可帶調字母（<code>a i u o͘ e o m n ng</code> 大小寫）涵蓋 1–9 調，並附高度帶對照。</td><td><code>I-03</code>、<code>I-05</code>、<code>I-06</code>、<code>I-07</code>、<code>I-08</code> 高度帶。</td></tr>
           <tr><th scope="row">圖版 3 · <code>03-spotlight-ou-nasal.png</code></th><td>特寫放大（68pt）全調號 <code>o͘</code>/<code>O͘</code> 與 <code>n ⁿ piⁿ íⁿ îⁿ īⁿ i̍ⁿh N ᴺ SIᴺ SIAᴺ-IM</code>，另含閉口音節、調號與鄰字間距列（<code>jī lī tī kī Jī Tī Kī Pî chiū lâi īⁿ</code>）與等寬網格測試列。</td><td><code>I-03</code>、<code>I-04</code>（圓點 clearance、<code>ⁿ</code>/<code>ᴺ</code> 字距與字重）、<code>I-06</code>（調號不可碰到 <code>j</code> 的點、<code>T</code> 的橫畫或升部）、<code>I-11</code> 等寬格。</td></tr>
           <tr><th scope="row">圖版 4 · <code>04-combined-words.png</code></th><td>精選自 ChhoeTaigi⁺ 辭典之 POJ 字詞（<code>Khak-si̍t</code>、<code>nŏ͘-sín</code> 等），涵蓋每個母音、<code>m</code>/<code>ng</code> 與 <code>ⁿ</code> 組合。</td><td><code>I-01</code>、<code>I-03</code>、<code>I-04</code>、<code>I-05</code>、<code>I-07</code>、<code>I-08</code>。</td></tr>
@@ -494,7 +494,7 @@ code.nowrap { white-space: nowrap; }
         </tbody>
       </table>
     </div>
-    <p>第一部報告下方隨附由 <code>PojTofuTrap</code> 保護之即時測試區（將拉丁與組合音調區全部對映至交叉豆腐字，置於待測字型正後方作為補字陷阱）與 <code>letter-spacing</code> 切換鈕；第二部則包含 9 項確定性自動化檢查表、11 類 AI 視覺檢驗卡片、可直接複製之修復提示詞，以及跨輪數 96pt 前後放大對比圖。</p>
+    <p>第一部報告下方隨附由 <code>PojTofuTrap</code> 保護之即時測試區（將拉丁與組合音調區全部對映至交叉豆腐字，置於待測字型正後方作為補字陷阱）與 <code>letter-spacing</code> 切換鈕；第二部則包含 10 項確定性自動化檢查表、11 類 AI 視覺檢驗卡片、可直接複製之修復提示詞，以及跨輪數 96pt 前後放大對比圖。</p>
 
     <h3 id="stage-3">第三階段：閉環實戰範例（<code>Alkatra</code> 第 0 輪 → 全數通過）</h3>
     <ol>

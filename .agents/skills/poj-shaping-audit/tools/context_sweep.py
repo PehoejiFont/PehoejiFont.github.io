@@ -925,6 +925,8 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--deep", action="store_true", help="Exhaustive 2-letter POJ prefix sweep")
     args = parser.parse_args()
+    if args.original and not args.original.is_file():
+        parser.error(f"--original is not a file: {args.original}")
     results = {}
     flagged = 0
     for fp in args.fonts:

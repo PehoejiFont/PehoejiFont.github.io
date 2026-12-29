@@ -19,7 +19,7 @@ Read [`references/poj-knowledge-and-issues.md`](references/poj-knowledge-and-iss
 Measure native donors directly from the parent font: horizontal stem thickness at 50% height on `l`/`I`/`n`/`i` (ignoring serif feet), `post.italicAngle` (upright faces get strictly `0°` vertical `U+030D` bars), terminal roundness, `i` tittle contour, `sups` superior `n`, and existing `latn`/`DFLT` GSUB features (`smcp`, `c2sc`, `salt`, `swsh`, `titl`, `fina`, `ss01`–`ss20`, `cv01`–`cv99`).
 
 Trace one working accented vowel through the family's normal build, then extend every master:
-- Draw `uni0358` (`U+0358`), `uni030D` (`U+030D`, plus `.case`), `uni030A` (hollow ring `U+030A` with open interior counter), `uni207F` (`ⁿ`), `uni1D3A` (`ᴺ`), `uni0324` (`U+0324` for `o̤/O̤/ṳ/Ṳ`), `dotlessi`/`uni0237`, `y/Y` tones (`ŷ ỳ ý ȳ ẙ y̍` / `Ŷ Ỳ Ý Ȳ Y̊ Y̍`), and all missing mandatory precomposed letters using the family's native dots, stems, and superior proportions.
+- Draw `uni0358` (`U+0358`), `uni030D` (`U+030D`, plus `.case`), `uni030A` (hollow ring `U+030A` with open interior counter), `uni207F` (`ⁿ`), `uni1D3A` (`ᴺ`), `uni0324` (`U+0324` for `o̤/O̤/ṳ/Ṳ`), `dotlessi`/`uni0237`, `y/Y` tones (`ŷ ỳ ý ȳ ẙ y̍` / `Ŷ Ỳ Ý Ȳ Y̊ Y̍`), and all missing mandatory precomposed letters using the family's native dots, stems, and superior proportions; draw each mark like the family's own accents of the same case (capital accents drawn in two lines or at a larger size need `.case` marks drawn the same way).
 - Wire `Soft_Dotted` substitution (`UseMarkFilteringSet @TopMarks` including `U+030A`) and longest-first `ccmp` ligatures at **`GSUB LookupList[0..2]` ahead of `liga`** (so `i + U+030D`/`U+030A` composes before `liga` turns `f + i` into `fi`) covering **NFC**, **NFD**, **IME dot-first**, and **tone-first** (`ů/ú + U+0324` and decomposed `u + tone + U+0324`) mark orders, plus contextual `.case` mark swaps inside mandatory `ccmp`.
 - Add `GPOS` `mark` (`top`, `topright`, `bottom` on all uncovered bases, toned `ó..ő / Ó..Ő`, `.case` marks, and stylistic/small-cap alternates while preserving native hand-tuned anchors), `mkmk`, `IgnoreMarks` `PairPos` kerns around `ⁿ` and `ᴺ`, and positive pair kerns wherever a tone mark touches the letter beside it (`j + ī`, `T + ī`, `f + ì`).
 
@@ -32,13 +32,24 @@ python3 <SKILL_DIR>/tools/build_poj.py BACKUP_FONT --out OUTPUT_FONT --report bu
 
 `build_poj.py` logs detected architecture, stem width, slant, and features in `build.json` and automatically instantiates variable fonts at `wght=400` (pass `--instance wght=700` etc. for other coordinates). CID-keyed CFF OTFs (`ROS`/`FDSelect`) require Path A source editing or prior conversion to TTF/name-keyed OTF. For targeted repairs from a Stage 2 finding, write a standalone idempotent `fontTools` fix script that reads the prior snapshot and writes a fresh `OUTPUT_FONT`.
 
+Before that, the builder runs `style_fit.py`: it measures the acute, grave, tilde and dot accent the source font draws for lowercase and for capitals and redraws an added tone-8 bar, macron, breve, double acute, `U+0358` dot or `U+0324` dots that differ in line count (double-line capital accents), weight, capital size class, height band or dot shape (`build.json` → `style_fit`: `changed`, and `left` for what must be drawn by hand; `--no-style-fit` switches it off). Check the result, or any already built font, against its original:
+
+```sh
+python3 <SKILL_DIR>/tools/style_check.py OUTPUT_FONT --original BACKUP_FONT --out style.json
+python3 <SKILL_DIR>/tools/style_fit.py BUILT_FONT OUTPUT_FONT --original BACKUP_FONT --report style_fit.json
+```
+
+`style_mismatches` must be empty before the font goes to review: draw what `style_fit.py` could not (textured, pixel, outlined and shadowed faces, the weight of `ⁿ`/`ᴺ`) from the font's own acute, hyphen or dot outlines, never from a plain rectangle.
+
+Known limits of `style_fit.py`: capitals that take the lowercase mark glyph through `GPOS` (no precomposed composite) cannot get their own drawing and are listed under `left`; CFF fonts (`.otf`) are checked but never fitted, so every style item there is hand work. The gate still flags both.
+
 The last build step kerns tone marks clear of the letter beside them (`jī`, `Tī`, `fì`, `îⁿ`) and records it in `build.json` → `neighbor_clearance` (`kerned`, `left` with the reason each remaining pair was not kerned). To apply only that pass to an already built font:
 
 ```sh
 python3 <SKILL_DIR>/tools/build_poj.py BUILT_FONT --out OUTPUT_FONT --neighbor-kerns-only --report kerns.json
 ```
 
-Pairs under `left` (`joined` scripts, `too-far`, `native-overlap`, monospace) need the mark itself narrowed or moved; pass `--no-neighbor-kerns` to build without the pass.
+Pairs under `left` (`joined` scripts, `too-far`, `unresolved`, monospace) need the mark itself narrowed or moved; untoned `fi` is never respaced. Pass `--keep-native-overlaps` to leave designed overlaps (swash capitals) alone, or `--no-neighbor-kerns` to build without the pass.
 
 ## 3. Stage 1 completion criteria
 
@@ -48,3 +59,4 @@ Confirm all checks below pass before handing the font to Stage 2 visual reportin
 2. **Metric & table integrity (`I-09`, `I-11`)**: `hmtx.lsb == glyf.xMin` on every touched/POJ `glyf` glyph; `vmtx` populated for every glyph on CJK fonts while preserving all existing Hanji glyphs unmodified; exact ASCII `cell_width` preserved on monospace fonts; `COLR` v0 composite layers mirrored (review `COLR` v1 / `SVG` / newly synthesized colour glyphs manually when present).
 3. **OpenType preservation (`I-10`)**: `--` renders as two separate hyphens (`o̍h--o͘h`); `fi̍t` and `fi̊` compose ahead of native `fi` ligatures; all pre-existing `latn`/`DFLT` features survive; `smcp`/`c2sc`/`ss##`/`salt`/`fina` keep marks attached and `i` dotless.
 4. **Deterministic sweep clean**: Run `python3 <SKILL_DIR>/tools/context_sweep.py OUTPUT_FONT --original BACKUP_FONT --out sweep.json` (`context_sweep.py` always exits `0`) and confirm `0/1 faces flagged` on stderr, all gate arrays empty (`missing_codepoints`, `normalization_failures`, `monospace_mismatches`, `lsb_mismatches`, `vmtx_missing_count == 0`, `lost_original_features`, `context_sweep_flags`, `neighbor_collisions`), and `double_hyphen_preserved: true`. `neighbor_collisions` lists tone marks that touch the letter beside them (`jī`, `Tī`, `chiū`, `īⁿ`): `build_poj.py` kerns these apart itself (`--neighbor-kerns-only` for an already built font); for the pairs it reports under `neighbor_clearance.left`, narrow or move the mark until the list is empty, and look at every `neighbor_advisory` pair at reading size.
+5. **Style of the added marks (`I-06`, `I-03`, `I-04`)**: Run `style_check.py` as above (`context_sweep.py` does not include it) and confirm `0 style mismatch(es)`; judge by eye every `advisory` and `not compared` line.

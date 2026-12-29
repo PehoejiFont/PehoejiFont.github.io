@@ -22,6 +22,11 @@ Design invariants enforced:
      every written pair the context_sweep.py neighbor_collisions gate checks (jī, Tī, fì, îⁿ) and kerns the
      touching / tight ones apart without changing an outline. --neighbor-kerns-only runs just that pass on an
      already built font; --no-neighbor-kerns switches it off.
+  7. Added marks follow the font's own accents CASE BY CASE: after the build, style_fit.py measures the acute /
+     grave / tilde / dot accent the source font draws for lowercase and for capitals and redraws an added tone-8
+     bar, macron, breve, double acute or dot that differs in line count (double-line capitals), weight, capital size
+     class, height band or dot shape. One stem weight is not a style. --no-style-fit switches it off; the result is
+     in the summary under "style_fit" (`changed`, and `left` for what must be drawn by hand).
 """
 import argparse
 import copy
@@ -1173,8 +1178,20 @@ def neutralize_double_hyphen(font, g_hyphen):
     return removed
 
 
+def run_style_fit(dst_path: Path, src_path: Path, instantiated=None) -> dict:
+    """Redraw the added marks after the font's own accents of the same case (style_fit.py), in place."""
+    try:
+        tools = str(Path(__file__).resolve().parent)
+        if tools not in sys.path:
+            sys.path.insert(0, tools)
+        import style_fit
+        return style_fit.apply(dst_path, dst_path, src_path, instantiated or None)
+    except Exception as exc:  # the build is still valid without it; style_check.py will flag what is left
+        return {"style_fit": f"error: {exc!r}"}
+
+
 def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, keep_double_hyphen=False, report_path=None,
-              neighbor_kerns=True):
+              neighbor_kerns=True, style_fit=True, keep_native_overlaps=False):
     font = TTFont(str(src_path))
     instantiated = None
     if "fvar" in font:
@@ -2710,8 +2727,11 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
         "colour_layer_review_needed": colr_warn,
     }
     font.close()
+    # 13b. Style of the added marks: the font's own accent design of each case (line count, weight, size, dot shape)
+    summary["style_fit"] = run_style_fit(dst_path, src_path, instantiated) if style_fit else {"style_fit": "off"}
     # 14. Tone mark vs. neighbouring letter clearance: kern apart the pairs the audit gate would flag (jī, Tī, fì, îⁿ)
-    summary["neighbor_clearance"] = fix_neighbor_clearance(dst_path) if neighbor_kerns else {"status": "off"}
+    summary["neighbor_clearance"] = (fix_neighbor_clearance(dst_path, keep_native=keep_native_overlaps)
+                                     if neighbor_kerns else {"status": "off"})
     if report_path:
         Path(report_path).parent.mkdir(parents=True, exist_ok=True)
         Path(report_path).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -2813,7 +2833,7 @@ def _append_context_kerns(font, rules):
     attach_feature(gpos, "kern", gpos.LookupList.LookupCount - 1)
 
 
-def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: int = 3):
+def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: int = 3, keep_native: bool = False):
     """Kern apart every written pair whose tone mark touches or crowds the letter beside it (jī, Tī, fì, îⁿ).
 
     Runs on a built font file: shapes the same pairs as the context_sweep.py `neighbor_collisions` gate with
@@ -2822,7 +2842,10 @@ def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: i
     one glyph (T + imacron), a contextual kern when it stays base + mark glyphs (T before dotlessi + ring).
     Every kern is re-measured; one that did not open the gap is taken out again. No outline is changed.
     Left alone, and reported under `left`:
-      native-overlap  the neighbour overlaps tall letters by design (swash capitals, script joins)
+      untoned         a pair without a tone mark (plain fi): the parent font's own text is never respaced
+      native-overlap  only with keep_native=True: the neighbour overlaps tall letters by design (swash
+                      capitals). By default such a pair is kerned like any other, because a tone mark that
+                      fuses with the hook of f or the bar of a swash T cannot be read
       joined          the two letters join at or below the x-height; a kern would open the join
       too-far         needs more than NEIGHBOR_KERN_MAX of the em; narrow or move the mark instead
       unresolved      kerning does not open the gap (typically a mark that is not attached to its base)
@@ -2892,7 +2915,9 @@ def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: i
             single = len(h["tg"]) == 1 and len(h["ng"]) == 1
             if text in dropped:
                 why = "unresolved"
-            elif h["kind"] == "native-overlap":
+            elif h["target_nfd"] == h["target"] and len(h["target"]) == 1:
+                why = "untoned"
+            elif h["kind"] == "native-overlap" and keep_native:
                 why = "native-overlap"
             elif not single and (len(h["ng"]) != 1 or tg_marks[0] or not all(tg_marks[1:])):
                 why = "decomposed"
@@ -2948,12 +2973,16 @@ def main():
     parser.add_argument("--report", type=Path, help="Optional JSON summary output path")
     parser.add_argument("--no-neighbor-kerns", action="store_true",
                         help="Skip the final pass that kerns tone marks clear of the letter beside them")
+    parser.add_argument("--no-style-fit", action="store_true",
+                        help="Skip the pass that redraws the added marks after the font's own accents of the same case")
+    parser.add_argument("--keep-native-overlaps", action="store_true",
+                        help="Do not kern a tone mark away from a neighbour that overlaps tall letters by design (swash capitals)")
     parser.add_argument("--neighbor-kerns-only", action="store_true",
                         help="INPUT is an already built font: only add the tone mark / neighbour pair kerns and write --out")
     args = parser.parse_args()
     if args.neighbor_kerns_only:
         summary = {"source": str(args.input), "output": str(args.out),
-                   "neighbor_clearance": fix_neighbor_clearance(args.input, args.out)}
+                   "neighbor_clearance": fix_neighbor_clearance(args.input, args.out, keep_native=args.keep_native_overlaps)}
         if args.report:
             args.report.parent.mkdir(parents=True, exist_ok=True)
             args.report.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -2967,6 +2996,8 @@ def main():
         keep_double_hyphen=args.keep_double_hyphen,
         report_path=args.report,
         neighbor_kerns=not args.no_neighbor_kerns,
+        style_fit=not args.no_style_fit,
+        keep_native_overlaps=args.keep_native_overlaps,
     )
     print(json.dumps(summary, ensure_ascii=False))
 

@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "mandatory": {
     "combining_marks": [
       {"cp": "U+0358", "char": "\u0358", "name": "COMBINING DOT ABOVE RIGHT (o͘ dot)", "ccc": 232},
@@ -116,10 +116,10 @@
       "title": ["Tone geometry, parent-style fidelity & clearance from neighbouring letters", "調號幾何、原字型風格一致性與鄰字間距"],
       "plates": ["01-alphabet.png", "02-tone-variants.png", "03-spotlight-ou-nasal.png", "06-sentences.png", "07-features.png", "08-special-poj.png", "09-kpl.png", "10-pfs.png"],
       "check": [
-        "Compare newly drawn marks (U+0358, U+030D, hollow ring U+030A, breve U+0306, circumflex U+0302, double acute U+030B) against original native donors at equal size: check 50%-height stem thickness, 0° upright bar on roman faces (or post.italicAngle on true italics), hollow interior counter on U+030A (never a solid dot), matching rounded/sharp terminals, true U-breve (never V-caron), uniform accent height band, and optical centering from narrow i̍ to wide M̍ and descending y. Then read every toned letter against the letters beside it: the mark must stay visibly clear of the dot of j / i (jī, chiū, lâi), of ascenders (lī, tī, kī, hô͘), of capitals (Tī, Kī, Pî, Jī) and of ⁿ (īⁿ, îⁿ); every deterministic neighbor_collisions item and every TOUCH row is an issue, and TIGHT rows must not merge at 16pt.",
-        "對照原字型筆畫檢查新增符號：50% 高度主幹筆寬、正體必須嚴格垂直 0°、海陸第七調上圓圈 U+030A 必須保留中空內孔（不可實心化）、端點收筆一致、短音符為圓弧 U 形而非 V 形，以及 y 字母調號高度齊整。並逐一檢視帶調字母與左右相鄰字母：調號不可碰到或擠壓 j／i 的點（jī、chiū、lâi）、上伸筆畫（lī、tī、kī、hô͘）、大寫字母（Tī、Kī、Pî、Jī）與 ⁿ（īⁿ、îⁿ）；neighbor_collisions 與 TOUCH 列一律視為問題，TIGHT 列在 16pt 不可黏合。"
+        "On plate 01 read the rows `Style pairs` (the font's own accent, then the added mark, pair by pair) against `Original marks`, lowercase and capitals apart: every added mark must be drawn like the font's own accent of the SAME case, in the same number of parallel lines (single, double, inline, outlined), the same stroke weight, the same size class (capital accents are often larger than lowercase ones), the same edge texture and terminals, and the tone-8 bar must stand in the height band of that case's acute; every `style_mismatches` item and every `STYLE` row is an issue, `style?` rows are judged by eye. Compare newly drawn marks (U+0358, U+030D, hollow ring U+030A, breve U+0306, circumflex U+0302, double acute U+030B) against original native donors at equal size: check 50%-height stem thickness, 0° upright bar on roman faces (or post.italicAngle on true italics), hollow interior counter on U+030A (never a solid dot), matching rounded/sharp terminals, true U-breve (never V-caron), uniform accent height band, and optical centering from narrow i̍ to wide M̍ and descending y. Then read every toned letter against the letters beside it: the mark must stay visibly clear of the dot of j / i (jī, chiū, lâi), of ascenders (lī, tī, kī, hô͘), of capitals (Tī, Kī, Pî, Jī) and of ⁿ (īⁿ, îⁿ); every deterministic neighbor_collisions item and every TOUCH row is an issue, and TIGHT rows must not merge at 16pt.",
+        "先看圖版 01 的「Style pairs」列（原字型自有調號與新增符號兩兩並排），並對照「Original marks」列，大小寫分開檢查：每個新增符號都必須與同一大小寫的原有調號畫法一致，包含平行筆畫數（單線、雙線、內線、外框）、筆畫粗細、尺寸級別（大寫調號常比小寫大）、邊緣質感與端點，第八調直線的高度須落在該大小寫銳音符的高度帶內；`style_mismatches` 的每一項與每一條 STYLE 列都是問題，`style?` 列以目視判斷。對照原字型筆畫檢查新增符號：50% 高度主幹筆寬、正體必須嚴格垂直 0°、海陸第七調上圓圈 U+030A 必須保留中空內孔（不可實心化）、端點收筆一致、短音符為圓弧 U 形而非 V 形，以及 y 字母調號高度齊整。並逐一檢視帶調字母與左右相鄰字母：調號不可碰到或擠壓 j／i 的點（jī、chiū、lâi）、上伸筆畫（lī、tī、kī、hô͘）、大寫字母（Tī、Kī、Pî、Jī）與 ⁿ（īⁿ、îⁿ）；neighbor_collisions 與 TOUCH 列一律視為問題，TIGHT 列在 16pt 不可黏合。"
       ],
-      "fix": ["Match stroke thickness to 50%-height stem measurement, enforce 0° upright angle unless |italicAngle| >= 1.5°, enforce open ring counter in U+030A, align terminal curvature and breve/circumflex curves to native accents, and equalize the uppercase tone-8 baseline. For a mark that touches the letter beside it, run build_poj.py (or build_poj.py --neighbor-kerns-only on the built font): it adds positive GPOS kerning for every touching or tight pair (j + ī, T + ī, f + î). For the pairs it lists under neighbor_clearance.left (connected scripts, monospace, more than 15% of the em), narrow or re-centre the mark over narrow i (a short macron / circumflex / breve on ī î ĭ) or move it, and re-run context_sweep.py until neighbor_collisions is empty.", "依 50% 字幹實測筆寬與收筆重繪異常符號，確保 U+030A 中空孔洞清晰、正體強制 0° 垂直、校正 U+0306／U+0302 曲線並統一大寫第 8 調高度帶。調號碰到鄰字時，先執行 build_poj.py（已建置字型用 build_poj.py --neighbor-kerns-only）：它會為每個相碰或過近的字偶加上 GPOS 正字距（j + ī、T + ī、f + î）。列在 neighbor_clearance.left 的字偶（連筆字型、等寬字型、需超過 15% em）則須縮窄、重新置中或移動窄字母 i 上的調號（ī î ĭ 用短橫／窄帽），並重跑 context_sweep.py 直到 neighbor_collisions 清空。"],
+      "fix": ["Run style_fit.py BUILT OUT --original ORIGINAL (build_poj.py runs it as its last outline step): it redraws an added bar / macron / breve in the line count, weight and capital size class of the font's own acute / grave / tilde of that case, shortens a bar that towers over the accent band, and copies the font's own dot for U+0358; what it lists under `left` and what style_check.py still flags (textured, pixel, outlined or shadowed faces, the weight of the superscript nasals) is drawn by hand from the font's own outlines. Match stroke thickness to 50%-height stem measurement, enforce 0° upright angle unless |italicAngle| >= 1.5°, enforce open ring counter in U+030A, align terminal curvature and breve/circumflex curves to native accents, and equalize the uppercase tone-8 baseline. For a mark that touches the letter beside it, run build_poj.py (or build_poj.py --neighbor-kerns-only on the built font): it adds positive GPOS kerning for every touching or tight pair (j + ī, T + ī, f + î). For the pairs it lists under neighbor_clearance.left (connected scripts, monospace, more than 15% of the em), narrow or re-centre the mark over narrow i (a short macron / circumflex / breve on ī î ĭ) or move it, and re-run context_sweep.py until neighbor_collisions is empty.", "執行 style_fit.py BUILT OUT --original ORIGINAL（build_poj.py 的最後一個輪廓步驟也會執行）：依同一大小寫原有銳音符／抑音符／波浪號的筆畫數、粗細與大寫尺寸級別，重畫新增的第八調直線、長音符與短音符，縮短高出調號帶的直線，並以原字型自己的點取代 U+0358；`left` 所列與 style_check.py 仍標示的項目（質感、像素、外框、陰影字型，以及上標鼻音的粗細）須依原字型輪廓手工繪製。依 50% 字幹實測筆寬與收筆重繪異常符號，確保 U+030A 中空孔洞清晰、正體強制 0° 垂直、校正 U+0306／U+0302 曲線並統一大寫第 8 調高度帶。調號碰到鄰字時，先執行 build_poj.py（已建置字型用 build_poj.py --neighbor-kerns-only）：它會為每個相碰或過近的字偶加上 GPOS 正字距（j + ī、T + ī、f + î）。列在 neighbor_clearance.left 的字偶（連筆字型、等寬字型、需超過 15% em）則須縮窄、重新置中或移動窄字母 i 上的調號（ī î ĭ 用短橫／窄帽），並重跑 context_sweep.py 直到 neighbor_collisions 清空。"],
       "samples": ["l í ī i̍ A̍ E̍ I̍ O̍ U̍ O̍͘ M̍ N̍g O̤̍ Ṳ̍", "ă â ā ĭ î ī", "å e̊ i̊ o̊ ů ṳ̊ ẙ Y̊ y̍ Y̍", "jī lī tī kī Jī Tī Kī Pî chiū lâi īⁿ"]
     },
     {
@@ -179,7 +179,7 @@
   ],
   "plates": {
     "01-alphabet": {
-      "title": "POJ letters, digraphs, bases & donor reference",
+      "title": "POJ letters, digraphs, bases, donor reference & style of the added marks against the font's own",
       "size": 50,
       "rows": [
         {"label": "Consonants (lc)", "text": "p ph m b t th n l k kh ng g h ch chh s j"},
@@ -192,7 +192,12 @@
       "original_rows": [
         {"label": "Original donors (1)", "text": "i ı j l 1 I J L   |   o O   |   n N"},
         {"label": "Original donors (2)", "text": "í ī ì î ă   |   Í Ī Ì Î Ă   |   Ó Ò Ô Ō Ŏ"}
-      ]
+      ],
+      "style_pairs": {
+        "size": 64,
+        "lower": [["á", "a̍"], ["à", "ā"], ["â", "ă"], ["é", "e̋"], ["ė", "o͘"], ["ä", "o̤"], ["n", "ⁿ"]],
+        "upper": [["Á", "A̍"], ["À", "Ā"], ["Â", "Ă"], ["É", "E̋"], ["Ė", "O͘"], ["Ä", "O̤"], ["N", "ᴺ"]]
+      }
     },
     "02-tone-variants": {
       "title": "POJ: every tone-bearing letter, tones 1-9 (lc & UC)",

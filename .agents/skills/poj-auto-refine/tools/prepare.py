@@ -3,6 +3,11 @@
 prepare.py — Generate the 10 fallback-free HarfBuzz specimen plates (Part 1: 01-07 POJ,
 08 special POJ, 09 KPL, 10 PFS; 08-10 hold only what differs from POJ) and
 deterministic verification gates (for Part 2) from a built TTF or OTF font.
+
+With --original, the added marks are also measured against the font's own marks of the same
+case (style_check.py): gates "style_mismatches" / "style_advisory", the full measurements in
+style.json, and on plate 01 the rows "Style pairs", "Original marks" and one "STYLE ..." row
+per item.
 """
 import argparse
 import hashlib
@@ -23,6 +28,7 @@ SKILL_ROOT = TOOLS_DIR.parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from context_sweep import audit_font, neighbor_set
+from style_check import issue_of, sample_for, style_audit
 
 
 def find_specimens_path() -> Path:
@@ -210,7 +216,59 @@ def compute_hard_failures(gates: dict) -> list[str]:
             f"I-03/I-04/I-06/I-07: {len(nb)} tone mark(s) touching the letter beside them "
             f"({', '.join(f'{t} {d}u' for t, d in nb[:8])})"
         )
+    sm = gates.get("style_mismatches") or []
+    if sm:
+        ids = "/".join(sorted({issue_of(code) for code, _case, _detail in sm}))
+        hard_failures.append(
+            f"{ids}: {len(sm)} added mark(s) not drawn like the font's own marks of the same case "
+            f"({'; '.join(detail for _code, _case, detail in sm[:3])})"
+        )
+    if gates.get("style_error"):
+        hard_failures.append(f"I-06: the style check could not be run ({gates['style_error']})")
     return hard_failures
+
+
+def style_rows(font: Path, original: Path | None, gates: dict, cfg: dict) -> list:
+    """Plate 01 rows that set every added mark beside the font's own mark of the same case.
+
+    "Style pairs": own accent, then the added mark, pair by pair, in the built font. "Original marks": the same own
+    accents in the untouched font. Then one zoom row per style item: STYLE (hard) / style? (advisory)."""
+    if not cfg:
+        return []
+    def cmap_of(path):
+        ft = TTFont(str(path), lazy=True)
+        cps = set(ft.getBestCmap() or {})
+        ft.close()
+        return cps
+
+    def has(cps, text):
+        return all(ord(c) in cps for c in ud.normalize("NFC", text))
+
+    size = cfg.get("size", 64)
+    built_cps = cmap_of(font)
+    orig_cps = cmap_of(original) if (original and original.is_file()) else None
+    rows = []
+    for case, label in (("lower", "lc"), ("upper", "UC")):
+        pairs = cfg.get(case) or []
+        text = "   ".join((own if has(built_cps, own) else "") + added for own, added in pairs)
+        rows.append((font, f"Style pairs ({label})", size, text, None))
+    if orig_cps is not None:
+        for case, label in (("lower", "lc"), ("upper", "UC")):
+            owns = list(dict.fromkeys(own for own, _added in cfg.get(case) or [] if has(orig_cps, own)))
+            if owns:
+                rows.append((original, f"Original marks ({label})", size, "   ".join(owns), None))
+    seen = set()
+    for kind, key, cap in (("STYLE", "style_mismatches", 8), ("style?", "style_advisory", 5)):
+        shown = 0
+        for code, case, detail in gates.get(key) or []:
+            text = sample_for(code, case, detail)
+            text = " ".join(t for t in text.split(" ") if not t or has(built_cps, t))
+            if (kind, code, text) in seen or shown >= cap:
+                continue
+            seen.add((kind, code, text))
+            shown += 1
+            rows.append((font, f"{kind} {code} ({'UC' if case == 'upper' else 'lc'})", size, text, None))
+    return rows
 
 
 def neighbor_flag_rows(gates: dict, font: Path, set_name: str, size: int = 44) -> list:
@@ -239,6 +297,21 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
     gates = audit_font(font, original=original, deep_prefixes=deep_sweep)
     arch = inspect_architecture(font, gates["monospace_cell"])
 
+    # Style of the added marks against the font's own marks of the same case (needs the original)
+    gates["style_checked"] = False
+    gates["style_mismatches"], gates["style_advisory"] = [], []
+    gates["style_compared"], gates["style_not_compared"] = [], []
+    if original and original.is_file():
+        try:
+            style = style_audit(font, original)
+            gates["style_checked"] = True
+            for key in ("style_mismatches", "style_advisory", "style_compared", "style_not_compared"):
+                gates[key] = style[key]
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception as exc:  # must not stop the other gates; compute_hard_failures() reports it
+            gates["style_error"] = repr(exc)
+
     images = []
     image_dims = {}
     rows_meta = {}
@@ -256,6 +329,7 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
     if original and original.is_file():
         for r in p1_cfg["original_rows"]:
             p1_specs.append((original, r["label"], p1_cfg["size"], r["text"], None))
+    p1_specs += style_rows(font, original, gates, p1_cfg.get("style_pairs"))
     build_plate("01-alphabet", p1_specs)
 
     # Plate 2: Every tone-bearing letter across all tone variants (lc & UC)
@@ -410,6 +484,13 @@ def main():
         parser.error(f"--original path does not exist: {args.original}")
     if folder and args.original and not args.original.is_dir():
         parser.error("For a folder input, supply an original directory with matching relative paths.")
+
+    if args.original and args.original.is_dir():
+        # without its original a face loses the style and lost-feature gates: never let that pass unnoticed
+        lost = [r for r in ((f.relative_to(args.input) if folder else Path(f.name)) for f in candidates)
+                if not (args.original / r).is_file()]
+        if lost:
+            parser.error(f"No original in {args.original} for: {', '.join(map(str, lost))}")
 
     for font in candidates:
         rel = font.relative_to(args.input) if folder else Path(font.name)

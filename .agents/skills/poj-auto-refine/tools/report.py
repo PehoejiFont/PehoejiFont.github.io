@@ -75,6 +75,43 @@ def validate_neighbor_gate(gates: dict, checks: dict) -> None:
         )
 
 
+def validate_style_gate(gates: dict, checks: dict) -> None:
+    """An added mark that is not drawn like the font's own marks must surface as an 'issue' in its category."""
+    from style_check import issue_of
+    for code, _case, detail in gates.get("style_mismatches") or []:
+        gid = issue_of(code)
+        if checks[gid]["status"] != "issue":
+            raise ValueError(f"Style mismatch '{code}: {detail}' requires {gid} to be marked 'issue'")
+    if gates.get("style_error") and checks["I-06"]["status"] == "pass":
+        raise ValueError("The style check could not be run, so I-06 cannot be marked 'pass'")
+
+
+def style_gate_row(gates: dict) -> tuple:
+    """Gate-table row for the style of the added marks against the font's own marks."""
+    label = "Added marks vs. the font's own marks, per case (I-03/I-04/I-06)"
+    if "style_mismatches" not in gates:
+        return (label, "N/A", True, "Not measured: this evidence predates the style gate; run prepare.py again.")
+    if gates.get("style_error"):
+        return (label, "Not run", False, f"The style check stopped with an error: {gates['style_error']}")
+    if not gates.get("style_checked"):
+        return (label, "N/A", True, "No --original reference provided (N/A): nothing to compare the added marks with.")
+    sm, adv = gates["style_mismatches"], gates.get("style_advisory") or []
+    if sm:
+        return (label, f"Fail ({len(sm)})", False, "; ".join(d for _c, _k, d in sm[:4]) + (" …" if len(sm) > 4 else ""))
+    tail = f" {len(adv)} smaller difference(s) to judge by eye on plate 01: " + "; ".join(d for _c, _k, d in adv[:2]) + (" …" if len(adv) > 2 else "") if adv else ""
+    missed = gates.get("style_not_compared") or []
+    if missed:
+        tail += " Not compared, judge by eye: " + "; ".join(f"{n} ({c}): {why}" for n, c, why in missed) + "."
+    done = gates.get("style_compared")
+    if done == []:
+        lead = "No added mark could be compared." if missed else "Nothing was added: the original already has these marks."
+        return (label, "N/A", True, lead + tail)
+    what = "The added marks" if done is None else f"{len(done)} added mark(s) ({', '.join(done)})"
+    return (label, "Pass", True,
+            what + " follow the line count, weight, size class and dot shape of the font's own marks of the same case."
+            + tail)
+
+
 def apply_scope(gates: dict, scope: dict) -> dict:
     """Move out-of-scope gate items into gates['scope_exclusions'] and recompute hard failures.
 
@@ -88,7 +125,8 @@ def apply_scope(gates: dict, scope: dict) -> dict:
                                  individually verified bbox-heuristic flags ("text" may be omitted
                                  to cover every flag of that feature; "reason" is required).
                                  Use feature "neighbor" with the pair as text (e.g. "Tī") for a verified
-                                 neighbor_collisions item.
+                                 neighbor_collisions item, and feature "style" with the style code as text
+                                 (e.g. "weight") for a verified style_mismatches item.
     out_of_scope_chars also drops neighbor_collisions / neighbor_advisory pairs that contain them.
     Existing gates['scope_exclusions'] (e.g. written by an earlier scope script) are kept and merged."""
     import unicodedata as ud
@@ -135,6 +173,15 @@ def apply_scope(gates: dict, scope: dict) -> dict:
     if "neighbor_collisions" in gates:
         gates["neighbor_collisions"] = nb_kept
         gates["neighbor_advisory"] = [a for a in gates.get("neighbor_advisory") or [] if not oos_text(a[0])]
+    st_kept = []
+    for item in gates.get("style_mismatches") or []:
+        hit = next((fp for fp in fps if fp.get("feature") == "style" and fp.get("text", item[0]) == item[0]), None)
+        if hit:
+            moved_fp.append({"flag": ["style", item[0], item[2]], "reason": hit["reason"], "evidence": hit.get("evidence", "")})
+        else:
+            st_kept.append(item)
+    if "style_mismatches" in gates:
+        gates["style_mismatches"] = st_kept
     if nb_oos:
         ex.setdefault("neighbor_collisions", []).extend(nb_oos)
     if moved_oos:
@@ -203,6 +250,7 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
         ("Neutral-tone double hyphen (--) preservation (I-10)", "Pass" if gates["double_hyphen_preserved"] else "Fail", bool(gates["double_hyphen_preserved"]), "Two separate hyphen glyphs preserved in o̍h--o͘h." if gates["double_hyphen_preserved"] else "Double hyphen (--) collapsed into a single glyph."),
         ("Context × feature sweep (I-01/I-03/I-05–I-10)", "Pass" if not gates["context_sweep_flags"] else f"Flagged ({len(gates['context_sweep_flags'])})", not gates["context_sweep_flags"], f"{len(gates['features'])} exposed features checked." if not gates["context_sweep_flags"] else "; ".join(f"{f}:{r}({t})" for f, t, r in gates["context_sweep_flags"][:5])),
         neighbor_gate_row(gates),
+        style_gate_row(gates),
         ("Composite hmtx.lsb == xMin (I-09)", ("N/A" if not is_glyf else ("Pass" if not gates["lsb_mismatches"] else f"Fail ({len(gates['lsb_mismatches'])})")), not gates["lsb_mismatches"], "Non-glyf (CFF) font (N/A)." if not is_glyf else ("All POJ glyphs aligned to actual bounds." if not gates["lsb_mismatches"] else str(gates["lsb_mismatches"][:4]))),
         ("Original latn features kept (I-10)", ("N/A" if not has_orig else ("Pass" if not gates["lost_original_features"] else "Fail")), not gates["lost_original_features"], "No --original reference provided (N/A)." if not has_orig else ("All original GSUB/GPOS features intact." if not gates["lost_original_features"] else ", ".join(gates["lost_original_features"]))),
         ("Monospace cell width (I-11)", "Pass" if not gates["monospace_mismatches"] else "Fail", not gates["monospace_mismatches"], (f"Fixed {gates['monospace_cell']} units." if gates["monospace_cell"] else "Proportional font (N/A).") if not gates["monospace_mismatches"] else str(gates["monospace_mismatches"])),
@@ -397,6 +445,7 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
             raise ValueError(f"Hard deterministic gate '{key}' failed, so {issue_id} must be marked 'issue'")
     validate_sweep_gate_flags(gates.get("context_sweep_flags", []), checks)
     validate_neighbor_gate(gates, checks)
+    validate_style_gate(gates, checks)
 
     for idx, f in enumerate(findings_list, 1):
         if not isinstance(f, dict):
