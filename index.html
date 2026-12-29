@@ -22,6 +22,7 @@
       <a href="#why">Why letters break</a>
       <a href="#work">What we’re doing</a>
       <a href="#maintainers">For font makers</a>
+      <a href="#add-poj">Your own font</a>
       <a href="#deeper">Technical docs</a>
     </nav>
     <div class="topbar-spacer"></div>
@@ -56,6 +57,37 @@
           <button class="plate-next" type="button">Next font</button>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="band alt" id="systems">
+    <div class="wrap">
+      <h2>We support Taigi POJ, Hakka POJ and KPL</h2>
+      <p class="intro">Taigi and Hakka can both be written in a Roman Orthography of their own. All <span data-n="cards">1,184</span> fonts on this site have the letters and tone marks of these three systems. In some of the fonts a rare mark, such as tone 9 on <span class="poj" lang="nan-Latn">m̆</span>, can still sit in the wrong place.</p>
+      <div class="chars systems">
+        <article class="char system">
+          <div class="system-name poj" lang="nan-Latn">Pe̍h-ōe-jī</div>
+          <h3>Taigi POJ (白話字)</h3>
+          <p>Writes Taigi. It has a letter of its own, <span class="poj" lang="nan-Latn">o͘</span>, and marks nasal vowels with a small raised <span class="poj" lang="nan-Latn">ⁿ</span>.</p>
+          <dl><dt>Letters</dt><dd class="poj" lang="nan-Latn">o͘ O͘ ⁿ ᴺ o̤ ṳ</dd><dt>Tone marks</dt><dd class="poj" lang="nan-Latn">á à â ā a̍ ă</dd></dl>
+          <div class="system-example"><div class="poj" lang="nan-Latn"><span class="nowrap">kóaⁿ-kín</span> <span class="nowrap">tâng-chê</span> lâi <span class="nowrap">o̍h--o͘h!</span></div><p>“Quick, let’s learn it together!”</p></div>
+        </article>
+        <article class="char system">
+          <div class="system-name poj" lang="hak-Latn">Pha̍k-fa-sṳ</div>
+          <h3>Hakka POJ (客語白話字)</h3>
+          <p>Writes Hakka with much the same letters as Taigi POJ. It adds the vowel <span class="poj" lang="hak-Latn">ṳ</span>, and a ring for tone 7 in the Hailu accent.</p>
+          <dl><dt>Letters</dt><dd class="poj" lang="hak-Latn">ṳ Ṳ f v y</dd><dt>Tone marks</dt><dd class="poj" lang="hak-Latn">â á à å a̍</dd></dl>
+          <div class="system-example"><div class="poj" lang="hak-Latn"><span class="nowrap">fû <span lang="zh-Hant-TW">夫</span></span> <span class="nowrap">fú <span lang="zh-Hant-TW">府</span></span> <span class="nowrap">fu <span lang="zh-Hant-TW">富</span></span> <span class="nowrap">fuk <span lang="zh-Hant-TW">福</span></span> <span class="nowrap">fù <span lang="zh-Hant-TW">扶</span></span> <span class="nowrap">fů <span lang="zh-Hant-TW">護</span></span> <span class="nowrap">fu̍k <span lang="zh-Hant-TW">服</span></span></div><p>The seven tones of the Hailu accent, in order: 1, 2, 3, 4, 5, 7 and 8.</p></div>
+        </article>
+        <article class="char system">
+          <div class="system-name poj" lang="nan-Latn"><span class="nowrap">Kàu-io̍k</span> Pōo <span class="nowrap">Lô-má-jī</span></div>
+          <h3>KPL (教育部羅馬字)</h3>
+          <p>Writes Taigi too. Taiwan’s Ministry of Education published it in 2006. It writes <span class="poj" lang="nan-Latn">oo</span>, <span class="poj" lang="nan-Latn">nn</span> and <span class="poj" lang="nan-Latn">ts</span> where POJ has <span class="poj" lang="nan-Latn">o͘</span>, <span class="poj" lang="nan-Latn">ⁿ</span> and <span class="poj" lang="nan-Latn">ch</span>.</p>
+          <dl><dt>Letters</dt><dd class="poj" lang="nan-Latn">oo nn ts tsh</dd><dt>Tone marks</dt><dd class="poj" lang="nan-Latn">á à â ā a̍ a̋</dd></dl>
+          <div class="system-example"><div class="poj" lang="nan-Latn"><span class="nowrap">kuánn-kín</span> <span class="nowrap">tâng-tsê</span> lâi <span class="nowrap">o̍h--ooh!</span></div><p>The same words as the POJ example.</p></div>
+        </article>
+      </div>
+      <p class="compare-note">The letters and examples are set in <b>Alice</b>, one of the fonts we fixed. <a href="test.html">Test other fonts</a>.</p>
     </div>
   </section>
 
@@ -189,7 +221,44 @@
     </div>
   </section>
 
-  <section class="band" id="deeper">
+  <section class="band" id="add-poj">
+    <div class="wrap">
+      <h2>Add POJ to a font of your own choice</h2>
+      <p class="intro">Is the font you want not on our list? Our free skills teach an AI coding agent, such as Claude Code or Codex, how to give a font POJ support. They cover Taigi POJ, Hakka POJ and KPL. You choose the font, and the agent works through three steps.</p>
+      <ol class="steps three">
+        <li><h3>Add the letters</h3><p>Draws the missing letters and marks, such as <span class="poj">o͘</span>, <span class="poj">a̍</span> and <span class="poj">ⁿ</span>, to match the font’s own strokes, and puts each mark in its place.</p><p class="skill-names"><a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-mark-design"><code>poj-mark-design</code></a></p></li>
+        <li><h3>Check the result</h3><p>Tests the letters however the text was typed, then draws ten sample sheets for the agent to look at and puts them in a report you can open.</p><p class="skill-names"><a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-shaping-audit"><code>poj-shaping-audit</code></a> <a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-font-design-guideline"><code>poj-font-design-guideline</code></a></p></li>
+        <li><h3>Improve it in rounds</h3><p>Fixes what the checks found, then checks again. It stops when every check passes, or after five checks, and tells you what is left.</p><p class="skill-names"><a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-auto-refine"><code>poj-auto-refine</code></a></p></li>
+      </ol>
+      <div class="start">
+        <div>
+          <h3>How to start</h3>
+          <p>In your project folder, run this command. It needs Node.js 22.20 or later.</p>
+          <div class="code-block">
+            <div class="code-head"><span id="skills-install">Install the font skills</span><button class="copy-code-btn" type="button" aria-describedby="skills-install">Copy</button></div>
+            <pre><code>npx skills add PehoejiKesi/PehoejiSkills --skill <span class="nowrap">poj-mark-design</span> <span class="nowrap">poj-shaping-audit</span> <span class="nowrap">poj-font-design-guideline</span> <span class="nowrap">poj-auto-refine</span> <span class="nowrap">poj-webfont-subsetting</span> <span class="nowrap">-y</span></code></pre>
+          </div>
+          <p>Put your font and its licence file in the same folder, open your agent there, and ask:</p>
+          <div class="code-block">
+            <div class="code-head"><span id="skills-request">Example request</span><button class="copy-code-btn" type="button" aria-describedby="skills-request">Copy</button></div>
+            <pre><code>Use the poj-auto-refine skill to add POJ support to <span class="nowrap">MyFont-Regular.ttf</span>. Read the font's licence first, and if it reserves the font name, give the new font a new name. Keep my original file unchanged. Put the new font, a WOFF2 web font and the report in a folder called out. If some checks still fail, give me the latest version anyway and list what is wrong. Tell me what I should still check by eye.</code></pre>
+          </div>
+          <p class="start-note">The agent also needs Python 3.10 or later and the HarfBuzz command-line tools (<code>hb-view</code>, <code>hb-shape</code>, <code>hb-subset</code>). On a Mac with Homebrew, <code>brew install harfbuzz</code> installs those tools. For web fonts, <a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-webfont-subsetting"><code>poj-webfont-subsetting</code></a> makes WOFF2 files and checks that no POJ letter was lost.</p>
+        </div>
+        <div>
+          <h3>Good to know first</h3>
+          <ul class="know">
+            <li><b>Not every font will pass by itself.</b> Even a plain font can need several rounds. Pixel, outlined and textured designs, and many <code>.otf</code> files, need some marks drawn by hand. A variable font comes out as one fixed weight at a time.</li>
+            <li><b>Look at the result yourself.</b> A font can pass every check and still look wrong. Read real Taigi text in it, large and small, before you use it.</li>
+            <li><b>Check the licence.</b> It must allow changes to the font. If it reserves the font’s name, your version needs a new name before you share it. The skills do not rename a font, so ask your agent to do it.</li>
+          </ul>
+          <p class="start-links"><a href="skill.html">How the skills work</a><a href="skill.html#failure-gallery">The 11 faults they look for</a><a href="makers.html">Font maker’s guide</a><a href="https://github.com/PehoejiKesi/PehoejiSkills">PehoejiSkills on GitHub</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="deeper">
     <div class="wrap">
       <h2>Dig deeper</h2>
       <p class="intro">The full research is here for anyone who wants it: how computers store POJ, how fonts draw it, which fonts work today, and how to add it to a font yourself.</p>

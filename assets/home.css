@@ -180,6 +180,19 @@
 .timeline li.now .t-year { color: var(--seal); }
 .history-note { margin-top: 26px; font-size: 14.5px; color: var(--muted); }
 
+/* the three writing systems; the rows of the cards line up */
+.systems { grid-template-rows: repeat(5, auto); margin-bottom: 0; }
+.system { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 12px; align-content: start; }
+.system .poj { font-family: "Alice POJ", "GenYo Site", serif; }
+.system-name { font-size: 29px; line-height: 1.3; }
+.home .system h3 { margin: 0; }
+.system dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: baseline; margin: 0; }
+.system dt { font-size: 14.5px; color: var(--muted); }
+.system dd { margin: 0; font-size: 22px; line-height: 1.5; word-spacing: 0.12em; }
+.system-example { border-top: 1px solid var(--line); padding-top: 14px; }
+.system-example > .poj { font-size: 20px; line-height: 1.6; margin-bottom: 4px; }
+.system-example [lang="zh-Hant-TW"] { font-family: var(--font-body); font-size: 0.8em; color: var(--muted); margin-right: 8px; }
+
 /* three special characters */
 .chars {
   display: grid;
@@ -255,6 +268,26 @@
 .maint-list li.no::before { content: "="; color: var(--muted); }
 .maint .cta { margin-top: 24px; }
 
+/* add POJ to your own font with the skills */
+.steps.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.steps .skill-names { margin-top: 10px; line-height: 1.9; }
+.skill-names a, .start-note code { white-space: nowrap; }
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.start .code-block { margin: 0 0 20px; }
+.start .code-block pre { white-space: pre-wrap; overflow: visible; }
+.start .code-head { font-family: var(--font-body); font-size: 14px; }
+.start .copy-code-btn { font-size: 14px; padding: 4px 14px; }
+.start .start-note { color: var(--muted); font-size: 15px; margin: 0; }
+.know { list-style: none; margin: 0 0 22px; padding: 0; border-top: 1px solid var(--line); }
+.know li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.know b { display: block; color: var(--ink); }
+.start-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
 /* dig deeper */
 .deeper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .deeper a {
@@ -281,6 +314,15 @@
   .home .search-trigger .search-label { display: none; }
   .home-nav a { padding: 6px 8px; }
 }
+/* the English menu is longer: give its links the room of the search label and the GitHub button (also in the footer) */
+@media (min-width: 1101px) and (max-width: 1360px) {
+  :lang(en) .home .search-trigger .search-label { display: none; }
+}
+@media (min-width: 1101px) and (max-width: 1279px) {
+  :lang(en) .home-nav { margin-left: 0; }
+  :lang(en) .home-nav a { padding: 6px 5px; }
+  :lang(en) .home .gh-link { display: none; }
+}
 @media (max-width: 1100px) {
   .home-nav { display: none; }
 }
@@ -290,6 +332,7 @@
 @media (max-width: 960px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps.three, .start { grid-template-columns: minmax(0, 1fr); }
   .maint { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 700px) {
@@ -302,6 +345,8 @@
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
   .t-year { font-size: 26px; }
   .chars { grid-template-columns: minmax(0, 1fr); }
+  .systems { grid-template-rows: none; }
+  .system { grid-template-rows: none; grid-row: auto; }
   .char + .char { border-left: 0; border-top: 1px solid var(--line); }
   .compare figure { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }

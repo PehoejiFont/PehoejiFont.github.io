@@ -22,6 +22,7 @@
       <a href="#why">為什麼會破字</a>
       <a href="#work">我們在做什麼</a>
       <a href="#maintainers">給字型作者</a>
+      <a href="#add-poj">自己加白話字</a>
       <a href="#deeper">技術文件</a>
     </nav>
     <div class="topbar-spacer"></div>
@@ -56,6 +57,37 @@
           <button class="plate-next" type="button">換一套字型</button>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="band alt" id="systems">
+    <div class="wrap">
+      <h2>支援台語白話字、<span class="nowrap">客語白話字</span><span class="nowrap">與教育部羅馬字</span></h2>
+      <p class="intro">台語和客語都有自己的羅馬字。本站的 <span data-n="cards">1,184</span> 套字型，都具備這三套系統的字母和聲調符號。有些字型的少見符號，例如 <span class="poj" lang="nan-Latn">m̆</span> 上的第 9 調，位置可能還不對。</p>
+      <div class="chars systems">
+        <article class="char system">
+          <div class="system-name poj" lang="nan-Latn">Pe̍h-ōe-jī</div>
+          <h3>台語白話字（POJ）</h3>
+          <p>用來書寫台語。它有自己的字母 <span class="poj" lang="nan-Latn">o͘</span>，並用右上角的小 <span class="poj" lang="nan-Latn">ⁿ</span> 表示鼻化母音。</p>
+          <dl><dt>字母</dt><dd class="poj" lang="nan-Latn">o͘ O͘ ⁿ ᴺ o̤ ṳ</dd><dt>聲調符號</dt><dd class="poj" lang="nan-Latn">á à â ā a̍ ă</dd></dl>
+          <div class="system-example"><div class="poj" lang="nan-Latn"><span class="nowrap">kóaⁿ-kín</span> <span class="nowrap">tâng-chê</span> lâi <span class="nowrap">o̍h--o͘h!</span></div><p>「趕緊一起來學喔！」</p></div>
+        </article>
+        <article class="char system">
+          <div class="system-name poj" lang="hak-Latn">Pha̍k-fa-sṳ</div>
+          <h3>客語白話字（PFS）</h3>
+          <p>用來書寫客語，字母和台語白話字大致相同，另外多了母音 <span class="poj" lang="hak-Latn">ṳ</span>，海陸腔的第 7 調則用小圓圈表示。</p>
+          <dl><dt>字母</dt><dd class="poj" lang="hak-Latn">ṳ Ṳ f v y</dd><dt>聲調符號</dt><dd class="poj" lang="hak-Latn">â á à å a̍</dd></dl>
+          <div class="system-example"><div class="poj" lang="hak-Latn"><span class="nowrap">fû <span lang="zh-Hant-TW">夫</span></span> <span class="nowrap">fú <span lang="zh-Hant-TW">府</span></span> <span class="nowrap">fu <span lang="zh-Hant-TW">富</span></span> <span class="nowrap">fuk <span lang="zh-Hant-TW">福</span></span> <span class="nowrap">fù <span lang="zh-Hant-TW">扶</span></span> <span class="nowrap">fů <span lang="zh-Hant-TW">護</span></span> <span class="nowrap">fu̍k <span lang="zh-Hant-TW">服</span></span></div><p>海陸腔的七個聲調，依序是第 1、2、3、4、5、7、8 調。</p></div>
+        </article>
+        <article class="char system">
+          <div class="system-name poj" lang="nan-Latn"><span class="nowrap">Kàu-io̍k</span> Pōo <span class="nowrap">Lô-má-jī</span></div>
+          <h3>教育部羅馬字（KPL）</h3>
+          <p>同樣用來書寫台語，由教育部在 2006 年公布。白話字的 <span class="poj" lang="nan-Latn">o͘</span>、<span class="poj" lang="nan-Latn">ⁿ</span>、<span class="poj" lang="nan-Latn">ch</span>，在這裡寫成 <span class="poj" lang="nan-Latn">oo</span>、<span class="poj" lang="nan-Latn">nn</span>、<span class="poj" lang="nan-Latn">ts</span>。</p>
+          <dl><dt>字母</dt><dd class="poj" lang="nan-Latn">oo nn ts tsh</dd><dt>聲調符號</dt><dd class="poj" lang="nan-Latn">á à â ā a̍ a̋</dd></dl>
+          <div class="system-example"><div class="poj" lang="nan-Latn"><span class="nowrap">kuánn-kín</span> <span class="nowrap">tâng-tsê</span> lâi <span class="nowrap">o̍h--ooh!</span></div><p>和白話字的例句是同一句話。</p></div>
+        </article>
+      </div>
+      <p class="compare-note">字母和例子使用 <b>Alice</b>，是我們修好的字型之一。<a href="test.html">試試其他字型</a>。</p>
     </div>
   </section>
 
@@ -189,7 +221,44 @@
     </div>
   </section>
 
-  <section class="band" id="deeper">
+  <section class="band" id="add-poj">
+    <div class="wrap">
+      <h2><span class="nowrap">替你自己選的字型</span><span class="nowrap">加上白話字</span></h2>
+      <p class="intro">想用的字型不在我們的清單裡嗎？我們提供免費的技能（skills），教 Claude Code、Codex 這類 AI 程式代理怎麼替字型加上白話字，台語白話字、客語白話字和教育部羅馬字都包含在內。字型由你挑，代理會照著三個步驟做。</p>
+      <ol class="steps three">
+        <li><h3>補上字母</h3><p>依照字型本身的筆畫，補畫 <span class="poj">o͘</span>、<span class="poj">a̍</span>、<span class="poj">ⁿ</span> 這些缺少的字母和符號，並把每個符號放到正確的位置。</p><p class="skill-names"><a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-mark-design"><code>poj-mark-design</code></a></p></li>
+        <li><h3>檢查成果</h3><p>用各種輸入方式的文字測試字母，再畫出十張樣張讓代理逐張查看，最後整理成一份你可以打開來看的報告。</p><p class="skill-names"><a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-shaping-audit"><code>poj-shaping-audit</code></a> <a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-font-design-guideline"><code>poj-font-design-guideline</code></a></p></li>
+        <li><h3>一輪一輪改善</h3><p>修正檢查時發現的問題，然後重新檢查。全部通過就停止；檢查滿五次還沒通過也會停下來，並告訴你還剩哪些問題。</p><p class="skill-names"><a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-auto-refine"><code>poj-auto-refine</code></a></p></li>
+      </ol>
+      <div class="start">
+        <div>
+          <h3>怎麼開始</h3>
+          <p>在你的專案資料夾裡執行這行指令（需要 Node.js 22.20 以上版本）。</p>
+          <div class="code-block">
+            <div class="code-head"><span id="skills-install">安裝字型技能</span><button class="copy-code-btn" type="button" aria-describedby="skills-install">複製</button></div>
+            <pre><code>npx skills add PehoejiKesi/PehoejiSkills --skill <span class="nowrap">poj-mark-design</span> <span class="nowrap">poj-shaping-audit</span> <span class="nowrap">poj-font-design-guideline</span> <span class="nowrap">poj-auto-refine</span> <span class="nowrap">poj-webfont-subsetting</span> <span class="nowrap">-y</span></code></pre>
+          </div>
+          <p>把字型檔和它的授權檔放進同一個資料夾，在那裡打開你的 AI 代理，然後這樣說：</p>
+          <div class="code-block">
+            <div class="code-head"><span id="skills-request">請求範例</span><button class="copy-code-btn" type="button" aria-describedby="skills-request">複製</button></div>
+            <pre><code>請用 poj-auto-refine 技能，替 <span class="nowrap">MyFont-Regular.ttf</span> 加上白話字（POJ）支援。先讀字型的授權條款，如果字型名稱是保留名稱，就替新字型取一個新名字。不要更動我的原始檔。把新字型、WOFF2 網頁字型和報告放進名為 out 的資料夾。如果還有檢查沒通過，也請把最新的版本給我，並列出還有哪些問題。最後告訴我哪些地方還要用眼睛確認。</code></pre>
+          </div>
+          <p class="start-note">代理還需要 Python 3.10 以上版本，以及 HarfBuzz 的命令列工具（<code>hb-view</code>、<code>hb-shape</code>、<code>hb-subset</code>）。Mac 上如果有 Homebrew，執行 <code>brew install harfbuzz</code> 就能裝好這些工具。要做網頁字型時，<a href="https://github.com/PehoejiKesi/PehoejiSkills/tree/main/poj-webfont-subsetting"><code>poj-webfont-subsetting</code></a> 會產生 WOFF2 檔，並確認沒有遺漏任何白話字字母。</p>
+        </div>
+        <div>
+          <h3>開始前請先知道</h3>
+          <ul class="know">
+            <li><b>不是每套字型都能自動通過。</b>就算是普通的字型，也可能要改好幾輪。像素、空心、帶紋理的字型，以及許多 <code>.otf</code> 檔，有些符號還是得用手畫。可變字型一次只會做出一個固定的字重。</li>
+            <li><b>成果要自己看過。</b>字型就算通過所有檢查，看起來還是可能不對。正式使用前，請用它排一段真正的台語文章，放大、縮小都看一看。</li>
+            <li><b>先確認授權。</b>字型的授權必須允許修改。如果授權保留了字型名稱，你的版本要先改名才能公開分享。這些技能不會幫你改名，要另外請代理處理。</li>
+          </ul>
+          <p class="start-links"><a href="skill.html">這些技能怎麼運作</a><a href="skill.html#failure-gallery">會檢查的 11 種問題</a><a href="makers.html">字型開發者指南</a><a href="https://github.com/PehoejiKesi/PehoejiSkills">GitHub 上的 PehoejiSkills</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="deeper">
     <div class="wrap">
       <h2>深入了解</h2>
       <p class="intro">完整的研究資料都在這裡：電腦怎麼儲存白話字、字型怎麼畫它、今天有哪些字型能用，以及如何自己替字型加上白話字。</p>
