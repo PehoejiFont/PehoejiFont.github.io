@@ -490,7 +490,7 @@ def render_en(offline: bool = False) -> str:
     </div>
 
     <h3 id="stage-2">Stage 2: 10 HarfBuzz Plates, `PojTofuTrap` &amp; 2-Part Report</h3>
-    <p>Each audit generates a self-contained two-part HTML report unlocked only when the `evidence.json` SHA-256 hash, all 10 PNG plate hashes, and all 11 deterministic hard gates align. One of them measures every tone mark on every letter against the place of the font's own accents, so a mark that stands beside its letter or runs into it stops the report (`mark_place.py`). One more row of the gate table is advisory and never blocks the report: how far the raised `ⁿ` / `ᴺ` stands from its letter (`sup_near.py`).</p>
+    <p>Each audit generates a self-contained two-part HTML report unlocked only when the `evidence.json` SHA-256 hash, all 10 PNG plate hashes, and all 11 deterministic hard gates align. One of them measures every tone mark on every letter against the place of the font's own accents, so a mark that stands beside its letter or runs into it stops the report (`mark_place.py`). Two more rows of the gate table are advisory and never block the report: how far the raised `ⁿ` / `ᴺ` stands from its letter (`sup_near.py`), and how far the dot of `o͘` / `O͘` stands from its letter (`dot_near.py`).</p>
     <div class="table-wrapper" tabindex="0" role="region" aria-label="Ten HarfBuzz specimen plates in Part 1 of the audit report">
       <table>
         <thead>
@@ -728,7 +728,7 @@ def render_zh() -> str:
     </div>
 
     <h3 id="stage-2">第二階段：10 張 HarfBuzz 檢驗圖版、`PojTofuTrap` 與雙部報告</h3>
-    <p>每份離線 HTML 報告均綁定 `evidence.json` 與 10 張圖版的 SHA-256 指紋，唯有與審核當下字型完全一致時才可編譯輸出。門檻表另有一列僅供參考、不影響報告輸出：上標 `ⁿ`／`ᴺ` 與前一字母的距離（`sup_near.py`）。</p>
+    <p>每份離線 HTML 報告均綁定 `evidence.json` 與 10 張圖版的 SHA-256 指紋，唯有與審核當下字型完全一致時才可編譯輸出。門檻表另有兩列僅供參考、不影響報告輸出：上標 `ⁿ`／`ᴺ` 與前一字母的距離（`sup_near.py`），以及 `o͘`／`O͘` 右上點與字母的距離（`dot_near.py`）。</p>
     <div class="table-wrapper" tabindex="0" role="region" aria-label="第一部 10 張 HarfBuzz 檢驗圖版一覽表">
       <table>
         <thead>

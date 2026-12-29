@@ -142,6 +142,52 @@ def style_gate_row(gates: dict) -> tuple:
             + tail)
 
 
+def dot_gate_row(gates: dict) -> tuple:
+    """Gate-table row for the white between o / O and the dot above right beside it (advisory, never gating)."""
+    label = "Dot of o͘ / O͘ beside its letter (I-03, advisory)"
+    if "dot_far" not in gates:
+        return (label, "N/A", True, "Not measured: this evidence predates the dot measure; run prepare.py again.")
+    if gates.get("dot_error"):
+        return (label, "Not run", True, f"The measure stopped with an error: {gates['dot_error']}")
+    if not gates.get("dot_checked"):
+        return (label, "N/A", True, "Not measured: dot_near.py is not part of this package.")
+    if not gates.get("dot_has"):
+        return (label, "N/A", True, "The font has no dot above right (U+0358) to measure.")
+    if not gates.get("dot_forms"):
+        return (label, "N/A", True, "Not measured: no glyph draws the dot beside its letter (a mark rule places it, or the "
+                "outlines are not TrueType). Judge o͘ ó͘ ò͘ ô͘ ō͘ o̍͘ ŏ͘ and the capitals by eye.")
+    own = " and ".join({"lower": "o͘", "upper": "O͘"}[c] for c in gates.get("dot_own_rule") or [])
+    if gates.get("dot_judged", 1) == 0:
+        return (label, "N/A", True, f"Not judged: the font sets {own} by a mark rule of its own, so text does not show the drawn "
+                "forms. Judge o͘ ó͘ ò͘ ô͘ ō͘ o̍͘ ŏ͘ and the capitals by eye.")
+    aim = gates.get("dot_aim") or {}
+    aims = ", ".join(f"{'o' if k == 'lower' else 'O'} {v:.3f} em" for k, v in aim.items())
+    far, held, touch = gates["dot_far"], gates.get("dot_held") or [], gates.get("dot_touch") or []
+    counts = gates.get("dot_counts") or {"far": len(far), "held": len(held), "touch": len(touch)}
+    names = lambda rows: ", ".join(str(r[0]) for r in rows[:8]) + (" ..." if len(rows) > 8 else "")
+    why = {"mark": "the tone mark", "stroke": "a stroke of the letter", "centre": "it stands over the letter already",
+           "hull": "the opening of the letter", "most": "the most a dot is moved"}
+    kept = f" {own} is set by a mark rule of the font and was not judged: look at it." if own else ""
+    if held:
+        reasons = sorted({why.get(r[2], "no place nearer") for r in held})
+        kept += (f" {counts['held']} form(s) stand further off and cannot come nearer ({'; '.join(reasons)}): {names(held)}."
+                " Look at them: where a wide tone mark holds the dot, it stands at another place than on the plain letter.")
+    if far or touch:
+        parts = []
+        if far:
+            parts.append(f"The dot stands further from its letter than type designers set it (aim: {aims}; white now up to "
+                         f"{max(r[1] for r in far):.3f} em) in {counts['far']} form(s): {names(far)}.")
+        if touch:
+            parts.append(f"Less than 0.02 em is left between the dot and its letter in {counts['touch']} form(s): {names(touch)}.")
+        return (label, f"Review ({counts['far'] + counts['touch']})", True,
+                " ".join(parts) + kept + " Look at ho͘ kō͘ chó͘-sian sò͘-liōng hăn-tó͘-luh; `dot_near.py FONT --out DST` moves the dot "
+                "to its letter, shortens the advance by what the dot gave up and keeps what follows clear of the dot.")
+    return (label, "Pass", True,
+            f"In {gates.get('dot_judged', gates['dot_forms']) - counts['held']} of the {gates.get('dot_judged', gates['dot_forms'])} glyph(s) that draw the dot, it stands no more than 0.01 em further from the body of its "
+            f"letter than the aim ({aims}); nowhere is it nearer than 0.02 em." + kept
+            + (" Fixed-pitch font: the dot was measured inside the cell." if gates.get("dot_fixed_pitch") else ""))
+
+
 def raised_n_gate_row(gates: dict) -> tuple:
     """Gate-table row for the white between a letter and the raised nasal letter after it (advisory, never gating)."""
     label = "Raised ⁿ / ᴺ beside its letter (I-04, advisory)"
@@ -358,6 +404,7 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
         neighbor_gate_row(gates),
         style_gate_row(gates),
         raised_n_gate_row(gates),
+        dot_gate_row(gates),
         ("Composite hmtx.lsb == xMin (I-09)", ("N/A" if not is_glyf else ("Pass" if not gates["lsb_mismatches"] else f"Fail ({len(gates['lsb_mismatches'])})")), not gates["lsb_mismatches"], "Non-glyf (CFF) font (N/A)." if not is_glyf else ("All POJ glyphs aligned to actual bounds." if not gates["lsb_mismatches"] else str(gates["lsb_mismatches"][:4]))),
         ("Original latn features kept (I-10)", ("N/A" if not has_orig else ("Pass" if not gates["lost_original_features"] else "Fail")), not gates["lost_original_features"], "No --original reference provided (N/A)." if not has_orig else ("All original GSUB/GPOS features intact." if not gates["lost_original_features"] else ", ".join(gates["lost_original_features"]))),
         ("Monospace cell width (I-11)", "Pass" if not gates["monospace_mismatches"] else "Fail", not gates["monospace_mismatches"], (f"Fixed {gates['monospace_cell']} units." if gates["monospace_cell"] else "Proportional font (N/A).") if not gates["monospace_mismatches"] else str(gates["monospace_mismatches"])),

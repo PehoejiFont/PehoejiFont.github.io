@@ -13,6 +13,10 @@ letters (sup_near.py): gate "raised_n_far" (advisory) lists the pairs that stand
 "raised_n_touch" (advisory) the pairs where the raised letter touches the letter before it, and
 "raised_n_loose" (advisory) the clusters in which a tone mark is not placed on its letter by any rule.
 
+The white between o / O and the dot above right drawn beside it is measured against what type designers keep there
+(dot_near.py): gate "dot_far" (advisory) lists the glyphs whose dot stands too far, "dot_held" (advisory) those
+that a tone mark or a stroke keeps further off, and "dot_touch" (advisory) those with less than 0.02 em left.
+
 With --original, the added marks are also measured against the font's own marks of the same
 case (style_check.py): gates "style_mismatches" / "style_advisory", the full measurements in
 style.json, and on plate 01 the rows "Style pairs", "Original marks" and one "STYLE ..." row
@@ -43,6 +47,10 @@ try:
     from sup_near import check as raised_n_check
 except ImportError:  # a skill package without the tool: the gate is skipped, see "raised_n_checked"
     raised_n_check = None
+try:
+    from dot_near import check as dot_check
+except ImportError:  # a skill package without the tool: the gate is skipped, see "dot_checked"
+    dot_check = None
 
 
 def find_specimens_path() -> Path:
@@ -379,6 +387,33 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
             gates["raised_n_counts"] = {k: 0 if near["mono"] else len(near.get(k, [])) for k in ("far", "touch", "loose")}
         except Exception as exc:
             gates["raised_n_error"] = repr(exc)
+
+    # White between o / O and the dot above right that is drawn beside it (dot_near.py), against what type designers
+    # keep there. Advisory: "dot_far" lists [glyph, white in em, em over the aim, white in em that dot_near.py --out
+    # would leave]; "dot_held" lists [glyph, white in em, what keeps the dot off: mark, stroke, centre, hull, most];
+    # "dot_touch" lists [glyph, white in em] where less than 0.02 em is left. Only glyphs that draw the dot are measured.
+    gates["dot_checked"] = False
+    gates["dot_far"] = []
+    gates["dot_held"] = []
+    gates["dot_touch"] = []
+    if dot_check is not None:
+        try:
+            dots = dot_check(str(font))
+            gates["dot_checked"] = True
+            gates["dot_has"] = bool(dots["has_dot"])
+            gates["dot_forms"] = dots["forms"]
+            gates["dot_judged"] = dots["judged"]
+            gates["dot_own_rule"] = dots["own_rule"]
+            gates["dot_aim"] = dots["aim"]
+            gates["dot_fixed_pitch"] = bool(dots["mono"])
+            gates["dot_plain"] = dots["plain"]
+            gates["dot_far"] = dots["far"][:40]
+            gates["dot_held"] = dots["held"][:40]
+            gates["dot_touch"] = dots["touch"][:40]
+            # the lists above are cut at 40 rows each; these are the full numbers
+            gates["dot_counts"] = {k: len(dots[k]) for k in ("far", "held", "touch")}
+        except Exception as exc:
+            gates["dot_error"] = repr(exc)
 
     images = []
     image_dims = {}
