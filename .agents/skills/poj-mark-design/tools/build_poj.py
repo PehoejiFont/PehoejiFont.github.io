@@ -18,6 +18,10 @@ Design invariants enforced:
      prepends Soft_Dotted + primary ccmp ligatures at GSUB LookupList[0..2] ahead of liga
      (protecting fi̍t/fi̊ from fi-ligature collisions), covers NFC/NFD/dot-first/tone-first,
      wires smcp/c2sc/alternate anchors, anchors *.case marks, and adds IgnoreMarks kerns around ⁿ/ᴺ.
+  6. Tone marks stay clear of the letter beside them: a final HarfBuzz pass (fix_neighbor_clearance) measures
+     every written pair the context_sweep.py neighbor_collisions gate checks (jī, Tī, fì, îⁿ) and kerns the
+     touching / tight ones apart without changing an outline. --neighbor-kerns-only runs just that pass on an
+     already built font; --no-neighbor-kerns switches it off.
 """
 import argparse
 import copy
@@ -768,6 +772,8 @@ def ensure_ot_table(font, tag):
         if t.ScriptList is None:
             t.ScriptList = ot.ScriptList()
             t.ScriptList.ScriptRecord = []
+        dflt_ls = next((sr.Script.DefaultLangSys for sr in t.ScriptList.ScriptRecord
+                        if sr.ScriptTag == "DFLT" and sr.Script.DefaultLangSys), None)
         for stag in ("DFLT", "latn"):
             if not any(sr.ScriptTag == stag for sr in t.ScriptList.ScriptRecord):
                 sr = ot.ScriptRecord()
@@ -777,6 +783,12 @@ def ensure_ot_table(font, tag):
                 sr.Script.DefaultLangSys.LookupOrder = None
                 sr.Script.DefaultLangSys.ReqFeatureIndex = 0xFFFF
                 sr.Script.DefaultLangSys.FeatureIndex = []
+                if stag == "latn" and dflt_ls is not None:
+                    # Latin text used DFLT until now: the new latn script must start with the same features,
+                    # or the font's own kern / liga / mark silently stop applying to Latin text.
+                    sr.Script.DefaultLangSys.ReqFeatureIndex = dflt_ls.ReqFeatureIndex
+                    sr.Script.DefaultLangSys.FeatureIndex = list(dflt_ls.FeatureIndex or [])
+                    sr.Script.DefaultLangSys.FeatureCount = len(sr.Script.DefaultLangSys.FeatureIndex)
                 sr.Script.LangSysRecord = []
                 sr.Script.LangSysCount = 0
                 t.ScriptList.ScriptRecord.append(sr)
@@ -1161,7 +1173,8 @@ def neutralize_double_hyphen(font, g_hyphen):
     return removed
 
 
-def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, keep_double_hyphen=False, report_path=None):
+def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, keep_double_hyphen=False, report_path=None,
+              neighbor_kerns=True):
     font = TTFont(str(src_path))
     instantiated = None
     if "fvar" in font:
@@ -1730,7 +1743,7 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
         ("Ohungarumlaut_uni0358", 0x0150, "Ohungarumlaut", 0x030B),
     ]
 
-    # 9. Tone-8, Tone-9 (i̋/I̋), PFS Yang Qu ring (030A), y/Y, syllabic nasals, and coastal/PFS (o̤/O̤/ṳ/Ṳ)
+    # 9. Tone-8, Tone-9 (i̋/I̋), PFS tone 7 ring (030A), y/Y, syllabic nasals, and coastal/PFS (o̤/O̤/ṳ/Ṳ)
     seed_case_marks = [
         m for m in [g_030D] + [name_from_cp(c) for c in (0x0300, 0x0301, 0x0302, 0x0304, 0x0306, 0x0308, 0x030A, 0x030B)]
         if m and backend.exists(m)
@@ -2697,10 +2710,232 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
         "colour_layer_review_needed": colr_warn,
     }
     font.close()
+    # 14. Tone mark vs. neighbouring letter clearance: kern apart the pairs the audit gate would flag (jī, Tī, fì, îⁿ)
+    summary["neighbor_clearance"] = fix_neighbor_clearance(dst_path) if neighbor_kerns else {"status": "off"}
     if report_path:
         Path(report_path).parent.mkdir(parents=True, exist_ok=True)
         Path(report_path).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     return summary
+
+
+def _gpos_has_kern(font):
+    if "GPOS" not in font or not font["GPOS"].table.FeatureList:
+        return False
+    return any(fr.FeatureTag == "kern" for fr in font["GPOS"].table.FeatureList.FeatureRecord)
+
+
+def _append_pair_kerns(font, pair_map):
+    """Append one GPOS PairPos lookup {first glyph: {second glyph: extra advance}} to the Latin `kern` feature.
+    LookupFlag 0: a pair matches only when the two glyphs really stand side by side, so a kern measured for
+    T + ī can never leak onto T + i or onto a cluster with another mark in between."""
+    gpos = ensure_ot_table(font, "GPOS")
+    first_sorted = sorted(pair_map, key=font.getGlyphID)
+    st = ot.PairPos()
+    st.Format = 1
+    st.ValueFormat1 = 4
+    st.ValueFormat2 = 0
+    st.Coverage = ot.Coverage()
+    st.Coverage.glyphs = first_sorted
+    st.PairSet = []
+    for g1 in first_sorted:
+        ps = ot.PairSet()
+        ps.PairValueRecord = []
+        for g2, val in sorted(pair_map[g1].items(), key=lambda x: font.getGlyphID(x[0])):
+            pvr = ot.PairValueRecord()
+            pvr.SecondGlyph = g2
+            vr = ot.ValueRecord()
+            vr.XAdvance = int(val)
+            pvr.Value1 = vr
+            ps.PairValueRecord.append(pvr)
+        ps.PairValueCount = len(ps.PairValueRecord)
+        st.PairSet.append(ps)
+    st.PairSetCount = len(st.PairSet)
+    lk = ot.Lookup()
+    lk.LookupType = 2
+    lk.LookupFlag = 0
+    lk.SubTable = [st]
+    lk.SubTableCount = 1
+    gpos.LookupList.Lookup.append(lk)
+    gpos.LookupList.LookupCount = len(gpos.LookupList.Lookup)
+    attach_feature(gpos, "kern", gpos.LookupList.LookupCount - 1)
+
+
+def _append_context_kerns(font, rules):
+    """Append contextual kerns for toned clusters that stay base + mark glyphs: `rules` is a list of
+    (glyph that gets the extra advance, [glyphs that must follow it], extra advance). One ChainContextPos
+    (format 3) subtable per rule, so the kern fires only before / after that exact base + mark sequence."""
+    gpos = ensure_ot_table(font, "GPOS")
+    lookups = gpos.LookupList.Lookup
+
+    def cov(glyphs):
+        c = ot.Coverage()
+        c.glyphs = sorted(set(glyphs), key=font.getGlyphID)
+        return c
+
+    single_idx = {}
+    for dx in sorted({r[2] for r in rules}):
+        sp = ot.SinglePos()
+        sp.Format = 1
+        sp.Coverage = cov([r[0] for r in rules if r[2] == dx])
+        sp.ValueFormat = 4
+        sp.Value = ot.ValueRecord()
+        sp.Value.XAdvance = int(dx)
+        lk = ot.Lookup()
+        lk.LookupType = 1
+        lk.LookupFlag = 0
+        lk.SubTable = [sp]
+        lk.SubTableCount = 1
+        lookups.append(lk)
+        single_idx[dx] = len(lookups) - 1
+    subtables = []
+    for g1, after, dx in sorted(rules, key=lambda r: (-len(r[1]), font.getGlyphID(r[0]))):
+        st = ot.ChainContextPos()
+        st.Format = 3
+        st.BacktrackGlyphCount = 0
+        st.BacktrackCoverage = []
+        st.InputGlyphCount = 1
+        st.InputCoverage = [cov([g1])]
+        st.LookAheadGlyphCount = len(after)
+        st.LookAheadCoverage = [cov([g]) for g in after]
+        rec = ot.PosLookupRecord()
+        rec.SequenceIndex = 0
+        rec.LookupListIndex = single_idx[dx]
+        st.PosCount = 1
+        st.PosLookupRecord = [rec]
+        subtables.append(st)
+    lk = ot.Lookup()
+    lk.LookupType = 8
+    lk.LookupFlag = 0
+    lk.SubTable = subtables
+    lk.SubTableCount = len(subtables)
+    lookups.append(lk)
+    gpos.LookupList.LookupCount = len(lookups)
+    attach_feature(gpos, "kern", gpos.LookupList.LookupCount - 1)
+
+
+def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: int = 3):
+    """Kern apart every written pair whose tone mark touches or crowds the letter beside it (jī, Tī, fì, îⁿ).
+
+    Runs on a built font file: shapes the same pairs as the context_sweep.py `neighbor_collisions` gate with
+    HarfBuzz, and for each pair closer than NEIGHBOR_TIGHT adds the smallest kern that leaves
+    NEIGHBOR_CLEAR of the em between the mark and the neighbour: a GPOS pair kern when the toned cluster is
+    one glyph (T + imacron), a contextual kern when it stays base + mark glyphs (T before dotlessi + ring).
+    Every kern is re-measured; one that did not open the gap is taken out again. No outline is changed.
+    Left alone, and reported under `left`:
+      native-overlap  the neighbour overlaps tall letters by design (swash capitals, script joins)
+      joined          the two letters join at or below the x-height; a kern would open the join
+      too-far         needs more than NEIGHBOR_KERN_MAX of the em; narrow or move the mark instead
+      unresolved      kerning does not open the gap (typically a mark that is not attached to its base)
+      decomposed      neither a pair kern nor a base + mark context can single the cluster out
+    Monospace fonts and fonts whose only kerning is a legacy `kern` table are never kerned.
+    Returns a summary dict; `out_path` defaults to `font_path`.
+    """
+    import io
+
+    tools_dir = str(Path(__file__).resolve().parent)
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    try:
+        import context_sweep as cs
+    except Exception as exc:  # uharfbuzz missing: the build itself must still succeed
+        return {"status": "skipped", "reason": f"context_sweep unavailable ({exc})"}
+
+    font_path = Path(font_path)
+    out_path = Path(out_path) if out_path else font_path
+    base_data = font_path.read_bytes()
+    report = {"status": "ok", "passes": 0, "kerned": {}, "left": {}}
+    accepted = {}  # pair text -> [glyph sequence, total extra advance, gap measured before the last increase]
+    dropped = set()  # pairs whose kern did not open the gap
+    data = base_data
+
+    def build(acc):
+        if not acc:
+            return base_data
+        font = TTFont(io.BytesIO(base_data))
+        pair_map, rules = {}, {}
+        for seq, dx, _gap in acc.values():
+            if len(seq) == 2:
+                pair_map.setdefault(seq[0], {})[seq[1]] = max(pair_map.get(seq[0], {}).get(seq[1], 0), dx)
+            else:
+                key = (seq[0], tuple(seq[1:]))  # the first glyph of the pair carries the extra advance
+                rules[key] = max(rules.get(key, 0), dx)
+        if pair_map:
+            _append_pair_kerns(font, pair_map)
+        if rules:
+            _append_context_kerns(font, [(g1, list(after), dx) for (g1, after), dx in rules.items()])
+        buf = io.BytesIO()
+        font.save(buf)
+        font.close()
+        return buf.getvalue()
+
+    for attempt in range(max_passes + 1):
+        font = TTFont(io.BytesIO(data))
+        scan = cs.NeighborScan(data, font)
+        upm = scan.upm
+        clear, cap = cs.NEIGHBOR_CLEAR * upm, cs.NEIGHBOR_KERN_MAX * upm
+        quant = max(1, upm // 250)
+        _checked, hits = scan.scan(detail=True)
+        skip_all = None
+        if cs.detect_monospace_cell(scan.hb_font):
+            skip_all = ("monospace", "monospace: pair kerns would break the cell grid")
+        elif "kern" in font and not _gpos_has_kern(font):
+            skip_all = ("legacy-kern", "legacy kern table without GPOS kern: a GPOS kern feature would switch it off")
+        if skip_all:
+            report.update(status="skipped", reason=skip_all[1], left={t: [h["gap"], skip_all[0]] for t, h in hits.items()})
+            font.close()
+            break
+        report["left"] = {}
+        changed = False
+        for text, h in hits.items():
+            why = None
+            tg_marks = [scan.is_mark(x[0], x[4]) for x in h["tg"]]
+            single = len(h["tg"]) == 1 and len(h["ng"]) == 1
+            if text in dropped:
+                why = "unresolved"
+            elif h["kind"] == "native-overlap":
+                why = "native-overlap"
+            elif not single and (len(h["ng"]) != 1 or tg_marks[0] or not all(tg_marks[1:])):
+                why = "decomposed"
+            elif scan.joined(h["neigh"], h["target_nfd"][0], h["side"]):
+                why = "joined"
+            elif text in accepted and h["gap"] <= accepted[text][2] + 1:
+                why = "unresolved"  # the kern is applied but the mark did not move away: take it out again
+                del accepted[text]
+                dropped.add(text)
+                changed = True
+            else:
+                dx = scan.shift_needed(h, clear, cap)
+                total = (accepted[text][1] if text in accepted else 0) + (dx or 0)
+                if dx is None or total > cap:
+                    why = "too-far"
+                    if text in accepted:
+                        del accepted[text]
+                        dropped.add(text)
+                        changed = True
+                elif attempt >= max_passes:
+                    why = "unresolved"
+                else:
+                    if not single:
+                        dx = int(math.ceil(dx / quant) * quant)
+                    left_g, right_g = (h["ng"], h["tg"]) if h["side"] == "L" else (h["tg"], h["ng"])
+                    seq = [scan.order[x[0]] for x in left_g + right_g]
+                    accepted[text] = [seq, (accepted[text][1] if text in accepted else 0) + dx, h["gap"]]
+                    changed = True
+            if why:
+                report["left"][text] = [h["gap"], why]
+        font.close()
+        if not changed:
+            break
+        data = build(accepted)
+        report["passes"] += 1
+    report["kerned"] = {t: v[1] for t, v in accepted.items()}
+    if data != base_data or out_path != font_path:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(data)
+    report["kerned_count"] = len(report["kerned"])
+    report["max_kern"] = max(report["kerned"].values(), default=0)
+    report["left_count"] = len(report["left"])
+    return report
 
 
 def main():
@@ -2711,7 +2946,19 @@ def main():
     parser.add_argument("--instance", help="Comma-separated axis location, e.g. wght=400")
     parser.add_argument("--keep-double-hyphen", action="store_true")
     parser.add_argument("--report", type=Path, help="Optional JSON summary output path")
+    parser.add_argument("--no-neighbor-kerns", action="store_true",
+                        help="Skip the final pass that kerns tone marks clear of the letter beside them")
+    parser.add_argument("--neighbor-kerns-only", action="store_true",
+                        help="INPUT is an already built font: only add the tone mark / neighbour pair kerns and write --out")
     args = parser.parse_args()
+    if args.neighbor_kerns_only:
+        summary = {"source": str(args.input), "output": str(args.out),
+                   "neighbor_clearance": fix_neighbor_clearance(args.input, args.out)}
+        if args.report:
+            args.report.parent.mkdir(parents=True, exist_ok=True)
+            args.report.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(summary, ensure_ascii=False))
+        return
     summary = build_poj(
         args.input,
         args.out,
@@ -2719,6 +2966,7 @@ def main():
         instance_spec=args.instance,
         keep_double_hyphen=args.keep_double_hyphen,
         report_path=args.report,
+        neighbor_kerns=not args.no_neighbor_kerns,
     )
     print(json.dumps(summary, ensure_ascii=False))
 

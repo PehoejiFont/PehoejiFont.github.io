@@ -11,8 +11,8 @@ SAMPLES = [
     ("Vowels and dotted o", "a e i o u | o͘ ó͘ ò͘ ô͘ ō͘ ŏ͘ ő͘ o̍͘ | O͘ Ó͘ Ò͘ Ô͘ Ō͘ Ŏ͘ Ő͘ O̍͘"),
     ("Tone 8", "a̍ e̍ i̍ o̍ u̍ m̍ n̍g | A̍ E̍ I̍ O̍ U̍ M̍ N̍g"),
     ("Nasals and tone 9", "ḿ m̀ m̂ m̄ ǹ n̂ n̄ | iⁿ sⁿ o͘ⁿ i̋ I̋"),
-    ("Connected text", "Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!"),
-    ("Connected text", "Pe̍h-ōe-jī Mi̍h-kiāⁿ. Ô͘-chhiû, A̍k--ah!"),
+    ("Connected text", "Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!"),
+    ("Connected text", "Ŏ͘! Goân-lâi Pe̍h-ōe-jī sī lán sè-kan thâu 1 khoán Tâi-gí chèng-siá-hoat. SIAᴺ-IM, Khak-si̍t!"),
 ]
 
 class Poly(BasePen):

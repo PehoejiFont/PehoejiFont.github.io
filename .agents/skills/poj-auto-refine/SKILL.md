@@ -5,7 +5,7 @@ description: Autonomous multi-round closed-loop workflow to onboard or refine Ta
 
 # Stage 3 · Closed-Loop POJ & Pha̍k-fa-sṳ Auto-Refinement
 
-Run the complete build → 7-plate visual render → fresh-context AI critic → idempotent fix loop until every check across `I-01`–`I-11` passes (`0` findings).
+Run the complete build → 10-plate visual render → fresh-context AI critic → idempotent fix loop until every check across `I-01`–`I-11` passes (`0` findings).
 
 In the commands below, `<FACE>` is the font filename with extension (e.g. `Alice-Regular.ttf`) and `<STEM>` is the filename without extension (e.g. `Alice-Regular`).
 
@@ -17,16 +17,16 @@ Initialize an isolated loop workspace using a Python 3.10+ environment with `fon
 python3 <SKILL_DIR>/tools/loop_runner.py init INPUT_FONT --work WORK_DIR [--original ORIG] [--mode auto|poj|hanlo] [--instance wght=400] [--audit-only] [--deep] [--max-rounds 5]
 ```
 
-This snapshots an untouched backup, builds POJ/Pha̍k-fa-sṳ support via Stage 1 (`build_poj.py`), and generates `WORK_DIR/rounds/round-0/prep/<FACE>/evidence.json` + all 7 Part-1 HarfBuzz PNG plates (`01-alphabet.png` through `07-features.png`).
+This snapshots an untouched backup, builds POJ/Pha̍k-fa-sṳ support via Stage 1 (`build_poj.py`), and generates `WORK_DIR/rounds/round-0/prep/<FACE>/evidence.json` + all 10 Part-1 HarfBuzz PNG plates (`01-alphabet.png` through `10-pfs.png`).
 
 ## 2. Independent AI visual critic (Mandatory fresh context)
 
 Dispatch a **fresh read-only subagent** isolated from the patch-writing context (omit prior-round verdicts and fix summaries so the critic evaluates the current renders blind). Pass **absolute paths** to:
 - `WORK_DIR/rounds/round-k/prep/<FACE>/evidence.json`
-- all 7 PNG plates (`01-alphabet.png`..`07-features.png`)
+- all 10 PNG plates (`01-alphabet.png`..`10-pfs.png`)
 - `<SKILL_DIR>/references/poj-knowledge-and-issues.md`
 
-Instruct the critic to inspect all 7 plates with its image-reading tool, evaluate `I-01`–`I-11` against visible quality and `deterministic_gates`, and return the complete `review.json` JSON object (conforming to `references/poj-knowledge-and-issues.md` Section 4) in its reply. If the critic needs extra `hb-view` zoom crops before deciding, have it request those crops *without* emitting a final `review.json` yet; render and send the crops, then receive the final JSON and save it to `WORK_DIR/rounds/round-k/review.json`.
+Instruct the critic to inspect all 10 plates with its image-reading tool, evaluate `I-01`–`I-11` against visible quality and `deterministic_gates`, and return the complete `review.json` JSON object (conforming to `references/poj-knowledge-and-issues.md` Section 4) in its reply. If the critic needs extra `hb-view` zoom crops before deciding, have it request those crops *without* emitting a final `review.json` yet; render and send the crops, then receive the final JSON and save it to `WORK_DIR/rounds/round-k/review.json`.
 
 ## 3. Record verdict & check completion gate
 

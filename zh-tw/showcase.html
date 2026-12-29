@@ -6,6 +6,7 @@
 <title>14 套漢羅＋87 套純 POJ 開源字型展示 — PehoejiFont</title>
 <meta name="description" content="87 套完成台語白話字（POJ）原生支援升級的 Google Fonts 開源字型家族互動展示頁。">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg">
 <link rel="alternate" hreflang="en" href="../showcase.html">
 <style>
   .showcase-controls {
@@ -192,7 +193,7 @@
   <div class="topbar-inner">
     <button class="menu-btn" id="menu-toggle" type="button" aria-label="切換選單">☰</button>
     <a class="brand" href="./" aria-label="PehoejiFont">
-      <span class="brand-mark poj">o͘</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span>PehoejiFont</span>
       <span class="brand-badge">文件</span>
     </a>
@@ -254,13 +255,13 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <label for="showcase-text-input" style="font-weight:600; color:var(--ink);">即時預覽文字（101 套字型同步渲染）：</label>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn" type="button" onclick="setSample('Pe̍h-ōe-jī sī Tâi-oân-ōe siāng chē lâng sú-iōng ê Lô-má-jī.')">台語格言</button>
-          <button class="btn" type="button" onclick="setSample('Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!')">對話例句</button>
+          <button class="btn" type="button" onclick="setSample('Ŏ͘! Goân-lâi Pe̍h-ōe-jī sī lán sè-kan thâu 1 khoán Tâi-gí chèng-siá-hoat.')">例句 1</button>
+          <button class="btn" type="button" onclick="setSample('Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!')">例句 2</button>
           <button class="btn" type="button" onclick="setSample('o͘ ó͘ ò͘ ô͘ ō͘ ŏ͘ ő͘ o̍͘ O͘ Ó͘ Ò͘ Ô͘ Ō͘ Ŏ͘ Ő͘ O̍͘ | a̍ e̍ i̍ o̍ u̍ m̍ n̍g A̍ I̍ M̍ N̍g | ḿ m̀ m̂ m̄ ǹ n̂ n̄ | iⁿ sⁿ Sⁿ o͘ⁿ o͘h i̋')">POJ 測試字集</button>
-          <button class="btn" type="button" onclick="setSample('台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！')">漢羅例句</button>
+          <button class="btn" type="button" onclick="setSample('咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！')">漢羅例句</button>
         </div>
       </div>
-      <input type="text" id="showcase-text-input" class="showcase-input" value="Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!">
+      <input type="text" id="showcase-text-input" class="showcase-input" value="Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!">
       <div class="showcase-toolbar">
         <label>字體大小：<input type="range" id="size-slider" min="18" max="52" value="30"> <span id="size-label">30px</span></label>
         <label><input type="checkbox" id="spacing-toggle"> 開啟 <code>letter-spacing: 0.12em</code>（驗證停用 <code>liga</code> 下 <code>ccmp</code> 的穩定度）</label>
@@ -298,7 +299,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-chiron-goround-tc" style="font-family:'Chiron GoRound TC POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -310,7 +311,7 @@
         <div class="font-meta">
           <span>Rounded geometric Traditional Chinese sans upgraded with full Technique B + A POJ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/ChironGoRoundTC-Regular.woff2" download>預覽子集 WOFF2（147 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/ChironGoRoundTC-Regular.woff2" download>預覽子集 WOFF2（157 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/chiron-go-round-tc/raw/release/fonts/poj/ChironGoRoundTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（27.6 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/chiron-go-round-tc" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -331,7 +332,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-lxgw-marker-gothic" style="font-family:'LXGW Marker Gothic POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -343,7 +344,7 @@
         <div class="font-meta">
           <span>Marker-style Traditional Chinese gothic upgraded with U+0358, ⁿ, ᴺ, and GPOS/ccmp POJ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/LXGWMarkerGothic-Regular.woff2" download>預覽子集 WOFF2（53 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/LXGWMarkerGothic-Regular.woff2" download>預覽子集 WOFF2（57 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/LxgwMarkerGothic/raw/main/fonts/poj/LXGWMarkerGothic-Regular.ttf" target="_blank" rel="noopener">完整 TTF（3.0 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/LxgwMarkerGothic" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -364,7 +365,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-noto-sans-tc" style="font-family:'Noto Sans TC POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -376,7 +377,7 @@
         <div class="font-meta">
           <span>Standard Taiwan Traditional Chinese sans upgraded with full Technique B + A POJ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/NotoSansTC-Regular.woff2" download>預覽子集 WOFF2（88 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/NotoSansTC-Regular.woff2" download>預覽子集 WOFF2（94 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk/raw/main/fonts/poj/NotoSansTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（6.8 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -397,7 +398,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-noto-serif-tc" style="font-family:'Noto Serif TC POJ', serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -409,7 +410,7 @@
         <div class="font-meta">
           <span>Standard Taiwan Traditional Chinese Ming/serif upgraded with full Technique B + A POJ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/NotoSerifTC-Regular.woff2" download>預覽子集 WOFF2（122 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/NotoSerifTC-Regular.woff2" download>預覽子集 WOFF2（131 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk/raw/main/fonts/poj/NotoSerifTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（9.5 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/noto-cjk" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -430,7 +431,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-uoqmunthenkhung" style="font-family:'UoqMunThenKhung POJ', serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -442,7 +443,7 @@
         <div class="font-meta">
           <span>Classical woodblock Traditional Chinese serif upgraded with full POJ &amp; GPOS mark tables</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/UoqMunThenKhung-Regular.woff2" download>預覽子集 WOFF2（162 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/UoqMunThenKhung-Regular.woff2" download>預覽子集 WOFF2（172 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/ThenKhung/raw/main/fonts/poj/UoqMunThenKhung-Regular.ttf" target="_blank" rel="noopener">完整 TTF（4.7 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/ThenKhung" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -463,7 +464,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-cactus-classical-serif" style="font-family:'Cactus Classical Serif POJ', serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -475,7 +476,7 @@
         <div class="font-meta">
           <span>Classical Traditional Chinese serif repaired for o͘h/o͘ⁿ clearance and coastal ṳ/Ṳ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/CactusClassicalSerif-Regular.woff2" download>預覽子集 WOFF2（109 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/CactusClassicalSerif-Regular.woff2" download>預覽子集 WOFF2（117 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/CactusSerif/raw/main/fonts/poj/CactusClassicalSerif-Regular.ttf" target="_blank" rel="noopener">完整 TTF（27.2 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/CactusSerif" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -496,7 +497,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-chiron-hei-hk" style="font-family:'Chiron Hei HK POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -508,7 +509,7 @@
         <div class="font-meta">
           <span>Modern Traditional Chinese sans repaired for unanchored ŏ͘/Ŏ͘ and o͘h/o͘ⁿ clearance</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/ChironHeiHK-Regular.woff2" download>預覽子集 WOFF2（138 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/ChironHeiHK-Regular.woff2" download>預覽子集 WOFF2（146 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/chiron-hei-hk/raw/release/fonts/poj/ChironHeiHK-Regular.ttf" target="_blank" rel="noopener">完整 TTF（17.6 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/chiron-hei-hk" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -529,7 +530,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-chiron-sung-hk" style="font-family:'Chiron Sung HK POJ', serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -541,7 +542,7 @@
         <div class="font-meta">
           <span>Modern Traditional Chinese serif repaired for o͘h/o͘ⁿ clearance, ᴺ, and coastal ṳ/Ṳ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/ChironSungHK-Regular.woff2" download>預覽子集 WOFF2（180 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/ChironSungHK-Regular.woff2" download>預覽子集 WOFF2（189 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/chiron-sung-hk/raw/release/fonts/poj/ChironSungHK-Regular.ttf" target="_blank" rel="noopener">完整 TTF（28.7 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/chiron-sung-hk" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -562,7 +563,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-chocolate-classical-sans" style="font-family:'Chocolate Classical Sans POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -574,7 +575,7 @@
         <div class="font-meta">
           <span>Classical Traditional Chinese sans repaired for unanchored ŏ͘/Ŏ͘ and o͘h/o͘ⁿ clearance</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/ChocolateClassicalSans-Regular.woff2" download>預覽子集 WOFF2（112 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/ChocolateClassicalSans-Regular.woff2" download>預覽子集 WOFF2（118 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/ChocolateSans/raw/main/fonts/poj/ChocolateClassicalSans-Regular.ttf" target="_blank" rel="noopener">完整 TTF（11.6 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/ChocolateSans" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -595,7 +596,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-lxgw-wenkai-tc" style="font-family:'LXGW WenKai TC POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -607,7 +608,7 @@
         <div class="font-meta">
           <span>Kai-style Traditional Chinese font repaired with GPOS mark, dotless i̍/i̋, and anchored O͘</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/LXGWWenKaiTC-Regular.woff2" download>預覽子集 WOFF2（140 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/LXGWWenKaiTC-Regular.woff2" download>預覽子集 WOFF2（152 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（12.5 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -628,7 +629,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-lxgw-wenkai-mono-tc" style="font-family:'LXGW WenKai Mono TC POJ', monospace; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -640,7 +641,7 @@
         <div class="font-meta">
           <span>Monospace Kai Traditional Chinese font repaired with GPOS mark, dotless i̍/i̋, and anchored O͘</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/LXGWWenKaiMonoTC-Regular.woff2" download>預覽子集 WOFF2（144 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/LXGWWenKaiMonoTC-Regular.woff2" download>預覽子集 WOFF2（156 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiMonoTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（12.5 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/LxgwWenkaiTC" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -661,7 +662,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-huninn" style="font-family:'Huninn POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -673,7 +674,7 @@
         <div class="font-meta">
           <span>jf open 粉圓 — Taiwan rounded Han-Lo font with native upstream Technique B + A POJ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/Huninn-Regular.woff2" download>預覽子集 WOFF2（89 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/Huninn-Regular.woff2" download>預覽子集 WOFF2（97 KB）</a>
             <a class="btn-download" href="https://github.com/google/fonts/raw/main/ofl/huninn/Huninn-Regular.ttf" target="_blank" rel="noopener">完整 TTF（4.5 MB）↗</a>
             <a class="btn-download" href="https://github.com/justfont/Huninn" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -694,7 +695,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-iansui" style="font-family:'Iansui POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -706,7 +707,7 @@
         <div class="font-meta">
           <span>芫荽 — Taiwan MoE Kai Han-Lo font with native upstream Technique B + A POJ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/Iansui-Regular.woff2" download>預覽子集 WOFF2（234 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/Iansui-Regular.woff2" download>預覽子集 WOFF2（246 KB）</a>
             <a class="btn-download" href="https://github.com/google/fonts/raw/main/ofl/iansui/Iansui-Regular.ttf" target="_blank" rel="noopener">完整 TTF（9.0 MB）↗</a>
             <a class="btn-download" href="https://github.com/ButTaiwan/iansui" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -727,7 +728,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-wdxl-lubrifont-tc" style="font-family:'WDXL Lubrifont TC POJ', sans-serif; font-size:30px;">
-          台灣話（Tâi-oân-ōe）ê 白話字（Pe̍h-ōe-jī），Chhù-piⁿ tńg--khì-o͘h！
+          咱hăn-tó͘-luh hōaⁿ ho͘ tiâu，油門chhui--loeh，趕緊tâng-chê來o̍h--o͘h！
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 輪廓樣張（NFC vs NFD）</summary>
@@ -739,7 +740,7 @@
         <div class="font-meta">
           <span>滑油字 — Display Traditional Chinese Han-Lo font repaired for coastal o̤/ṳ, stacked Ŏ̤/O̤̍, and Hakka ů/ẙ</span>
           <div class="font-actions">
-            <a class="btn-download" href="../assets/fonts/hanlo/WDXLLubrifontTC-Regular.woff2" download>預覽子集 WOFF2（94 KB）</a>
+            <a class="btn-download" href="../assets/fonts/hanlo/WDXLLubrifontTC-Regular.woff2" download>預覽子集 WOFF2（105 KB）</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/WDXL-Lubrifont/raw/release/fonts/poj/WDXLLubrifontTC-Regular.ttf" target="_blank" rel="noopener">完整 TTF（11.2 MB）↗</a>
             <a class="btn-download" href="https://github.com/PehoejiFont/WDXL-Lubrifont" target="_blank" rel="noopener">儲存庫 ↗</a>
           </div>
@@ -772,7 +773,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alata" style="font-family:'Alata POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -805,7 +806,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alatsi" style="font-family:'Alatsi POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -838,7 +839,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alice" style="font-family:'Alice POJ', serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -871,7 +872,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-aboreto" style="font-family:'Aboreto POJ', serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -904,7 +905,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-afacad" style="font-family:'Afacad POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -937,7 +938,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-amaticsc" style="font-family:'Amatic SC POJ', cursive; font-size:34px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -970,7 +971,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-andada" style="font-family:'Andada Pro POJ', serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1003,7 +1004,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alan" style="font-family:'Alan Sans POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1036,7 +1037,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-baskervville" style="font-family:'Baskervville POJ', serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1069,7 +1070,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-anta" style="font-family:'Anta POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1102,7 +1103,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-aleo" style="font-family:'Aleo POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1135,7 +1136,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alex-brush" style="font-family:'Alex Brush POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1168,7 +1169,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-archivo" style="font-family:'Archivo POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1234,7 +1235,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-atkinson-hyperlegible" style="font-family:'Atkinson Hyperlegible POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1267,7 +1268,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bad-script" style="font-family:'Bad Script POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1300,7 +1301,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bangers" style="font-family:'Bangers POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1333,7 +1334,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-barlow" style="font-family:'Barlow POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1366,7 +1367,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-biorhyme" style="font-family:'BioRhyme POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1399,7 +1400,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bricolage-grotesque" style="font-family:'Bricolage Grotesque POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1432,7 +1433,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-adlam-display" style="font-family:'ADLaM Display POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1465,7 +1466,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-akaya-kanadaka" style="font-family:'Akaya Kanadaka POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1498,7 +1499,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-akaya-telivigala" style="font-family:'Akaya Telivigala POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1531,7 +1532,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alyamama" style="font-family:'Alyamama POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1597,7 +1598,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alexandria" style="font-family:'Alexandria POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1630,7 +1631,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alien-block" style="font-family:'Alien Block POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1663,7 +1664,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-amarna" style="font-family:'Amarna POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1696,7 +1697,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-amita" style="font-family:'Amita POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1729,7 +1730,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-anton-sc" style="font-family:'Anton SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1762,7 +1763,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-anybody" style="font-family:'Anybody POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1795,7 +1796,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-archivo-narrow" style="font-family:'Archivo Narrow POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1828,7 +1829,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-arima" style="font-family:'Arima POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1861,7 +1862,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-arsenal-sc" style="font-family:'Arsenal SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1894,7 +1895,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-asap-condensed" style="font-family:'Asap Condensed POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1927,7 +1928,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-asset" style="font-family:'Asset POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1960,7 +1961,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-azeret-mono" style="font-family:'Azeret Mono POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -1993,7 +1994,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-badeen-display" style="font-family:'Badeen Display POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2026,7 +2027,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bahianita" style="font-family:'Bahianita POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2059,7 +2060,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bai-jamjuree" style="font-family:'Bai Jamjuree POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2092,7 +2093,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-ballet" style="font-family:'Ballet POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2125,7 +2126,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-be-vietnam-pro" style="font-family:'Be Vietnam Pro POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2158,7 +2159,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bellota-text" style="font-family:'Bellota Text POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2191,7 +2192,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-besley" style="font-family:'Besley POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2224,7 +2225,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bevan" style="font-family:'Bevan POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2257,7 +2258,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-black-ops-one" style="font-family:'Black Ops One POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2290,7 +2291,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-blaka-ink" style="font-family:'Blaka Ink POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2323,7 +2324,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bodoni-moda-sc" style="font-family:'Bodoni Moda SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2356,7 +2357,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bona-nova-sc" style="font-family:'Bona Nova SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2389,7 +2390,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-brawler" style="font-family:'Brawler POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2422,7 +2423,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-brygada-1918" style="font-family:'Brygada 1918 POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2455,7 +2456,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-cabin-condensed" style="font-family:'Cabin Condensed POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2488,7 +2489,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-calistoga" style="font-family:'Calistoga POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2521,7 +2522,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-capriola" style="font-family:'Capriola POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2554,7 +2555,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-akshar" style="font-family:'Akshar POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2587,7 +2588,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-akt" style="font-family:'Akt POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2620,7 +2621,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-allison" style="font-family:'Allison POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2653,7 +2654,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-allura" style="font-family:'Allura POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2686,7 +2687,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alumni-sans-sc" style="font-family:'Alumni Sans SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2719,7 +2720,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alumni-sans-collegiate-one-sc" style="font-family:'Alumni Sans Collegiate One SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2752,7 +2753,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alumni-sans-inline-one" style="font-family:'Alumni Sans Inline One POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2785,7 +2786,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-alumni-sans-pinstripe" style="font-family:'Alumni Sans Pinstripe POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2818,7 +2819,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-anaheim" style="font-family:'Anaheim POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2851,7 +2852,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-antonio" style="font-family:'Antonio POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2884,7 +2885,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-ar-one-sans" style="font-family:'AR One Sans POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2917,7 +2918,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-are-you-serious" style="font-family:'Are You Serious POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2950,7 +2951,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-arizonia" style="font-family:'Arizonia POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -2983,7 +2984,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-asimovian" style="font-family:'Asimovian POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3016,7 +3017,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-atkinson-hyperlegible-next" style="font-family:'Atkinson Hyperlegible Next POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3049,7 +3050,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-atkinson-hyperlegible-mono" style="font-family:'Atkinson Hyperlegible Mono POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3082,7 +3083,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-average" style="font-family:'Average POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3115,7 +3116,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-babylonica" style="font-family:'Babylonica POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3148,7 +3149,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-beau-rivage" style="font-family:'Beau Rivage POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3181,7 +3182,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-big-shoulders-text-sc" style="font-family:'Big Shoulders Text SC POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3214,7 +3215,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bilbo" style="font-family:'Bilbo POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3247,7 +3248,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-birthstone" style="font-family:'Birthstone POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3280,7 +3281,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-birthstone-bounce" style="font-family:'Birthstone Bounce POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3313,7 +3314,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-boldonse" style="font-family:'Boldonse POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3346,7 +3347,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-bonheur-royale" style="font-family:'Bonheur Royale POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3379,7 +3380,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-buenard" style="font-family:'Buenard POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3412,7 +3413,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-caacupe-one" style="font-family:'Caacupe One POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3445,7 +3446,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-caladea" style="font-family:'Caladea POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3478,7 +3479,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-caramel" style="font-family:'Caramel POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3511,7 +3512,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-carattere" style="font-family:'Carattere POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3544,7 +3545,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-cal-sans" style="font-family:'Cal Sans POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3578,7 +3579,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-biz-udgothic" style="font-family:'BIZ UDGothic POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>
@@ -3611,7 +3612,7 @@
           </div>
         </div>
         <div class="font-preview" id="prev-biz-udmincho" style="font-family:'BIZ UDMincho POJ', sans-serif; font-size:30px;">
-          Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!
+          Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!
         </div>
         <details style="margin: 8px 0 12px; font-size: 13px; color: var(--muted);">
           <summary style="cursor: pointer; user-select: none;">檢視 HarfBuzz 實測排版輪廓樣張（NFC 與 NFD 比對）</summary>

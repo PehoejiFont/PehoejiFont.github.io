@@ -8,11 +8,14 @@ Runs HarfBuzz context shaping across POJ + Pha̍k-fa-sṳ prefixes + OpenType GS
   - context x feature defects: notdef, inside, far, tittle (I-05, I-07, I-10); bbox-inside hits whose ink is
     clear of the base and not enclosed are reported separately as non-hard context_sweep_advisory (inside-clear)
   - stale hmtx.lsb on non-POJ upstream glyphs: advisory lsb_mismatches_other_*
+  - tone mark vs. neighbouring letter clearance on real syllable pairs (jī, Tī, chiū, īⁿ, o͘h): a mark whose ink
+    touches the letter beside it is a hard neighbor_collisions item; a mark closer than NEIGHBOR_TIGHT is advisory
   - neutral-tone double hyphen `--` & fi̍t/fi̊ ligature shield preservation (I-10)
   - hmtx.lsb == glyf.xMin, vmtx completeness, monospace cell width, original feature retention (I-09, I-11)
 """
 import argparse
 import json
+import math
 import re
 import sys
 import unicodedata as ud
@@ -60,6 +63,57 @@ PREFIX_L = [""] + list(POJ) + ["ch", "kh", "ng", "ph", "th", "chh", "si", "ti", 
 PREFIX_U = ["", "-"] + list(POJ.upper()) + list(POJ)
 TOP_MARKS = {0x300, 0x301, 0x302, 0x304, 0x306, 0x308, 0x30A, 0x30B, 0x30D}
 
+# Tone mark vs. neighbouring letter clearance (default features). Only pairs the orthographies really write:
+# the letter before a toned vowel/nasal is the end of an initial or a medial vowel (jī, tī, chiū, Tī, Iū),
+# the letter after it is a vowel, nasal or ⁿ (lâi, īⁿ); stop finals follow only tone 8 (o̍h, le̍k) and o͘ (o͘h).
+NEIGHBOR_TOUCH = 0.010  # x UPM: mark ink closer than this to the neighbouring letter = collision (hard)
+NEIGHBOR_TIGHT = 0.025  # x UPM: closer than this = advisory, review visually at reading size
+NEIGHBOR_CLEAR = 0.030  # x UPM: clearance build_poj.py kerns a touching / tight pair out to
+NEIGHBOR_KERN_MAX = 0.150  # x UPM: largest pair kern build_poj.py will add; beyond it the mark itself must change
+NB_CONS = "bghjklmnpst"  # last letter of a Taigi POJ / KPL / shared Pha̍k-fa-sṳ initial
+NB_PFS_CONS = "fvy"  # Pha̍k-fa-sṳ only: never beside tone 9 (U+0306 / U+030B) or the o͘ dot
+NB_MEDIALS = "iou"
+# Untoned pairs measured the same way, the dot of i standing in for the tone mark: the hook of f over i (Pha̍k-fa-sṳ fi)
+NB_PLAIN_PAIRS = [("f", "i")]
+
+
+def neighbor_contexts(tn: str, upper: bool):
+    """Letters that can really stand before / after one toned cluster (NFD) -> ([lefts], [rights]).
+    Lower-case clusters also get capital lefts (Tī, Jī, Iū); all-caps clusters get capital neighbours only."""
+    base, marks = tn[0].lower(), set(tn[1:])
+    if (base == "y" or ("\u0358" in marks and marks & {"\u030a", "\u030b"})
+            or (base == "o" and {"\u0324", "\u030a"} <= marks)):
+        return [], []  # y tones, ring / double acute + o͘ dot and ring + o̤ are stress clusters, not written syllables
+    cons = NB_CONS + ("" if marks & {"\u0306", "\u030b", "\u0358"} else NB_PFS_CONS)
+    if base in "mn":
+        lefts = [c for c in cons if c != base]  # hm̄, sn̂g, mn̂g
+        rights = ["g"] if base == "n" else (["h"] if "\u030d" in marks else [])  # n̄g, hm̍h
+    else:
+        lefts = list(cons) + [v for v in NB_MEDIALS if v != base]
+        if "\u0358" in marks:
+            rights = ["h", "\u207f"]  # o͘h, o͘ⁿ
+        else:
+            rights = [v for v in "aeiou" if v != base or base == "o"] + ["m", "n"]  # KPL óo keeps o
+            if not marks & {"\u030a", "\u030b"}:
+                rights.append("\u207f")  # ⁿ is POJ: never after the Pha̍k-fa-sṳ ring or the KPL double acute
+            if "\u030d" in marks:
+                rights += list("ptkh")
+    if upper:
+        return [c.upper() for c in lefts], [("\u1d3a" if c == "\u207f" else c.upper()) for c in rights]
+    return lefts + [c.upper() for c in lefts], rights
+
+def neighbor_set(text: str) -> str:
+    """Test set a tone-mark/neighbour pair belongs to: 'poj', 'special-poj', 'kpl' or 'pfs' (plates 07-10)."""
+    n = ud.normalize("NFD", text)
+    if "\u030a" in n or any(c in "fvyFVY" for c in n):
+        return "pfs"
+    if "\u030b" in n or "\u030c" in n:
+        return "kpl"
+    if "\u0324" in n or ("\u0358" in n and ("\u207f" in n or "\u1d3a" in n)):
+        return "special-poj"
+    return "poj"
+
+
 SKIP_FEATS = {
     "aalt", "frac", "numr", "dnom", "sups", "subs", "sinf", "ordn", "zero", "tnum", "pnum", "lnum", "onum",
     "ccmp", "locl", "rlig", "calt", "liga", "clig", "rclt", "kern", "mark", "mkmk", "dist", "abvm", "blwm",
@@ -90,6 +144,22 @@ def _collect_script_features(table):
                 if i < len(table.FeatureList.FeatureRecord):
                     tags.add(table.FeatureList.FeatureRecord[i].FeatureTag)
     return {t for t in tags if t.isascii()}
+
+
+def _latin_text_features(font: TTFont, tag: str):
+    """Feature tags HarfBuzz applies to Latin text by default: the default language system of `latn`, or of
+    `DFLT` when the table has no `latn` script."""
+    if tag not in font or not font[tag].table.ScriptList or not font[tag].table.FeatureList:
+        return set()
+    table = font[tag].table
+    scripts = {sr.ScriptTag: sr.Script for sr in table.ScriptList.ScriptRecord}
+    script = scripts.get("latn") or scripts.get("DFLT")
+    ls = script.DefaultLangSys if script else None
+    if ls is None:
+        return set()
+    recs = table.FeatureList.FeatureRecord
+    idx = list(ls.FeatureIndex or []) + ([ls.ReqFeatureIndex] if ls.ReqFeatureIndex != 0xFFFF else [])
+    return {recs[i].FeatureTag for i in idx if i < len(recs) and recs[i].FeatureTag.isascii()}
 
 
 def all_gsub_features(font: TTFont):
@@ -186,6 +256,307 @@ def _raster_cells(contours, cell):
     return cells
 
 
+def _row_spans(contours, rh):
+    """Non-zero-winding scanline fill -> {row: [(x0, x1), ...]} with exact x in font units, rows of height `rh`."""
+    rows = {}
+    if not contours:
+        return rows
+    ys = [p[1] for c in contours for p in c]
+    edges = [(c[i - 1], c[i]) for c in contours for i in range(len(c)) if c[i - 1][1] != c[i][1]]
+    for iy in range(int(math.floor(min(ys) / rh)), int(math.floor(max(ys) / rh)) + 1):
+        yc = (iy + 0.5) * rh
+        xs = []
+        for a, b in edges:
+            if a[1] <= yc < b[1]:
+                xs.append((a[0] + (yc - a[1]) * (b[0] - a[0]) / (b[1] - a[1]), 1))
+            elif b[1] <= yc < a[1]:
+                xs.append((a[0] + (yc - a[1]) * (b[0] - a[0]) / (b[1] - a[1]), -1))
+        xs.sort()
+        spans, wind, start = [], 0, 0.0
+        for x, d in xs:
+            if wind == 0:
+                start = x
+            wind += d
+            if wind == 0 and x > start:
+                if spans and start <= spans[-1][1]:
+                    spans[-1] = (spans[-1][0], max(spans[-1][1], x))
+                else:
+                    spans.append((start, x))
+        if spans:
+            rows[iy] = spans
+    return rows
+
+
+def _span_gap(a, b, rh, limit):
+    """Smallest distance (font units) between two row-span inks, capped at `limit`; 0 = touching or overlapping."""
+    best = limit
+    if not a or not b:
+        return best
+    reach = int(limit / rh) + 1
+    for r, aspans in a.items():
+        for r2 in range(r - reach, r + reach + 1):
+            bspans = b.get(r2)
+            if not bspans:
+                continue
+            dy = abs(r2 - r) * rh
+            if dy >= best:
+                continue
+            for a0, a1 in aspans:
+                for b0, b1 in bspans:
+                    dx = max(b0 - a1, a0 - b1, 0.0)
+                    d = math.hypot(dx, dy)
+                    if d < best:
+                        best = d
+                        if best <= 0:
+                            return 0.0
+    return best
+
+
+class NeighborScan:
+    """Tone mark vs. neighbouring letter clearance on one built font, default features (I-03, I-04, I-06, I-07).
+
+    audit_font() uses scan() for the neighbor_collisions gate; build_poj.py uses scan(detail=True) and
+    shift_needed() to derive the pair kerns that clear it. Both therefore measure the same ink the same way."""
+
+    def __init__(self, data: bytes, ft: TTFont):
+        self.order = ft.getGlyphOrder()
+        self.gs = ft.getGlyphSet()
+        self.gdef = {}
+        if "GDEF" in ft and ft["GDEF"].table.GlyphClassDef:
+            self.gdef = ft["GDEF"].table.GlyphClassDef.classDefs
+        self.hb_font = hb.Font(hb.Face(data))
+        self.upm = ft["head"].unitsPerEm
+        self.rh = self.upm / 400.0
+        self.touch, self.tight = NEIGHBOR_TOUCH * self.upm, NEIGHBOR_TIGHT * self.upm
+        self._rows, self._top, self._native, self._ext, self._joined = {}, {}, {}, {}, {}
+
+    def shape(self, text):
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        hb.shape(self.hb_font, buf, {})
+        out, x = [], 0
+        for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+            out.append((info.codepoint, info.cluster, x + pos.x_offset, pos.y_offset, pos.x_advance))
+            x += pos.x_advance
+        return out
+
+    def is_mark(self, gid, adv):
+        c = self.gdef.get(self.order[gid]) if gid < len(self.order) else None
+        return c == 3 or (c is None and adv == 0)
+
+    def ext(self, gid):
+        if gid not in self._ext:
+            e = self.hb_font.get_glyph_extents(gid)
+            self._ext[gid] = None if (e is None or e.width == 0) else (
+                e.x_bearing, e.y_bearing + e.height, e.x_bearing + e.width, e.y_bearing
+            )
+        return self._ext[gid]
+
+    def rows(self, gid):
+        if gid not in self._rows:
+            pen = _FlattenPen(self.gs)
+            try:
+                self.gs[self.order[gid]].draw(pen)
+            except Exception:
+                pass
+            self._rows[gid] = _row_spans(pen.contours, self.rh)
+        return self._rows[gid]
+
+    def placed(self, glyphs, min_y=None, min_x=None):
+        """Merge the ink of shaped glyphs at their positions; keep only ink above min_y / right of min_x if given."""
+        out = {}
+        for gid, _cl, x, y, _adv in glyphs:
+            dy = int(round(y / self.rh))
+            for iy, spans in self.rows(gid).items():
+                r = iy + dy
+                if min_y is not None and (r + 0.5) * self.rh < min_y:
+                    continue
+                for s0, s1 in spans:
+                    s0, s1 = s0 + x, s1 + x
+                    if min_x is not None:
+                        if s1 <= min_x:
+                            continue
+                        s0 = max(s0, min_x)
+                    out.setdefault(r, []).append((s0, s1))
+        return out
+
+    def bbox(self, glyphs):
+        """Union ink box (x0, y0, x1, y1) of shaped glyphs at their positions; None when they draw nothing."""
+        box = None
+        for gid, _cl, x, y, _adv in glyphs:
+            e = self.ext(gid)
+            if e is None:
+                continue
+            b = (min(e[0], e[2]) + x, min(e[1], e[3]) + y, max(e[0], e[2]) + x, max(e[1], e[3]) + y)
+            box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+        return box
+
+    def base_box(self, ch):
+        """(ink top, ink right) of the bare base letter, dotless for i/j; None when the font cannot draw it."""
+        if ch not in self._top:
+            box = None
+            for cand in ({"i": "\u0131", "j": "\u0237"}.get(ch, ch), ch):
+                g = self.shape(cand)
+                if g and g[0][0] != 0 and self.rows(g[0][0]):
+                    r = self.rows(g[0][0])
+                    box = ((max(r) + 1) * self.rh + g[0][3], max(s1 for sp in r.values() for _s0, s1 in sp) + g[0][2])
+                    break
+            self._top[ch] = box
+        return self._top[ch]
+
+    def mark_ink(self, tg, target_nfd, origin_x):
+        """Ink of the tone mark / o͘ dot inside the target cluster: the mark glyphs, plus whatever a precomposed
+        or ligature glyph draws above the top (for U+0358: right) of its bare base letter. For a plain i this
+        is its dot."""
+        box = self.base_box(target_nfd[0])
+        if box is None:
+            return None
+        top, right = box
+        slack = 0.015 * self.upm
+        marks = [x for x in tg if self.is_mark(x[0], x[4])]
+        bases = [x for x in tg if not self.is_mark(x[0], x[4])]
+        ink = self.placed(marks, min_y=0.5 * top)
+        for r, spans in self.placed(bases, min_y=top + slack).items():
+            ink.setdefault(r, []).extend(spans)
+        if "\u0358" in target_nfd:
+            for r, spans in self.placed(bases, min_y=0.5 * top, min_x=origin_x + right + slack).items():
+                ink.setdefault(r, []).extend(spans)
+        return ink
+
+    def _split(self, text, cut):
+        g = self.shape(text)
+        if not g or any(x[0] == 0 for x in g):
+            return None, None
+        first, second = [x for x in g if x[1] < cut], [x for x in g if x[1] >= cut]
+        return (first, second) if first and second else (None, None)
+
+    def native(self, neigh, side, nb_gids):
+        """True when this neighbour, drawn with the same glyph(s) `nb_gids` as in the pair being judged, already
+        touches the upper ink of a plain l or i beside it (script joins, swash capitals): the design overlaps
+        tall neighbours by itself, so a mark hit there is advisory. A contextual form that the toned pair does
+        not get (f.l before l, the fi ligature) proves nothing about the pair and is ignored."""
+        key = (neigh, side, nb_gids)
+        if key not in self._native:
+            hit = False
+            xh = self.base_box("i")
+            if xh is not None:
+                for ref in ("l", "i"):
+                    first, second = self._split(neigh + ref if side == "L" else ref + neigh, len(neigh) if side == "L" else len(ref))
+                    if first is None:
+                        continue
+                    ref_g, nb_g = (second, first) if side == "L" else (first, second)
+                    if tuple(x[0] for x in nb_g) != nb_gids:
+                        continue
+                    upper = self.placed(ref_g, min_y=xh[0] + 0.015 * self.upm)
+                    if upper and _span_gap(upper, self.placed(nb_g), self.rh, self.touch) < self.touch:
+                        hit = True
+                        break
+            self._native[key] = hit
+        return self._native[key]
+
+    def joined(self, neigh, base, side):
+        """True when the neighbour and the untoned base letter already touch at or below the x-height
+        (connected scripts, overlapping serifs): kerning that pair apart would open the join."""
+        key = (neigh, base, side)
+        if key not in self._joined:
+            first, second = self._split(neigh + base if side == "L" else base + neigh, len(neigh) if side == "L" else len(base))
+            xh = self.base_box("i") or self.base_box("x")
+            hit = False
+            if first and xh is not None:
+                low = lambda ink: {r: sp for r, sp in ink.items() if (r + 0.5) * self.rh <= xh[0]}
+                lim = 0.004 * self.upm
+                hit = _span_gap(low(self.placed(first)), low(self.placed(second)), self.rh, lim) < lim
+            self._joined[key] = hit
+        return self._joined[key]
+
+    def measure(self, text, c0, tlen, target_nfd, limit=None):
+        """Shape `text` whose characters [c0, c0+tlen) are the toned cluster -> None when the pair cannot be
+        told apart or is further apart than `limit`, else {gap, tg, ng, mark, nb}."""
+        limit = self.tight if limit is None else limit
+        g = self.shape(text)
+        if not g or any(x[0] == 0 for x in g):
+            return None
+        tg = [x for x in g if c0 <= x[1] < c0 + tlen]
+        ng = [x for x in g if not (c0 <= x[1] < c0 + tlen)]
+        if not tg or not ng:
+            return None  # ligated across the pair; nothing to tell apart
+        res = {"gap": limit, "tg": tg, "ng": ng, "mark": None, "nb": None}
+        tb, nbx = self.bbox(tg), self.bbox(ng)
+        if tb is None or nbx is None or max(nbx[0] - tb[2], tb[0] - nbx[2], nbx[1] - tb[3], tb[1] - nbx[3]) >= limit:
+            return res  # the two clusters' boxes are already further apart than the limit
+        mark = self.mark_ink(tg, target_nfd, min(x[2] for x in tg))
+        if not mark:
+            return res
+        nb = self.placed(ng)
+        res.update(gap=_span_gap(mark, nb, self.rh, limit), mark=mark, nb=nb)
+        return res
+
+    def pairs(self):
+        """Every written pair -> (text, side, neigh, target NFC, target NFD); side is where the neighbour stands."""
+        for targets, upper in ((LOWER_T, False), (UPPER_T, True)):
+            for t in targets:
+                tn = ud.normalize("NFD", t)
+                if not any(ord(c) in TOP_MARKS or c == "\u0358" for c in tn):
+                    continue
+                tc = ud.normalize("NFC", t)
+                lefts, rights = neighbor_contexts(tn, upper)
+                for n in lefts:
+                    yield n + tc, "L", n, tc, tn
+                for n in rights:
+                    yield tc + n, "R", n, tc, tn
+        for n, tc in NB_PLAIN_PAIRS:
+            yield n + tc, "L", n, tc, tc
+
+    def scan(self, detail=False):
+        """-> (pairs checked, {text: (gap, kind)}); kind is 'touch', 'tight' or 'native-overlap'.
+        With detail=True the values are dicts that also carry the shaped clusters and both inks."""
+        hits, checked = {}, 0
+        for text, side, neigh, tc, tn in self.pairs():
+            m = self.measure(text, len(neigh) if side == "L" else 0, len(tc), tn)
+            if m is None:
+                continue
+            checked += 1
+            d = m["gap"]
+            if d >= self.tight:
+                continue
+            if d < self.touch:
+                kind = "native-overlap" if self.native(neigh, side, tuple(x[0] for x in m["ng"])) else "touch"
+            else:
+                kind = "tight"
+            if detail:
+                m.update(gap=int(round(d)), kind=kind, side=side, neigh=neigh, target=tc, target_nfd=tn)
+                hits[text] = m
+            else:
+                hits[text] = (int(round(d)), kind)
+        return checked, hits
+
+    def shift_needed(self, hit, clear, cap):
+        """Smallest extra advance (font units, whole) between the two clusters that leaves `clear` units between
+        the mark and the neighbour; None when even `cap` is not enough."""
+        mark, nb = hit["mark"], hit["nb"]
+        sign = 1.0 if hit["side"] == "R" else -1.0  # the right-hand cluster moves right
+
+        def ok(dx):
+            moved = {r: [(a + sign * dx, b + sign * dx) for a, b in sp] for r, sp in nb.items()}
+            return _span_gap(mark, moved, self.rh, clear) >= clear
+
+        step = max(1.0, self.upm * 0.005)
+        dx = step
+        while dx <= cap and not ok(dx):
+            dx += step
+        if dx > cap:
+            return None
+        lo, hi = dx - step, dx
+        while hi - lo > 1.0:
+            mid = (lo + hi) / 2.0
+            if ok(mid):
+                hi = mid
+            else:
+                lo = mid
+        return int(math.ceil(hi))
+
+
 def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
     data = Path(path).read_bytes()
     ft = TTFont(str(path), lazy=True)
@@ -264,10 +635,10 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
 
     # 2. Normalization equivalence across NFC, NFD, dot-first, tone-first (I-09)
     norm_checks = [
-        "Hō͘-sòaⁿ", "im-sò͘", "chó͘-sian", "kō͘", "hăn-tó͘-luh",
+        "kō͘ hōaⁿ", "im-sò͘", "chó͘-sian", "kō͘", "hăn-tó͘-luh",
         "Ó͘", "Ō͘", "Ŏ͘", "O̍͘", "ó͘", "ò͘", "ô͘", "ō͘", "ŏ͘", "o̍͘",
-        "Mi̍h-kiāⁿ", "ji̍t", "ĭ", "Ĭ", "i̋", "I̋", "M̄-sī", "ḿ", "Ḿ",
-        "ǹ", "Ǹ", "chia̍h-pn̄g", "kó̤", "kŏ̤", "o̤̍", "Ŏ̤", "O̤̍", "ṳ̂iⁿ", "Ṳ̍",
+        "Khak-si̍t", "si̍t", "ĭ", "Ĭ", "i̋", "I̋", "M̄", "ḿ", "Ḿ",
+        "ǹ", "Ǹ", "iû-mn̂g", "n̄g", "kó̤", "kŏ̤", "o̤̍", "Ŏ̤", "O̤̍", "ṳ̂iⁿ", "Ṳ̍",
         "Pha̍k-fa-sṳ", "fů", "sṳ̊", "Ṳ̊", "sṳ̍t", "fi̍t", "fi̊", "ẙ", "y̍", "Y̊",
         "ṳ́", "ṳ̀", "ṳ̄", "ṳ̆", "Ṳ́", "Ṳ̀", "Ṳ̂", "Ṳ̄", "Ṳ̆",
     ]
@@ -309,7 +680,7 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
     h1 = shape("-")
     h1_gid = h1[0][0] if h1 else 0
     dh_seq = shape("--")
-    dh_word = shape("tńg--khì")
+    dh_word = shape("o̍h--o͘h")
     double_hyphen_ok = (
         h1_gid != 0
         and len(dh_seq) == 2
@@ -390,9 +761,10 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
         orig_gpos = all_gpos_features(orig_ft)
         cand_gsub = all_gsub_features(ft)
         cand_gpos = all_gpos_features(ft)
-        lost_features = sorted(
-            [f"GSUB:{t}" for t in (orig_gsub - cand_gsub)] + [f"GPOS:{t}" for t in (orig_gpos - cand_gpos)]
-        )
+        lost = {f"GSUB:{t}" for t in (orig_gsub - cand_gsub)} | {f"GPOS:{t}" for t in (orig_gpos - cand_gpos)}
+        for tag in ("GSUB", "GPOS"):  # still listed somewhere, but no longer reached by Latin text
+            lost |= {f"{tag}:{t}" for t in (_latin_text_features(orig_ft, tag) - _latin_text_features(ft, tag))}
+        lost_features = sorted(lost)
         orig_ft.close()
 
     # 6. Context x feature sweep (I-05, I-07, I-10)
@@ -509,6 +881,14 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
                                         flag(feat, text, t, "tittle")
                                         break
 
+    # 7. Tone mark vs. neighbouring letter clearance (I-03, I-04, I-06, I-07), default features
+    nb_scan = NeighborScan(data, ft)
+    nb_touch, nb_tight = nb_scan.touch, nb_scan.tight
+    neighbor_pairs, neighbor_hits = nb_scan.scan()
+
+    neighbor_collisions = sorted(([t, d] for t, (d, k) in neighbor_hits.items() if k == "touch"), key=lambda x: (x[1], x[0]))
+    neighbor_advisory = sorted(([t, d, k] for t, (d, k) in neighbor_hits.items() if k != "touch"), key=lambda x: (x[1], x[0]))
+
     ft.close()
     sweep_flags = [[f, txt, r] for (f, _, r), txt in sorted(flags.items())]
     sweep_advisory = [[f, txt, r] for (f, c, r), txt in sorted(advisory.items()) if (f, c, "inside") not in flags]
@@ -530,6 +910,11 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
         "lost_original_features": lost_features,
         "context_sweep_flags": sweep_flags,
         "context_sweep_advisory": sweep_advisory,
+        "neighbor_pairs_checked": neighbor_pairs,
+        "neighbor_touch_units": round(nb_touch, 1),
+        "neighbor_tight_units": round(nb_tight, 1),
+        "neighbor_collisions": neighbor_collisions,
+        "neighbor_advisory": neighbor_advisory,
     }
 
 
@@ -554,6 +939,7 @@ def main():
             or res["vmtx_missing_count"]
             or res["lost_original_features"]
             or res["context_sweep_flags"]
+            or res["neighbor_collisions"]
         )
         if has_issue:
             flagged += 1

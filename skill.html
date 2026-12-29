@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Auto-Refine Skill (Why &amp; How) — POJ Font Documentation</title>
-<meta name="description" content="Complete technical guide to the PehoejiSkills 3-stage closed-loop POJ font pipeline: Unicode &amp; shaping background, all 11 visual defect categories (I-01–I-11), 7 HarfBuzz audit plates, PojTofuTrap, and fresh-critic AI refinement.">
+<meta name="description" content="Complete technical guide to the PehoejiSkills 3-stage closed-loop POJ font pipeline: Unicode &amp; shaping background, all 11 visual defect categories (I-01–I-11), 10 HarfBuzz audit plates, PojTofuTrap, and fresh-critic AI refinement.">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <link rel="alternate" hreflang="zh-Hant-TW" href="zh-tw/skill.html">
 <style>
 .doc-main { min-width: 0; max-width: 100%; }
@@ -83,7 +84,7 @@ code.nowrap { white-space: nowrap; }
   <div class="topbar-inner">
     <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
     <a class="brand" href="./">
-      <span class="brand-mark poj">o͘</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span>PehoejiFont</span>
       <span class="brand-badge">Docs</span>
     </a>
@@ -170,12 +171,12 @@ code.nowrap { white-space: nowrap; }
           </tr>
           <tr>
             <th scope="row">Superscript Nasal <code>ⁿ</code> / <code>ᴺ</code> &amp; NFKC</th>
-            <td><code>U+207F</code> (<code>ⁿ</code>) and <code>U+1D3A</code> (<code>ᴺ</code>) have no case mapping, flatten under NFKC (<code>thiⁿ</code> → <code>thin</code>), and sit high above hyphens (<code>saⁿ-koan</code>).</td>
+            <td><code>U+207F</code> (<code>ⁿ</code>) and <code>U+1D3A</code> (<code>ᴺ</code>) have no case mapping, flatten under NFKC (<code>thiⁿ</code> → <code>thin</code>), and sit high above hyphens (<code>siaⁿ-im</code>).</td>
             <td>Generic upright <code>N.sups</code> stubs clash with italic/display parents, overhang tones (<code>īⁿ</code>, <code>i̋ⁿ</code>) collide, and unkerned hyphens leave awkward pockets.</td>
           </tr>
           <tr>
             <th scope="row">Neutral-Tone Double Hyphen (<code class="nowrap">--</code>)</th>
-            <td>Clitics in POJ and KPL write <code>tńg--khì-o͘h</code> and <code>o̍h--o͘h</code> with two ASCII hyphens (<code>U+002D U+002D</code>).</td>
+            <td>Clitics in POJ and KPL write <code>chhui--loeh</code> and <code>o̍h--o͘h</code> with two ASCII hyphens (<code>U+002D U+002D</code>).</td>
             <td>Discretionary <code>calt</code>/<code>liga</code> contextual rules collapse <code class="nowrap">--</code> into an en-dash (<code>–</code>), altering orthography semantics.</td>
           </tr>
           <tr>
@@ -189,7 +190,7 @@ code.nowrap { white-space: nowrap; }
 
     <h3 id="scope">Repertoire Scope (Mandatory vs. Supplementary)</h3>
     <ul>
-      <li><strong>Mandatory scope:</strong> Core POJ vowels (<code>a, e, i, o, u, o͘</code>), Hakka Pha̍k-fa-sṳ initials &amp; vowels (<code>f, v, y, ngi, ṳ/Ṳ</code>, Unicode <code>y</code>-tones <code>ŷ ỳ ý ȳ ẙ y̍</code>), syllabic nasals (<code>m, n, ng</code> + uppercase <code>M, N, Ng, NG</code>), tones 1–8 (<code>◌́ ◌̀ ◌̂ ◌̄ ◌̍</code> &amp; <code>◌̆</code> U-breve), Hailu Yang Qu combining ring above (<code>U+030A</code>, <code>◌̊</code>), superscript nasals (<code>ⁿ</code> <code>U+207F</code>, <code>ᴺ</code> <code>U+1D3A</code>), Coastal <code>o̤, O̤, ṳ, Ṳ</code> (<code>U+0324</code>), KPL Tone 9 double acute (<code>U+030B</code>), and all <strong>89</strong> mandatory Unicode 17.0 <code>cmap</code> entries (<code>10</code> combining marks, <code>6</code> special bases, <code>73</code> precomposed letters).</li>
+      <li><strong>Mandatory scope:</strong> Core POJ vowels (<code>a, e, i, o, u, o͘</code>), Hakka Pha̍k-fa-sṳ initials &amp; vowels (<code>f, v, y, ngi, ṳ/Ṳ</code>, Unicode <code>y</code>-tones <code>ŷ ỳ ý ȳ ẙ y̍</code>), syllabic nasals (<code>m, n, ng</code> + uppercase <code>M, N, Ng, NG</code>), tones 1–8 (<code>◌́ ◌̀ ◌̂ ◌̄ ◌̍</code> &amp; <code>◌̆</code> U-breve), Hailu tone 7 combining ring above (<code>U+030A</code>, <code>◌̊</code>), superscript nasals (<code>ⁿ</code> <code>U+207F</code>, <code>ᴺ</code> <code>U+1D3A</code>), Coastal <code>o̤, O̤, ṳ, Ṳ</code> (<code>U+0324</code>), KPL Tone 9 double acute (<code>U+030B</code>), and all <strong>89</strong> mandatory Unicode 17.0 <code>cmap</code> entries (<code>10</code> combining marks, <code>6</code> special bases, <code>73</code> precomposed letters).</li>
       <li><strong>Supplementary optional:</strong> Historical Tone 6 caron (<code>U+030C</code>: <code>ǎ ǐ ǔ ě ǒ</code>) — rendered in parentheses when supported and flagged purely as advisory when absent. PUA code points (<code>U+E400–E435</code>) and dingbat/arrow stylistic sets (<code>ss##</code>) remain out of scope.</li>
     </ul>
 
@@ -201,16 +202,16 @@ code.nowrap { white-space: nowrap; }
     <div class="table-wrapper" tabindex="0" role="region" aria-label="Hakka Pha̍k-fa-sṳ tone diacritic matrix across Sixian and Hailu">
       <table>
         <thead>
-          <tr><th scope="col">Tone Category</th><th scope="col">Sixian / Hailu Pitch</th><th scope="col">Diacritic &amp; Codepoint</th><th scope="col"><code>fu</code> Series</th><th scope="col"><code>sṳ</code> Series</th></tr>
+          <tr><th scope="col">Hakka Tone</th><th scope="col">Sixian / Hailu Pitch</th><th scope="col">Diacritic &amp; Codepoint</th><th scope="col"><code>fu</code> Series</th><th scope="col"><code>sṳ</code> Series</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Yin Ping (陰平)</th><td>Sixian 24 / Hailu 53</td><td>Circumflex <code>◌̂</code> (<code>U+0302</code>)</td><td><code>fû</code> (夫)</td><td><code>sṳ̂</code> (詩)</td></tr>
-          <tr><th scope="row">Yang Ping (陽平)</th><td>Sixian 11 / Hailu 55</td><td>Grave <code>◌̀</code> (<code>U+0300</code>)</td><td><code>fù</code> (扶)</td><td><code>sṳ̀</code> (時)</td></tr>
-          <tr><th scope="row">Shang (上聲)</th><td>Sixian 31 / Hailu 24</td><td>Acute <code>◌́</code> (<code>U+0301</code>)</td><td><code>fú</code> (府)</td><td><code>sṳ́</code> (史)</td></tr>
-          <tr><th scope="row">Yin Qu (陰去)</th><td>Sixian 55 / Hailu 11</td><td>Unmarked</td><td><code>fu</code> (富)</td><td><code>sṳ</code> (試)</td></tr>
-          <tr><th scope="row">Yang Qu (陽去)</th><td>Hailu <strong>33</strong> (mid level)</td><td><strong>Ring Above <code>◌̊</code> (<code>U+030A</code>)</strong> <em>(or <code>◌̄</code>)</em></td><td><strong><code>fů</code></strong> (護)</td><td><strong><code>sṳ̊</code></strong> (寺)</td></tr>
-          <tr><th scope="row">Yin Ru (陰入)</th><td>Sixian 2 / Hailu 5 (<code>-p -t -k</code>)</td><td>Unmarked</td><td><code>fuk</code> (福)</td><td><code>sṳt</code> (識)</td></tr>
-          <tr><th scope="row">Yang Ru (陽入)</th><td>Sixian 5 / Hailu 2 (<code>-p -t -k</code>)</td><td><strong>Vertical Line <code>◌̍</code> (<code>U+030D</code>)</strong></td><td><strong><code>fu̍k</code></strong> (服)</td><td><strong><code>sṳ̍t</code></strong> (食)</td></tr>
+          <tr><th scope="row">Tone 1</th><td>Sixian 24 / Hailu 53</td><td>Circumflex <code>◌̂</code> (<code>U+0302</code>)</td><td><code>fû</code> (夫)</td><td><code>sṳ̂</code> (詩)</td></tr>
+          <tr><th scope="row">Tone 2</th><td>Sixian 31 / Hailu 24</td><td>Acute <code>◌́</code> (<code>U+0301</code>)</td><td><code>fú</code> (府)</td><td><code>sṳ́</code> (史)</td></tr>
+          <tr><th scope="row">Tone 3</th><td>Sixian 55 / Hailu 11</td><td>Unmarked</td><td><code>fu</code> (富)</td><td><code>sṳ</code> (試)</td></tr>
+          <tr><th scope="row">Tone 4</th><td>Sixian 2 / Hailu 5 (<code>-p -t -k</code>)</td><td>Unmarked</td><td><code>fuk</code> (福)</td><td><code>sṳt</code> (識)</td></tr>
+          <tr><th scope="row">Tone 5</th><td>Sixian 11 / Hailu 55</td><td>Grave <code>◌̀</code> (<code>U+0300</code>)</td><td><code>fù</code> (扶)</td><td><code>sṳ̀</code> (時)</td></tr>
+          <tr><th scope="row">Tone 7</th><td>Hailu <strong>33</strong> (mid level)</td><td><strong>Ring Above <code>◌̊</code> (<code>U+030A</code>)</strong> <em>(or <code>◌̄</code>)</em></td><td><strong><code>fů</code></strong> (護)</td><td><strong><code>sṳ̊</code></strong> (寺)</td></tr>
+          <tr><th scope="row">Tone 8</th><td>Sixian 5 / Hailu 2 (<code>-p -t -k</code>)</td><td><strong>Vertical Line <code>◌̍</code> (<code>U+030D</code>)</strong></td><td><strong><code>fu̍k</code></strong> (服)</td><td><strong><code>sṳ̍t</code></strong> (食)</td></tr>
         </tbody>
       </table>
     </div>
@@ -269,7 +270,7 @@ code.nowrap { white-space: nowrap; }
         </div>
       </div>
       <h3 id="i-04">I-04 · Superscript Nasal ⁿ / ᴺ &amp; Spacing</h3>
-      <p>Uncompensated or unstyled <code>U+207F</code> (<code>ⁿ</code>) and <code>U+1D3A</code> (<code>ᴺ</code>) mismatch parent slant/stroke weight, collide with overhanging <code>íⁿ</code>/<code>îⁿ</code>/<code>īⁿ</code>/<code>i̋ⁿ</code>, or leave empty holes before hyphens in <code>saⁿ-koan</code> and <code>SAᴺ-KOAN</code>.</p>
+      <p>Uncompensated or unstyled <code>U+207F</code> (<code>ⁿ</code>) and <code>U+1D3A</code> (<code>ᴺ</code>) mismatch parent slant/stroke weight, collide with overhanging <code>íⁿ</code>/<code>îⁿ</code>/<code>īⁿ</code>/<code>i̋ⁿ</code>, or leave empty holes before hyphens in <code>siaⁿ-im</code> and <code>SIAᴺ-IM</code>.</p>
       <div class="ba-pair">
         <div class="ex bad">
           <div class="label"><span class="tag bad">Before / Defect</span>Before (Round 0): upright thin stub <code>ᴺ</code> &amp; unkerned <code>SAᴺ-KOAN</code> gap</div>
@@ -398,8 +399,8 @@ code.nowrap { white-space: nowrap; }
   <rect class="box box-stage" x="270" y="34" width="244" height="128" rx="10"/>
   <text class="hd" x="284" y="60">Stage 2 · Evidence &amp; Gates</text>
   <text class="mut" x="284" y="80">prepare.py + context_sweep.py</text>
-  <text class="sub" x="284" y="102">7 HarfBuzz PNG specimen plates</text>
-  <text class="sub" x="284" y="120">+ 8 deterministic gates</text>
+  <text class="sub" x="284" y="102">10 HarfBuzz PNG specimen plates</text>
+  <text class="sub" x="284" y="120">+ 9 deterministic gates</text>
   <text class="mut" x="284" y="142">SHA-256 lock · PojTofuTrap live</text>
 
   <line class="arr" x1="514" y1="98" x2="546" y2="98"/>
@@ -407,7 +408,7 @@ code.nowrap { white-space: nowrap; }
   <rect class="box box-gate" x="548" y="34" width="232" height="128" rx="10"/>
   <text class="hd" style="fill:var(--seal,#c4320a)" x="562" y="60">Fresh AI Critic Gate</text>
   <text class="mut" x="562" y="80">Independent critic (I-01..I-11)</text>
-  <text class="sub" x="562" y="102">Inspects all 7 PNG plates with</text>
+  <text class="sub" x="562" y="102">Inspects all 10 PNG plates with</text>
   <text class="sub" x="562" y="120">fresh context (no build bias)</text>
   <text class="mut" x="562" y="142">Outputs review.json + fixes</text>
 
@@ -435,7 +436,7 @@ code.nowrap { white-space: nowrap; }
       </div>
       <div class="stage-card">
         <h3>Stage 2 · Evidence &amp; 2-Part Report</h3>
-        <p><code>poj-font-design-guideline</code> + <code>poj-shaping-audit</code> + <code>poj-webfont-subsetting</code> run 8 deterministic checks, render 7 fallback-free HarfBuzz PNG plates (<code>prepare.py</code>), embed <code>PojTofuTrap</code> live testing, and compile the 2-part report (<code>report.py</code>).</p>
+        <p><code>poj-font-design-guideline</code> + <code>poj-shaping-audit</code> + <code>poj-webfont-subsetting</code> run 9 deterministic checks, render 10 fallback-free HarfBuzz PNG plates (<code>prepare.py</code>), embed <code>PojTofuTrap</code> live testing, and compile the 2-part report (<code>report.py</code>).</p>
       </div>
       <div class="stage-card critic">
         <h3>Stage 3 · Fresh-Critic Auto-Loop</h3>
@@ -471,30 +472,33 @@ code.nowrap { white-space: nowrap; }
 </svg>
     </div>
 
-    <h3 id="stage-2">Stage 2: 7 HarfBuzz Plates, <code>PojTofuTrap</code> &amp; 2-Part Report</h3>
-    <p>Each audit generates a self-contained two-part HTML report unlocked only when the <code>evidence.json</code> SHA-256 hash, all 7 PNG plate hashes, and all 8 deterministic hard gates align:</p>
-    <div class="table-wrapper" tabindex="0" role="region" aria-label="Seven HarfBuzz specimen plates in Part 1 of the audit report">
+    <h3 id="stage-2">Stage 2: 10 HarfBuzz Plates, <code>PojTofuTrap</code> &amp; 2-Part Report</h3>
+    <p>Each audit generates a self-contained two-part HTML report unlocked only when the <code>evidence.json</code> SHA-256 hash, all 10 PNG plate hashes, and all 9 deterministic hard gates align:</p>
+    <div class="table-wrapper" tabindex="0" role="region" aria-label="Ten HarfBuzz specimen plates in Part 1 of the audit report">
       <table>
         <thead>
           <tr><th scope="col">Plate</th><th scope="col">Purpose</th><th scope="col">Critical Checks Covered</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Plate 1 · <code>01-alphabet.png</code></th><td>All POJ &amp; Pha̍k-fa-sṳ consonants (<code>f v y ngi</code>), digraphs, vowels (<code>o͘ ṳ o̤ y</code>), nasals, ambiguity strip (<code>i ı j l 1</code>), and <code>fi fî fi̊ fi̍</code> + <code>å ů ṳ̊ ẙ</code>.</td><td><code>I-01</code>, <code>I-02</code>, <code>I-05</code>, original donor comparison with red <code>NOTDEF</code> row badges.</td></tr>
-          <tr><th scope="row">Plate 2 · <code>02-tone-variants.png</code></th><td>Every tone-bearing base (<code>a i u o͘ e o ṳ y m n ng o̤</code> lc &amp; UC) across Tones 1–8 + Hailu <code>U+030A</code> ring (<code>å e̊ i̊ o̊ ů ṳ̊ ẙ Y̊</code>) + KPL 9 (<code>i̋</code>).</td><td><code>I-03</code>, <code>I-05</code>, <code>I-06</code>, <code>I-07</code>, <code>I-08</code> height-band &amp; ring hollowness.</td></tr>
-          <tr><th scope="row">Plate 3 · <code>03-spotlight-ou-nasal.png</code></th><td>68pt zoom on <code>o͘/O͘</code> (all tones) and <code>n ⁿ piⁿ íⁿ îⁿ īⁿ i̍ⁿ i̋ⁿ N ᴺ SIᴺ SAᴺ-KOAN</code>, plus stop consonants &amp; monospace grid alignment.</td><td><code>I-03</code>, <code>I-04</code> (<code>o͘</code> bowl clearance, <code>ⁿ</code>/<code>ᴺ</code> weight &amp; slant, hyphen tuck), <code>I-11</code> mono grid.</td></tr>
-          <tr><th scope="row">Plate 4 · <code>04-combined-words.png</code></th><td>Attested ChhoeTaigi⁺ dictionary words across every vowel, <code>m</code>/<code>ng</code>, Coastal <code>o̤</code>/<code>ṳ</code>, and <code>ⁿ</code> compounds (<code>Hō͘-sòaⁿ</code>, <code>tiān-chṳ́-gia̍p</code>).</td><td><code>I-01</code>, <code>I-03</code>, <code>I-04</code>, <code>I-05</code>, <code>I-07</code>, <code>I-08</code> real word rhythm.</td></tr>
-          <tr><th scope="row">Plate 5 · <code>05-normalization.png</code></th><td>Four-way stacking parity across <code>NFC</code>, <code>NFD</code>, IME <code>dot-first</code> (<code>o + U+0358 + tone</code>), and <code>tone-first</code> (<code>ů/ú + U+0324</code> on <code>fů sṳ̊ Ṳ̊</code>).</td><td><code>I-09</code> mandatory <code>ccmp</code> &amp; <code>mark</code>/<code>mkmk</code> parity regardless of input sequence.</td></tr>
-          <tr><th scope="row">Plate 6 · <code>06-sentences.png</code></th><td>Connected POJ &amp; Pha̍k-fa-sṳ prose sentences (<code>tńg--khì-o͘h</code>, <code>fi̍t-lî</code>, <code>sṳ̍t-fan</code>), 16pt reading rows, and Taigi/Hakka Han-Lo text.</td><td><code>I-04</code>, <code>I-08</code>, <code>I-10</code>, <code>I-11</code> line height &amp; Han-Lo balance.</td></tr>
+          <tr><th scope="row">Plate 1 · <code>01-alphabet.png</code></th><td>All POJ consonants, digraphs, vowels (<code>o͘</code>), nasals (<code>m n ng ⁿ ᴺ</code>) and the ambiguity strip (<code>i ı j l 1</code>, <code>o o͘</code>, <code>n ⁿ</code>).</td><td><code>I-01</code>, <code>I-02</code>, <code>I-05</code>, original donor comparison with red <code>NOTDEF</code> row badges.</td></tr>
+          <tr><th scope="row">Plate 2 · <code>02-tone-variants.png</code></th><td>Every POJ tone-bearing base (<code>a i u o͘ e o m n ng</code>, lc &amp; UC) across Tones 1–9, plus a height band.</td><td><code>I-03</code>, <code>I-05</code>, <code>I-06</code>, <code>I-07</code>, <code>I-08</code> height band.</td></tr>
+          <tr><th scope="row">Plate 3 · <code>03-spotlight-ou-nasal.png</code></th><td>68pt zoom on <code>o͘/O͘</code> (all tones) and <code>n ⁿ piⁿ íⁿ îⁿ īⁿ i̍ⁿh N ᴺ SIᴺ SIAᴺ-IM</code>, plus stop consonants, tone marks beside neighbouring letters (<code>jī lī tī kī Jī Tī Kī Pî chiū lâi īⁿ</code>) &amp; monospace grid alignment.</td><td><code>I-03</code>, <code>I-04</code> (<code>o͘</code> bowl clearance, <code>ⁿ</code>/<code>ᴺ</code> weight &amp; slant, hyphen tuck), <code>I-06</code> (tone mark clear of the dot of <code>j</code>, the bar of <code>T</code>, ascenders), <code>I-11</code> mono grid.</td></tr>
+          <tr><th scope="row">Plate 4 · <code>04-combined-words.png</code></th><td>Attested ChhoeTaigi⁺ dictionary words across every POJ vowel, <code>m</code>/<code>ng</code>, and <code>ⁿ</code> compounds (<code>Khak-si̍t</code>, <code>nŏ͘-sín</code>).</td><td><code>I-01</code>, <code>I-03</code>, <code>I-04</code>, <code>I-05</code>, <code>I-07</code>, <code>I-08</code> real word rhythm.</td></tr>
+          <tr><th scope="row">Plate 5 · <code>05-normalization.png</code></th><td>Stacking parity across <code>NFC</code>, <code>NFD</code> and IME <code>dot-first</code> (<code>o + U+0358 + tone</code>) input.</td><td><code>I-09</code> mandatory <code>ccmp</code> &amp; <code>mark</code>/<code>mkmk</code> parity regardless of input sequence.</td></tr>
+          <tr><th scope="row">Plate 6 · <code>06-sentences.png</code></th><td>Connected POJ sentences (<code>o̍h--o͘h</code>), 16pt reading rows, and Taigi Han-Lo text.</td><td><code>I-04</code>, <code>I-08</code>, <code>I-10</code>, <code>I-11</code> line height &amp; Han-Lo balance.</td></tr>
           <tr><th scope="row">Plate 7 · <code>07-features.png</code></th><td>Every OpenType feature exposed by the font (<code>c2sc</code>, <code>smcp</code>, <code>salt</code>, <code>swsh</code>, <code>ss01–ss20</code>, <code>cv##</code>) shaped across POJ triggers.</td><td><code>I-05</code>, <code>I-07</code>, <code>I-10</code> catching alternate <code>i</code> dot leakage and small-cap Coastal/tone drops.</td></tr>
+          <tr><th scope="row">Plate 8 · <code>08-special-poj.png</code></th><td>Special POJ, differences only: coastal accent <code>o̤ ṳ</code> (<code>kó̤-tiám</code>, <code>lṳ́-sài</code>) and traditional format with <code>ⁿ</code> after <code>o͘</code> or <code>h</code> (<code>hò͘ⁿ-hiân</code>, <code>ho͘hⁿ</code>).</td><td><code>I-01</code>, <code>I-03</code>, <code>I-04</code>, <code>I-06</code>, <code>I-08</code>, <code>I-09</code>.</td></tr>
+          <tr><th scope="row">Plate 9 · <code>09-kpl.png</code></th><td>KPL, differences only: <code>ts tsh oo nn</code>, tone 9 double acute (<code>iő-káng</code>, <code>nőo-sín</code>) and the optional tone 6 caron.</td><td><code>I-01</code>, <code>I-05</code>, <code>I-06</code>, <code>I-07</code>, <code>I-09</code>.</td></tr>
+          <tr><th scope="row">Plate 10 · <code>10-pfs.png</code></th><td>Hakka Pha̍k-fa-sṳ, differences only: <code>f v y ngi</code>, ring above (<code>fů</code>, <code>sṳ̊</code>), all <code>ṳ</code> tones, the <code>fi̍t</code> / <code>fi̊</code> hazard, sentences and Hakka Han-Lo.</td><td><code>I-01</code>, <code>I-05</code>, <code>I-06</code>, <code>I-07</code>, <code>I-08</code>, <code>I-09</code> ring hollowness.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Beneath the 7 static HarfBuzz plates, Part 1 mounts a live editable specimen powered by <code>PojTofuTrap</code>—an in-memory TrueType font mapping <code>U+0021–036F</code>, <code>U+1D00–1EFF</code>, and <code>U+2010–209F</code> to unmistakable crossed tofu boxes placed immediately behind the audited webfont—plus interactive <code>letter-spacing</code> toggles (<code>0em</code>, <code>+0.06em</code>, <code>+0.14em</code>) to expose any dependency on optional ligatures or missing glyphs. Part 2 pairs the 8 automated verification gates (<code>context_sweep.py</code>) with the AI inspection cards and copyable repair prompts.</p>
+    <p>Beneath the 10 static HarfBuzz plates, Part 1 mounts a live editable specimen powered by <code>PojTofuTrap</code>—an in-memory TrueType font mapping <code>U+0021–036F</code>, <code>U+1D00–1EFF</code>, and <code>U+2010–209F</code> to unmistakable crossed tofu boxes placed immediately behind the audited webfont—plus interactive <code>letter-spacing</code> toggles (<code>0em</code>, <code>+0.06em</code>, <code>+0.14em</code>) to expose any dependency on optional ligatures or missing glyphs. Part 2 pairs the 8 automated verification gates (<code>context_sweep.py</code>) with the AI inspection cards and copyable repair prompts.</p>
 
     <h3 id="stage-3">Stage 3: Closed-Loop Case Study (<code>Alkatra</code> Round 0 → Pass)</h3>
     <p>Rather than trusting the builder's own assumptions, <code>loop_runner.py</code> enforces strict role separation: each round generates fresh evidence plates and launches a brand-new read-only visual critic subagent with zero memory of how the fix was coded.</p>
     <ol>
-      <li><strong>Round 0 (Discovery):</strong> Even when all 8 deterministic checks passed on <code>Alkatra</code>, the fresh critic visually spotted <code>I-04</code> defects missed in naive metrics: upstream's <code>N.sups</code> stub gave an upright, unslanted sans <code>ᴺ</code> next to Alkatra's slanted calligraphic <code>S I A K O N</code>, and wide sidebearings left pockets before hyphens in <code>SAᴺ-KOAN</code> and <code>saⁿ-koan</code>. (<code>loop_runner.py record</code> exited <code>2</code>.)</li>
+      <li><strong>Round 0 (Discovery):</strong> Even when all deterministic checks passed on <code>Alkatra</code>, the fresh critic visually spotted <code>I-04</code> defects missed in naive metrics: upstream's <code>N.sups</code> stub gave an upright, unslanted sans <code>ᴺ</code> next to Alkatra's slanted calligraphic <code>S I A K O N</code>, and wide sidebearings left pockets before hyphens in <code>SAᴺ-KOAN</code> and <code>saⁿ-koan</code>. (<code>loop_runner.py record</code> exited <code>2</code>.)</li>
       <li><strong>Rounds 1–3 (Targeted Precision Iteration):</strong> Early fixes rebuilt <code>ᴺ</code> from native <code>N</code> and added <code>-88u</code> / <code>-160u</code> hyphen kerns, while fresh critics caught contour chamfering on tips, slightly squat cap aspect ratio, and tight <code>i̋ⁿ</code> clearance (<code>i_uni030B</code> overhangs <code>+67u</code> past advance width).</li>
       <li><strong>Final Convergence &amp; WOFF2 Parity:</strong> Measuring exact <code>BoundsPen</code> coordinates yielded <code>uni1D3A</code> scaled <code>(0.55, 0.48)</code> with <code>+0.045</code> shear and <code>+8.5u</code> stem compensation, <code>+145u</code> PairPos clearance on <code>i̋ⁿ</code> (<code>90u+</code> open daylight), and <code>-195u</code> <code>IgnoreMarks</code> hyphen tucks under both <code>ⁿ</code> and <code>ᴺ</code>. <code>sync_woff2.py</code> stages a deterministic encode, verifies semantic <code>glyf</code> + OpenType table parity, all 89 mandatory codepoints, and HarfBuzz shaping parity with <code>0</code> <code>.notdef</code>, and atomically mirrors to distribution targets.</li>
     </ol>

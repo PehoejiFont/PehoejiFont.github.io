@@ -879,6 +879,16 @@ a:hover {
   line-height: 1;
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18), 0 1px 3px rgba(194, 59, 34, 0.25);
 }
+/* Logo: "o̍͘h" set in Bricolage Grotesque POJ, outlined to img/logo-mark.svg
+   and cut out of the seal chip, so it follows the light/dark --seal colour. */
+.brand-mark:empty::before {
+  content: "";
+  width: 82%;
+  height: 82%;
+  background: #ffffff;
+  -webkit-mask: url("img/logo-mark.svg") center / contain no-repeat;
+  mask: url("img/logo-mark.svg") center / contain no-repeat;
+}
 .brand-badge {
   font-size: 11px;
   font-weight: 700;

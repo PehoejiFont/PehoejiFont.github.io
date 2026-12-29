@@ -27,13 +27,13 @@ EXACT_KEY_TABLES = ("cmap", "CFF ", "hmtx", "GSUB", "GPOS", "GDEF", "COLR", "CPA
 PRESENCE_TABLES = ("CFF2", "fvar", "gvar", "SVG ", "vmtx", "vhea")
 
 POJ_VERIFY_STRINGS = [
-    "Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!",
+    "Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!",
     "O͘ Ó͘ Ò͘ Ô͘ Ō͘ Ŏ͘ Ő͘ O̊͘ O̍͘  o͘ ó͘ ò͘ ô͘ ō͘ ŏ͘ ő͘ o̊͘ o̍͘",
     "a̍ e̍ i̍ o̍ u̍ m̍ n̍ y̍  A̍ E̍ I̍ O̍ U̍ M̍ N̍ Y̍  ĭ Ĭ i̋ I̋ ⁿ ᴺ ı ȷ",
     "kŏ̤ Ŏ̤ O̤̍ ṳ̂iⁿ Ṳ̍  Pha̍k-fa-sṳ fû fù fú fu fů fuk fu̍k sṳ̂ sṳ̀ sṳ́ sṳ sṳ̊ sṳt sṳ̍t fi̍t fi̊ ŷ ỳ ý ȳ ẙ y̍",
     "á à â ā ă å Á À Â Ā Ă Å é è ê ē ĕ É È Ê Ē Ĕ í ì î ī Í Ì Î Ī ó ò ô ō ŏ ő Ó Ò Ô Ō Ŏ Ő ú ù û ū ŭ ů ű Ú Ù Û Ū Ŭ Ů Ű Ý Ỳ Ŷ Ȳ ḿ Ḿ ń Ń ǹ Ǹ",
     # Explicit NFD, IME dot-first, and tone-first shaping sequences
-    ud.normalize("NFD", "Hō͘-sòaⁿ Mi̍h-kiāⁿ sṳ̊ sṳ̍t fi̍t fi̊"),
+    ud.normalize("NFD", "kō͘ hōaⁿ Khak-si̍t sṳ̊ sṳ̍t fi̍t fi̊"),
     "o\u0358\u0301 O\u0358\u0304 u\u030a\u0324 \u016f\u0324 o\u030d\u0324",
 ]
 

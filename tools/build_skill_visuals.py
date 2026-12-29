@@ -306,8 +306,8 @@ def build_architecture_svg() -> str:
   <rect class="box box-stage" x="270" y="34" width="244" height="128" rx="10"/>
   <text class="hd" x="284" y="60">Stage 2 · Evidence &amp; Gates</text>
   <text class="mut" x="284" y="80">prepare.py + context_sweep.py</text>
-  <text class="sub" x="284" y="102">7 HarfBuzz PNG specimen plates</text>
-  <text class="sub" x="284" y="120">+ 8 deterministic gates</text>
+  <text class="sub" x="284" y="102">10 HarfBuzz PNG specimen plates</text>
+  <text class="sub" x="284" y="120">+ 9 deterministic gates</text>
   <text class="mut" x="284" y="142">SHA-256 lock · PojTofuTrap live</text>
 
   <line class="arr" x1="514" y1="98" x2="546" y2="98"/>
@@ -315,7 +315,7 @@ def build_architecture_svg() -> str:
   <rect class="box box-gate" x="548" y="34" width="232" height="128" rx="10"/>
   <text class="hd" style="fill:var(--seal,#c4320a)" x="562" y="60">Fresh AI Critic Gate</text>
   <text class="mut" x="562" y="80">Independent critic (I-01..I-11)</text>
-  <text class="sub" x="562" y="102">Inspects all 7 PNG plates with</text>
+  <text class="sub" x="562" y="102">Inspects all 10 PNG plates with</text>
   <text class="sub" x="562" y="120">fresh context (no build bias)</text>
   <text class="mut" x="562" y="142">Outputs review.json + fixes</text>
 

@@ -19,7 +19,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 TEMPLATE = TOOLS_DIR.parent / "templates/report.html"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
-from demo import demo_sections
+from demo import demo_sections, neighbor_reference_rows
 
 LABELS = {"pass": "All Pass", "issue": "Issues Found", "inconclusive": "Inconclusive"}
 ISSUE_IDS = [f"I-{i:02d}" for i in range(1, 12)]
@@ -56,6 +56,25 @@ def validate_sweep_gate_flags(sweep_flags: list, checks: dict) -> None:
                 )
 
 
+NEIGHBOR_ISSUES = ("I-03", "I-04", "I-06", "I-07")
+
+
+def _units(gates: dict, key: str) -> str:
+    """Neighbour threshold in font units, without a trailing .0."""
+    val = gates.get(key)
+    return "?" if val is None else f"{val:g}"
+
+
+def validate_neighbor_gate(gates: dict, checks: dict) -> None:
+    """A tone mark touching the letter beside it must surface as an 'issue' in a placement category."""
+    nb = gates.get("neighbor_collisions") or []
+    if nb and not any(checks[gid]["status"] == "issue" for gid in NEIGHBOR_ISSUES):
+        raise ValueError(
+            f"Tone mark touches a neighbouring letter ({', '.join(t for t, _d in nb[:5])}), "
+            f"so one of {list(NEIGHBOR_ISSUES)} must be marked 'issue'"
+        )
+
+
 def apply_scope(gates: dict, scope: dict) -> dict:
     """Move out-of-scope gate items into gates['scope_exclusions'] and recompute hard failures.
 
@@ -67,7 +86,10 @@ def apply_scope(gates: dict, scope: dict) -> dict:
                                  contains any of these characters are excluded
       visual_false_positives     [{"feature": "ss02", "text": "E̍h", "reason": "...", "evidence": "img.png"}]
                                  individually verified bbox-heuristic flags ("text" may be omitted
-                                 to cover every flag of that feature; "reason" is required)
+                                 to cover every flag of that feature; "reason" is required).
+                                 Use feature "neighbor" with the pair as text (e.g. "Tī") for a verified
+                                 neighbor_collisions item.
+    out_of_scope_chars also drops neighbor_collisions / neighbor_advisory pairs that contain them.
     Existing gates['scope_exclusions'] (e.g. written by an earlier scope script) are kept and merged."""
     import unicodedata as ud
     from prepare import compute_hard_failures
@@ -101,6 +123,20 @@ def apply_scope(gates: dict, scope: dict) -> dict:
         else:
             kept.append(flag)
     gates["context_sweep_flags"] = kept
+    nb_kept, nb_oos = [], []
+    for item in gates.get("neighbor_collisions") or []:
+        hit = next((fp for fp in fps if fp.get("feature") == "neighbor" and fp.get("text", item[0]) == item[0]), None)
+        if hit:
+            moved_fp.append({"flag": ["neighbor", item[0], "touch"], "reason": hit["reason"], "evidence": hit.get("evidence", "")})
+        elif oos_text(item[0]):
+            nb_oos.append(item)
+        else:
+            nb_kept.append(item)
+    if "neighbor_collisions" in gates:
+        gates["neighbor_collisions"] = nb_kept
+        gates["neighbor_advisory"] = [a for a in gates.get("neighbor_advisory") or [] if not oos_text(a[0])]
+    if nb_oos:
+        ex.setdefault("neighbor_collisions", []).extend(nb_oos)
     if moved_oos:
         ex.setdefault("context_sweep_flags", []).extend(moved_oos)
     if moved_fp:
@@ -128,6 +164,8 @@ def scope_note(gates: dict) -> str:
         parts.append(f"{len(ex['context_sweep_flags'])} out-of-scope context flag(s) excluded")
     if ex.get("visual_false_positives"):
         parts.append(f"{len(ex['visual_false_positives'])} visually verified false-positive flag(s) excluded")
+    if ex.get("neighbor_collisions"):
+        parts.append(f"{len(ex['neighbor_collisions'])} out-of-scope tone-mark/neighbour pair(s) excluded")
     for key, label in (("normalization_failures", "normalization"), ("monospace_mismatches", "monospace")):
         if ex.get(key):
             parts.append(f"{len(ex[key])} out-of-scope {label} item(s) excluded")
@@ -162,8 +200,9 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
     rows = [
         ("Mandatory cmap (I-01)", "Pass" if not gates["missing_codepoints"] else f"Fail ({len(gates['missing_codepoints'])} missing)", not gates["missing_codepoints"], ", ".join(gates["missing_codepoints"][:10]) or ("All in-scope POJ codepoints mapped (" + str(len(gates["scope_exclusions"]["missing_codepoints"])) + " out-of-scope excluded: " + ", ".join(gates["scope_exclusions"]["missing_codepoints"][:10]) + ")." if (gates.get("scope_exclusions") or {}).get("missing_codepoints") else "All mandatory POJ/Coastal/KPL/Pha̍k-fa-sṳ codepoints mapped.")),
         ("NFC / NFD / dot-first / tone-first parity (I-09)", "Pass" if not norm_fail else f"Fail ({len(norm_fail)})", not norm_fail, norm_detail),
-        ("Neutral-tone double hyphen (--) preservation (I-10)", "Pass" if gates["double_hyphen_preserved"] else "Fail", bool(gates["double_hyphen_preserved"]), "Two separate hyphen glyphs preserved in tńg--khì." if gates["double_hyphen_preserved"] else "Double hyphen (--) collapsed into a single glyph."),
+        ("Neutral-tone double hyphen (--) preservation (I-10)", "Pass" if gates["double_hyphen_preserved"] else "Fail", bool(gates["double_hyphen_preserved"]), "Two separate hyphen glyphs preserved in o̍h--o͘h." if gates["double_hyphen_preserved"] else "Double hyphen (--) collapsed into a single glyph."),
         ("Context × feature sweep (I-01/I-03/I-05–I-10)", "Pass" if not gates["context_sweep_flags"] else f"Flagged ({len(gates['context_sweep_flags'])})", not gates["context_sweep_flags"], f"{len(gates['features'])} exposed features checked." if not gates["context_sweep_flags"] else "; ".join(f"{f}:{r}({t})" for f, t, r in gates["context_sweep_flags"][:5])),
+        neighbor_gate_row(gates),
         ("Composite hmtx.lsb == xMin (I-09)", ("N/A" if not is_glyf else ("Pass" if not gates["lsb_mismatches"] else f"Fail ({len(gates['lsb_mismatches'])})")), not gates["lsb_mismatches"], "Non-glyf (CFF) font (N/A)." if not is_glyf else ("All POJ glyphs aligned to actual bounds." if not gates["lsb_mismatches"] else str(gates["lsb_mismatches"][:4]))),
         ("Original latn features kept (I-10)", ("N/A" if not has_orig else ("Pass" if not gates["lost_original_features"] else "Fail")), not gates["lost_original_features"], "No --original reference provided (N/A)." if not has_orig else ("All original GSUB/GPOS features intact." if not gates["lost_original_features"] else ", ".join(gates["lost_original_features"]))),
         ("Monospace cell width (I-11)", "Pass" if not gates["monospace_mismatches"] else "Fail", not gates["monospace_mismatches"], (f"Fixed {gates['monospace_cell']} units." if gates["monospace_cell"] else "Proportional font (N/A).") if not gates["monospace_mismatches"] else str(gates["monospace_mismatches"])),
@@ -171,8 +210,17 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
     ]
     adv = gates.get("context_sweep_advisory") or []
     lsb_other = gates.get("lsb_mismatches_other_count") or 0
-    if adv or lsb_other:
+    nb_adv = gates.get("neighbor_advisory") or []
+    if adv or lsb_other or nb_adv:
         bits = []
+        nb_tight = [a for a in nb_adv if a[2] == "tight"]
+        nb_native = [a for a in nb_adv if a[2] != "tight"]
+        if nb_tight:
+            bits.append(f"{len(nb_tight)} tone mark(s) within {_units(gates, 'neighbor_tight_units')}u of the letter beside them: "
+                        + "; ".join(f"{t} {d}u" for t, d, _k in nb_tight[:6]) + " — review at reading size")
+        if nb_native:
+            bits.append(f"{len(nb_native)} tone mark(s) touching a neighbour that already overlaps a plain l or i "
+                        "(script join or swash): " + "; ".join(t for t, _d, _k in nb_native[:6]) + " — review visually")
         if adv:
             bits.append(f"{len(adv)} inside-clear context flag(s) (bbox overlap, ink clear): "
                         + "; ".join(f"{f}:{t}" for f, t, _r in adv[:6]) + " — review visually")
@@ -193,6 +241,70 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
         '<table><thead><tr><th>Check</th><th>Gate Status</th><th>Detail</th></tr></thead>'
         f'<tbody>{"".join(trs)}</tbody></table></div>'
     )
+
+
+def neighbor_gate_row(gates: dict) -> tuple:
+    """Gate-table row for the tone mark vs. neighbouring letter clearance."""
+    label = "Tone mark vs. neighbouring letters (I-03/I-04/I-06/I-07)"
+    if "neighbor_collisions" not in gates:
+        return (label, "N/A", True, "Not measured: this evidence predates the neighbour-clearance gate; run prepare.py again.")
+    nb = gates["neighbor_collisions"]
+    touch = _units(gates, "neighbor_touch_units")
+    if nb:
+        return (label, f"Fail ({len(nb)})", False,
+                f"Mark ink closer than {touch}u to the letter beside it: " + "; ".join(f"{t} {d}u" for t, d in nb[:8])
+                + (" …" if len(nb) > 8 else ""))
+    return (label, "Pass", True,
+            f"{gates.get('neighbor_pairs_checked', 0)} written syllable pairs checked (jī, Tī, chiū, īⁿ, o͘h …): "
+            f"no tone mark within {touch}u of the letter beside it.")
+
+
+def neighbor_section(gates: dict, spec_rows: list) -> tuple[str, str]:
+    """Live 'tone mark vs. neighbouring letter' block for Part 2A -> (html, text the specimen font must cover)."""
+    if "neighbor_collisions" not in gates:
+        return "", ""
+    import unicodedata as ud
+
+    def bare(txt):
+        return "".join(c for c in ud.normalize("NFD", txt) if not ud.combining(c))
+
+    cards, pool = [], []
+    items = [(t, d, "touch") for t, d in gates["neighbor_collisions"][:24]]
+    items += [tuple(a) for a in (gates.get("neighbor_advisory") or [])[:12]]
+    kinds = {"touch": ("issue", "Touching"), "tight": ("inconclusive", "Tight"), "native-overlap": ("inconclusive", "Native overlap")}
+    for text, gap, kind in items:
+        cls, word = kinds.get(kind, ("inconclusive", kind))
+        pool.append(text + bare(text))
+        ref = "" if bare(text) == text else f'<span class="pair-ref">{escape(bare(text))}</span>'  # fi has no other form
+        cards.append(
+            f'<div class="pair-card {cls}"><p class="specimen pair-glyphs" lang="nan-Latn">{escape(text)}{ref}</p>'
+            f'<span class="badge {cls}">{word} · {gap}u</span></div>'
+        )
+    strips = []
+    for row in spec_rows:
+        pool.append(row["text"])
+        strips.append(f'<h4>{escape(row["label"])}</h4><p class="specimen pair-strip" lang="nan-Latn">{escape(row["text"])}</p>')
+    touch, tight = _units(gates, "neighbor_touch_units"), _units(gates, "neighbor_tight_units")
+    n_hard = len(gates["neighbor_collisions"])
+    n_soft = len(gates.get("neighbor_advisory") or [])
+    if cards:
+        lead = (f"{n_hard} touching and {n_soft} advisory pair(s) out of {gates.get('neighbor_pairs_checked', 0)} checked. "
+                "Each card sets the pair in the audited font beside its untoned form (grey).")
+    else:
+        lead = (f"{gates.get('neighbor_pairs_checked', 0)} written syllable pairs checked; no tone mark comes within "
+                f"{tight}u of the letter beside it.")
+    html = (
+        '<div id="neighbor-clearance"><h3>2A · Tone Mark vs. Neighbouring Letters</h3>'
+        f'<p class="muted">A tone mark must not touch or crowd the letter beside it: the dot of <code>j</code> under the macron '
+        f'in <code>jī</code>, the bar of <code>T</code> in <code>Tī</code>, the dot of <code>i</code> in <code>chiū</code> and '
+        f'<code>lâi</code>, <code>ⁿ</code> in <code>īⁿ</code>, the hook of <code>f</code> in <code>fì</code> and plain <code>fi</code>. Ink closer than {touch}u (1% of the em) fails the gate; closer than {tight}u (2.5%) is '
+        f'listed for review at reading size. <code>build_poj.py</code> kerns such pairs apart automatically '
+        f'(<code>--neighbor-kerns-only</code> on a built font). {lead}</p>'
+        + (f'<div class="pair-grid">{"".join(cards)}</div>' if cards else "")
+        + f'<details{"" if cards else " open"}><summary>Reference pairs in the audited font</summary>{"".join(strips)}</details>'
+        '</div>'
+    )
+    return html, "\n".join(pool)
 
 
 def render_loop_history(rounds_data: list | None, base_dir: Path | None = None) -> tuple[str, str]:
@@ -284,6 +396,7 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
         if failed and checks[issue_id]["status"] != "issue":
             raise ValueError(f"Hard deterministic gate '{key}' failed, so {issue_id} must be marked 'issue'")
     validate_sweep_gate_flags(gates.get("context_sweep_flags", []), checks)
+    validate_neighbor_gate(gates, checks)
 
     for idx, f in enumerate(findings_list, 1):
         if not isinstance(f, dict):
@@ -328,7 +441,7 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
         if hashlib.sha256(data).hexdigest() != meta["image_hashes"][name]:
             raise ValueError(f"Specimen plate modified since preparation: {name}")
         w, h = meta.get("image_dimensions", {}).get(name, [1000, 300])
-        caption = escape(name[:-4].replace("-", " ").title())
+        caption = escape(meta.get("image_titles", {}).get(name) or name[:-4].replace("-", " ").title())
         rows = meta["rows"][name]
         listing = "".join("<li><code>" + escape(r) + "</code></li>" for r in rows)
         plates.append(
@@ -383,7 +496,8 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
     if hashlib.sha256(candidate.read_bytes()).hexdigest() != meta["sha256"]:
         raise ValueError("Specimen font SHA-256 differs from reviewed font")
 
-    demo_html, demo_uri, tofu_uri = demo_sections(candidate)
+    nb_html, nb_text = neighbor_section(gates, neighbor_reference_rows())
+    demo_html, demo_uri, tofu_uri = demo_sections(candidate, extra_text=nb_text)
     if rounds_path is not None:
         if not rounds_path.is_file():
             raise FileNotFoundError(f"Specified --rounds file does not exist: {rounds_path}")
@@ -416,6 +530,7 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
         "demo_font": demo_uri,
         "tofu_font": tofu_uri,
         "deterministic_table": build_deterministic_table(gates, meta=meta),
+        "neighbor_section": nb_html,
         "checks": "".join(cards),
         "findings": f'<div id="findings"><h3>2C. Actionable Findings &amp; Repair Prompts</h3><div class="grid">{"".join(findings_html)}</div></div>' if findings_html else "",
         "combined": f'<div id="combined-prompt"><h3>Combined Repair Prompt</h3>{prompt_block("all", chr(10).join(prompts))}</div>' if prompts else "",

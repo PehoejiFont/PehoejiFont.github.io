@@ -59,7 +59,7 @@
 
   // ── 2. Site-wide search index (EN & zh-TW) ────────────────────────────────
   var SEARCH_INDEX_EN = [
-    { page: './', section: 'Home', title: 'PehoejiFont — Fonts that can write Taigi', desc: 'Plain-language introduction: a short history of Pe̍h-ōe-jī in Taiwan since 1865, why its letters break in fonts, and how we fix open-source fonts and send the changes upstream.', tags: 'start home history taiwan 1865 1885 barclay maxwell campbell chhòa pôe-hóe cultural association tâi-oân-hú-siâⁿ kàu-hōe-pò church news taiwan missionary society chen mu-chen unicode 4.1 poj o͘ hō͘ chia̍h thiⁿ n̂g progress 87 1393' },
+    { page: './', section: 'Home', title: 'PehoejiFont — Fonts that can write Taigi', desc: 'Plain-language introduction: a short history of Pe̍h-ōe-jī in Taiwan since 1865, why its letters break in fonts, and how we fix open-source fonts and send the changes upstream.', tags: 'start home history taiwan 1865 1885 barclay maxwell campbell chhòa pôe-hóe cultural association tâi-oân-hú-siâⁿ kàu-hōe-pò church news taiwan missionary society chen mu-chen unicode 4.1 poj o͘ o̍͘h hō͘ chia̍h thiⁿ n̂g progress 87 1393' },
     { page: 'maintainers.html', section: 'Start here', title: 'For font maintainers: about our pull request', desc: 'What a PehoejiFont pull request adds to your font (U+0358, U+030D, U+207F, U+1D3A, 32–41 glyphs, ccmp/mark/mkmk), what it leaves alone, how it was tested, licensing, and source-file options.', tags: 'maintainer pull request pr upstream review license ofl apache sources glyphs ufo designspace ccmp mark mkmk gdef unchanged test harfbuzz' },
     { page: 'letters.html', section: 'Core Concepts', title: 'Unicode & Encoding for POJ', desc: 'How computers store POJ letters as base + combining marks, precomposed Unicode 17.0 matrix, ccc ordering, shaping engines.', tags: 'u+0358 u+030d u+207f u+1d3a unicode nfc nfd combining marks' },
     { page: 'letters.html#precomposed', section: 'Unicode & Encoding', title: 'Precomposed Unicode 17.0 Matrix & Stability Policy', desc: 'Which POJ combinations exist precomposed, why Unicode will never add precomposed o͘ (2001/2005 policies).', tags: 'precomposed unicodedata ḿ ǹ stability policy 2005' },
@@ -89,7 +89,7 @@
   ];
 
   var SEARCH_INDEX_ZH = [
-    { page: './', section: '首頁', title: 'PehoejiFont — 會寫台語的字型', desc: '給一般讀者的介紹：白話字自 1865 年傳入台灣至今的簡史、字母為什麼會在字型中破掉，以及我們如何修好開源字型並送回上游。', tags: '首頁 歷史 台灣 1865 1885 馬雅各 巴克禮 甘為霖 聚珍堂 蔡培火 台灣文化協會 霧峰一新會 台灣宣道社 陳慕真 台灣府城教會報 台灣教會公報 unicode 4.1 白話字 poj o͘ hō͘ chia̍h thiⁿ n̂g 進度 87 1393' },
+    { page: './', section: '首頁', title: 'PehoejiFont — 會寫台語的字型', desc: '給一般讀者的介紹：白話字自 1865 年傳入台灣至今的簡史、字母為什麼會在字型中破掉，以及我們如何修好開源字型並送回上游。', tags: '首頁 歷史 台灣 1865 1885 馬雅各 巴克禮 甘為霖 聚珍堂 蔡培火 台灣文化協會 霧峰一新會 台灣宣道社 陳慕真 台灣府城教會報 台灣教會公報 unicode 4.1 白話字 poj o͘ o̍͘h hō͘ chia̍h thiⁿ n̂g 進度 87 1393' },
     { page: 'maintainers.html', section: '從這裡開始', title: '給字型維護者：關於我們的 pull request', desc: 'PehoejiFont 的 pull request 為你的字型新增什麼（U+0358、U+030D、U+207F、U+1D3A、32–41 個字符、ccmp/mark/mkmk）、不動什麼、如何測試、授權與原始檔選項。', tags: '維護者 pull request pr 上游 審查 授權 ofl apache 原始檔 字符 ufo designspace ccmp mark mkmk gdef 測試 harfbuzz' },
     { page: 'letters.html', section: '核心原理', title: 'Unicode 編碼與字元結構（POJ）', desc: '電腦如何以基礎字母＋組合附加符號儲存白話字、Unicode 17.0 預組字表、ccc 排序與整形引擎流程。', tags: 'u+0358 u+030d u+207f u+1d3a unicode nfc nfd 組合附加符號' },
     { page: 'letters.html#precomposed', section: 'Unicode 與編碼', title: 'Unicode 17.0 預組字元矩陣與穩定性政策', desc: 'POJ 哪些調號字母有預組字元，以及為何 Unicode 永遠不會新增預組 o͘（2001/2005 政策）。', tags: '預組字元 unicodedata ḿ ǹ 穩定性政策 2005' },

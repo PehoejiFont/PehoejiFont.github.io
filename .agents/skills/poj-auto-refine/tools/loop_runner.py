@@ -183,7 +183,7 @@ def cmd_init(args):
         "plates": [str(p) for p in imgs],
         "deterministic_hard_failures": ev["deterministic_gates"]["hard_failures"],
         "next_action": (
-            "Dispatch a fresh read-only visual critic subagent with absolute paths to all 7 plates, "
+            "Dispatch a fresh read-only visual critic subagent with absolute paths to all 10 plates, "
             "evidence.json, and references/poj-knowledge-and-issues.md, and have it return the "
             "review.json JSON object for the parent to save."
         ),
@@ -457,7 +457,7 @@ def cmd_apply_fix(args):
         "plates": [str(p) for p in imgs],
         "deterministic_hard_failures": ev["deterministic_gates"]["hard_failures"],
         "next_action": (
-            "Dispatch a NEW fresh read-only visual critic subagent with absolute paths to all 7 plates, "
+            "Dispatch a NEW fresh read-only visual critic subagent with absolute paths to all 10 plates, "
             "evidence.json, and references/poj-knowledge-and-issues.md, and have it return the "
             "review.json JSON object for the parent to save."
         ),

@@ -107,6 +107,19 @@ tbody tr:last-child td{border-bottom:0}
 #article article+article{margin-top:.85rem}
 #article .specimen{font-size:calc(var(--sz) * 0.85);white-space:pre-wrap}
 
+td .badge{white-space:nowrap}
+#neighbor-clearance{margin:1.4rem 0}
+.pair-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.6rem;margin:.8rem 0}
+.pair-card{min-width:0;padding:.5rem .7rem .7rem;border:1px solid var(--rule);border-radius:.45rem;background:var(--panel);text-align:center}
+.pair-card.issue{border-top:4px solid var(--problem)}
+.pair-card.inconclusive{border-top:4px solid var(--warn)}
+.pair-card .badge{font-size:.72rem}
+.specimen.pair-glyphs{--sz:3.4rem;line-height:1.5;margin:0;max-width:none;white-space:nowrap;overflow:hidden}
+.pair-ref{margin-left:.35em;color:var(--muted);opacity:.55}
+.specimen.pair-strip{--sz:2.1rem;line-height:1.75;max-width:none}
+#neighbor-clearance details{margin:.4rem 0;padding:.3rem .9rem .6rem;border:1px solid var(--rule);border-radius:.45rem;background:var(--panel)}
+#neighbor-clearance summary{cursor:pointer;font-weight:600;padding:.3rem 0}
+
 .round-row{border:1px solid var(--rule);border-radius:.5rem;background:var(--panel);padding:1rem;margin:1rem 0}
 .zoom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.75rem;margin-top:.75rem}
 .zoom-box{min-width:0;border:1px solid var(--rule);border-radius:.4rem;padding:.6rem;background:var(--panel-alt)}
@@ -129,7 +142,7 @@ dialog#img-lightbox img{display:block;max-width:100%;height:auto;background:#fff
     <div class="meta-pills">$arch_pills</div>
     <small>$instance · $renderer · $original<br>SHA-256 <code>$sha</code></small>
     <nav class="jump-nav" aria-label="Report sections">
-      <a href="#part-1-specimens">Part 1 · Visual Specimens (Plates 1–7)</a>
+      <a href="#part-1-specimens">Part 1 · Visual Specimens (Plates 1–10)</a>
       <a href="#live-demo">Live Tofu-Trapped Bench</a>
       <a href="#part-2-ai-audit">Part 2 · AI Evaluation ($issue_count / 11 issues)</a>
       $loop_nav
@@ -147,6 +160,7 @@ dialog#img-lightbox img{display:block;max-width:100%;height:auto;background:#fff
     <h2>Part 2 · Deterministic Checks &amp; AI Visual Verification</h2>
     <h3>2A. Deterministic Gate Summary</h3>
     $deterministic_table
+    $neighbor_section
     <h3>2B. AI Visual Inspection Matrix (<code>I-01</code>–<code>I-11</code>)</h3>
     <div class="grid">$checks</div>
     $findings

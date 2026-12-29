@@ -18,23 +18,25 @@ Every font claiming full Taigi POJ & Hakka Pha̍k-fa-sṳ support must render bo
 | **Superscript nasals (Lm)** | `ⁿ` (`U+207F` lowercase) **and** `ᴺ` (`U+1D3A` all-caps) |
 | **Soft-dotted bases** | `i` (`U+0069`) / `ı` (`U+0131` `dotlessi`); `j` (`U+006A`) / `ȷ` (`U+0237` `uni0237`) |
 | **Coastal & Pha̍k-fa-sṳ vowels** | `o̤ / O̤` (`o/O` + `U+0324` combining diaeresis below) and **`ṳ / Ṳ`** (`U+1E73 / U+1E72` and `u/U + U+0324`, central high vowel used across every Pha̍k-fa-sṳ tone: `ṳ̂ ṳ̀ ṳ́ ṳ ṳ̊ ṳ̄ ṳ̍` & `Ṳ̂ Ṳ̀ Ṳ́ Ṳ Ṳ̊ Ṳ̄ Ṳ̍`) |
-| **Mandatory tone marks** | T1/Yin Qu (unmarked), T2/Shang (`U+0301` `◌́`), T3/Yang Ping (`U+0300` `◌̀`), T5/Yin Ping (`U+0302` `◌̂`), T7 (`U+0304` `◌̄`), **Hailu Yang Qu Ring Above (`U+030A` `◌̊`, e.g. `fů, sṳ̊, shů, thåi, vůi, fi̊, å, e̊, i̊, o̊, m̊, n̊, ẙ`)**, T8/Yang Ru (`U+030D` `◌̍` vertical line above, e.g. `Pha̍k, sṳ̍t, ngi̍p, fi̍t`), POJ T9 (`U+0306` `◌̆` curved U-breve), **KPL T9** (`U+030B` `◌̋` double acute, incl. `i̋ / I̋`, `őo / Őo`, `ű / Ű`, and cross-system stress cluster `ő͘ / Ő͘`) |
+| **Mandatory tone marks** | T1 (unmarked), T2 (`U+0301` `◌́`), T3 (PFS T5; `U+0300` `◌̀`), T5 (PFS T1; `U+0302` `◌̂`), T7 (`U+0304` `◌̄`), **Hailu T7 Ring Above (`U+030A` `◌̊`, e.g. `fů, sṳ̊, shů, thåi, vůi, fi̊, å, e̊, i̊, o̊, m̊, n̊, ẙ`)**, T8 (`U+030D` `◌̍` vertical line above, e.g. `Pha̍k, sṳ̍t, ngi̍p, fi̍t`), POJ T9 (`U+0306` `◌̆` curved U-breve), **KPL T9** (`U+030B` `◌̋` double acute, incl. `i̋ / I̋`, `őo / Őo`, `ű / Ű`, and cross-system stress cluster `ő͘ / Ő͘`) |
 | **Precomposed Unicode 17.0 `cmap`** | All **89** unique mandatory codepoints (`10` combining marks + `6` modifier/special bases `ı ȷ ⁿ ᴺ ṳ Ṳ` + `73` precomposed letters): `á à â ā ă å`, `é è ê ē ĕ`, `í ì î ī ĭ`, `ó ò ô ō ŏ ő`, `ú ù û ū ŭ ů ű`, **`ý ỳ ŷ ȳ ẙ`**, `ḿ`, `ń ǹ` (plus uppercase `Á..Å, É..Ĕ, Í..Ĭ, Ó..Ő, Ú..Ű, Ý Ỳ Ŷ Ȳ, Ḿ, Ń Ǹ`) |
 
 ### Hakka Pha̍k-fa-sṳ 7-Tone Diacritic System (Sixian & Hailu)
 
-| Tone Category | Sixian Contour | Hailu Contour | Diacritic | Codepoint (`ccc=230`) | `fu` Paradigm | `sṳ` Paradigm |
+| Hakka Tone | Sixian Contour | Hailu Contour | Diacritic | Codepoint (`ccc=230`) | `fu` Paradigm | `sṳ` Paradigm |
 |---|---|---|---|---|---|---|
-| **Yin Ping (陰平)** | 24 (rising) | 53 (falling) | Circumflex `◌̂` | `U+0302` | `fû` (夫) | `sṳ̂` (詩) |
-| **Yang Ping (陽平)** | 11 (low level) | 55 (high level) | Grave `◌̀` | `U+0300` | `fù` (扶) | `sṳ̀` (時) |
-| **Shang (上聲)** | 31 (low falling) | 24 (rising) | Acute `◌́` | `U+0301` | `fú` (府) | `sṳ́` (史) |
-| **Yin Qu (陰去)** | 55 (high level) | 11 (low level) | Unmarked | — | `fu` (富) | `sṳ` (試/事) |
-| **Yang Qu (陽去)** | *(merged w/ Yin Qu)* | **33 (mid level)** | **Ring Above `◌̊`** *(or `◌̄`)* | **`U+030A`** *(or `U+0304`)* | **`fů`** (護) | **`sṳ̊`** (寺/字) |
-| **Yin Ru (陰入)** | 2 (short low) | 5 (short high) | Unmarked (`-p/-t/-k`) | — | `fuk` (福) | `sṳt` (識) |
-| **Yang Ru (陽入)** | **5 (short high)** | **2 (short low)** | **Vertical Line Above `◌̍`** | **`U+030D`** | **`fu̍k`** (服) | **`sṳ̍t`** (食) |
+| **Tone 1** | 24 (rising) | 53 (falling) | Circumflex `◌̂` | `U+0302` | `fû` (夫) | `sṳ̂` (詩) |
+| **Tone 2** | 31 (low falling) | 24 (rising) | Acute `◌́` | `U+0301` | `fú` (府) | `sṳ́` (史) |
+| **Tone 3** | 55 (high level) | 11 (low level) | Unmarked | — | `fu` (富) | `sṳ` (試/事) |
+| **Tone 4** | 2 (short low) | 5 (short high) | Unmarked (`-p/-t/-k`) | — | `fuk` (福) | `sṳt` (識) |
+| **Tone 5** | 11 (low level) | 55 (high level) | Grave `◌̀` | `U+0300` | `fù` (扶) | `sṳ̀` (時) |
+| **Tone 7** | *(merged with Tone 3)* | **33 (mid level)** | **Ring Above `◌̊`** *(or `◌̄`)* | **`U+030A`** *(or `U+0304`)* | **`fů`** (護) | **`sṳ̊`** (寺/字) |
+| **Tone 8** | **5 (short high)** | **2 (short low)** | **Vertical Line Above `◌̍`** | **`U+030D`** | **`fu̍k`** (服) | **`sṳ̍t`** (食) |
 
 ### Supplementary & Out-of-Scope Boundaries
 - **Supplementary (advisory)**: Dialect Tone 6 caron (`U+030C` `◌̌`: `ǎ ě ǐ ǒ ǔ m̌ ň`, `Ǎ Ě Ǐ Ǒ Ǔ M̌ Ň`). Record clearly if missing/colliding without blocking a core pass unless requested.
+- **Separate test sets**: Plates `01`–`07` hold standard POJ only. `08-special-poj` (coastal accent `o̤ ṳ`; traditional format with `ⁿ` after `o͘` or after `h`: `o͘ⁿ`, `ho͘hⁿ`), `09-kpl` (`ts tsh oo nn`, tone 9 `◌̋`, optional tone 6 `◌̌`) and `10-pfs` (`f v y`, ring `◌̊`, `ṳ`, `fi̍t`) show only what differs from POJ. Keep new samples in the right set; never mix systems in one row.
+- **Checked syllables (POJ sample text)**: a syllable ending in `-p, -t, -k, -h` carries only tone 4 (no mark: `o͘h`) or tone 8 (`U+030D`: `o̍͘h`). Never write examples with any other tone mark on one (e.g. acute or breve before `-h`).
 - **Explicitly out-of-scope (do not synthesize or penalize)**:
   - Legacy Private Use Area slots (`U+E400–E435`) — modern standard Unicode only.
   - Deliberate non-alphabetic/dingbat stylistic sets (e.g., an intentional arrow `ss02` set where ASCII letters themselves turn into symbols).
@@ -73,11 +75,11 @@ Every font claiming full Taigi POJ & Hakka Pha̍k-fa-sṳ support must render bo
 
 ### `I-01` · Missing Codepoints & Silent Fallback (`cmap`)
 - **Failure modes**: Missing `U+0358`, `U+030D`, `U+030A`, `U+207F`, `U+1D3A`, `U+0324`, `U+0300, U+0301, U+0302, U+0304, U+0306, U+030B`, `ı`, `ȷ`, `ṳ`, `Ṳ`, or Unicode 17.0 precomposed letters (`å Å ů Ů ý Ý ỳ Ỳ ŷ Ŷ ȳ Ȳ ẙ ḿ Ḿ ǹ Ǹ ń Ń ă ĕ ĭ ŏ ŭ ő Ő ű Ű Ā Ē Ī Ō Ū`), causing `.notdef` tofu boxes in HarfBuzz or single-letter OS fallback font mismatches in CoreText/DirectWrite.
-- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `04-combined-words`, `05-normalization`, `06-sentences` (plus live `PojTofuTrap` in HTML report).
+- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `04-combined-words`, `05-normalization`, `06-sentences` (plus live `PojTofuTrap` in HTML report), `08-special-poj`, `09-kpl`, `10-pfs`.
 
 ### `I-02` · Base Letter Ambiguity
 - **Failure modes**: Lowercase `j` lacks a descender and looks identical to `i` (`lô-má-jī` reads `lô-má-iī`); plain `o` carries an upper-right ornament/swash confused with `o͘`; `i̍` visually collides with `l`, `I`, or `1`.
-- **Check in Plates**: `01-alphabet`, `06-sentences`.
+- **Check in Plates**: `01-alphabet`, `06-sentences`, `10-pfs`.
 
 ### `I-03` · `o͘ / O͘` (`U+0358`) Dot Placement & Coexistence
 - **Failure modes**:
@@ -86,64 +88,68 @@ Every font claiming full Taigi POJ & Hakka Pha̍k-fa-sṳ support must render bo
   3. Physical contact or optical merge between the dot and the `o/O` shoulder bowl at reading size (`< max(4.2% UPM, 0.35 * dot_w)`).
   4. Detached dot drifting horizontally away from the upper-right shoulder.
   5. Collision or inadequate separation between wide tones (`ō͘ ô͘ ŏ͘ Ō͘ Ô͘ Ŏ͘`) and `U+0358`.
-  6. Right-side collision or awkward hole before tall following letters or punctuation (`o͘h, ó͘h, mo̍͘h, o͘k, o͘t, O͘H, o͘ⁿ, "o͘", (ō͘)`).
-- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `03-spotlight-ou-nasal`, `04-combined-words`, `06-sentences`.
+  6. Right-side collision or awkward hole before tall following letters or punctuation (`o͘h, o̍͘h, mo̍͘h, o͘k, o͘t, O͘H, o͘ⁿ, "o͘", (ō͘)`).
+- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `03-spotlight-ou-nasal`, `04-combined-words`, `06-sentences`, `08-special-poj`.
 
 ### `I-04` · Superscript Nasal `ⁿ / ᴺ` (`U+207F / U+1D3A`)
 - **Failure modes**:
   1. Uncompensated stroke weight (simply shrinking `n` by `0.6x` makes stems faint/spindly) or misaligned vertical cap/ascender band.
   2. Overhanging preceding tone colliding with `ⁿ` (`íⁿ, ìⁿ, îⁿ, īⁿ, i̍ⁿ, ĭⁿ, i̋ⁿ, éⁿ, óⁿ, o͘ⁿ, ō͘ⁿ`) due to missing `IgnoreMarks` `PairPos` kerns.
-  3. Visible whitespace gap before hyphen (`saⁿ-koan`, `kiⁿ-á-ji̍t`) when `ⁿ` sits high and hyphen lacks negative tuck kern, or right-side crowding against following letters/quotes.
-  4. Missing `ᴺ` (`U+1D3A`) for all-caps nasalization (`SAᴺ-KOAN HOAᴺ-HÍ`).
-- **Check in Plates**: `01-alphabet`, `03-spotlight-ou-nasal`, `04-combined-words`, `06-sentences`.
+  3. Visible whitespace gap before hyphen (`siaⁿ-im`, `kóaⁿ-kín`) when `ⁿ` sits high and hyphen lacks negative tuck kern, or right-side crowding against following letters/quotes.
+  4. Missing `ᴺ` (`U+1D3A`) for all-caps nasalization (`SIAᴺ-IM SÌᴺ-MIÂ`).
+- **Check in Plates**: `01-alphabet`, `03-spotlight-ou-nasal`, `04-combined-words`, `06-sentences`, `08-special-poj`.
 
 ### `I-05` · Soft-Dotted `i / j` & Tittle Removal
 - **Failure modes**:
   1. Retained `i` dot underneath `i̍`, `i̊`, `ĭ`, or `i̋` (looks like stacked `:` or `=` over `i`), either in default features or under `ss##`/`salt`.
   2. Multi-contour tittle on inline/stencil/layered `i` leaving partial dot fragments on `dotlessi`.
-  3. Cramped vertical gap between `dotlessi` stem and `U+030D` or `U+030A`, making `i̍` read as `l`, `í`, or plain `i` in `ji̍t`, `Mi̍h-kiāⁿ`, `fi̍t`, and `fi̊`.
+  3. Cramped vertical gap between `dotlessi` stem and `U+030D` or `U+030A`, making `i̍` read as `l`, `í`, or plain `i` in `Khak-si̍t`, `fi̍t`, and `fi̊`.
   4. Native `liga` (`f + i -> fi`) running ahead of `ccmp` in `GSUB.LookupList` order and stranding `U+030D` / `U+030A` at `(0,0)` on Pha̍k-fa-sṳ `fi̍t` / `fi̊`.
-- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `04-combined-words`, `06-sentences`, `07-features`.
+- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `04-combined-words`, `06-sentences`, `07-features`, `09-kpl`, `10-pfs`.
 
-### `I-06` · Tone Mark Geometry & Parent-Style Fidelity
+### `I-06` · Tone Mark Geometry, Parent-Style Fidelity & Clearance from Neighbouring Letters
 - **Failure modes**:
   1. Off-weight `U+030D`, `U+030A`, or synthesized marks (measuring serif feet instead of 50%-height stem ray-cast width).
   2. False backward/forward slant on upright faces (inferred from serif tails instead of `|post.italicAngle| >= 1.5°`).
   3. Mismatched terminal style (sharp corners on rounded/brush fonts, or pill ends on crisp geometric/serif fonts).
   4. Malformed accents: `U+0306` breve drawn as a sharp V-caron, **`U+030A` ring above filled solid (looking like `U+0307` dot instead of hollow ring `◌̊` on `fů`, `sṳ̊`, `Ṳ̊`)** or oversized into the base, `U+0302` circumflex copied from unscaled ASCII `^`, `U+0304` macron drawn as V, `U+030D` drawn as dot/ring/acute, or double acute (`U+030B`) missing/colliding.
   5. Uneven vertical accent height band or poor optical centering across narrow (`i̍ I̍ I̋ i̊`), wide (`m̍ M̍ m̊`), or descending (`y̍ ý ỳ ŷ ȳ ẙ Y̍ Y̊`) bases.
-- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `06-sentences`.
+  6. A tone mark touching or crowding the letter beside it. A wide mark on narrow `i` overhangs its own advance, so in `jī` the macron merges with the dot of `j`, in `Tī` / `Kī` / `Pî` it runs into the capital, in `lī` / `tī` / `kī` into the ascender; the dot of `i` does the same to a mark on the vowel beside it (`chiū`, `lâi`), and `ⁿ` to a mark before it (`īⁿ`, `îⁿ`).
+- **Neighbour gate (`context_sweep.py`, default features)**: every toned cluster is shaped beside each letter the orthographies really write next to it (the end of an initial or a medial vowel before it; a vowel, nasal or `ⁿ` after it; stop finals only after tone 8 and `o͘`; `f v y` never beside tone 9 or `o͘`; capital initials for `Tī`, `Jī`, `Iū`). The ink of the mark is measured against the ink of the neighbour. Closer than **1% of the em** (`neighbor_touch_units`) is a hard `neighbor_collisions` item `[pair, gap]`; closer than **2.5%** (`neighbor_tight_units`) is a `neighbor_advisory` item `[pair, gap, "tight"]` to judge at 16pt. A touching pair whose neighbour, drawn with the same glyph, already overlaps the upper ink of a plain `l` or `i` (script joins, swash capitals) is advisory `"native-overlap"`; a contextual form the toned pair does not get (`f.l` before `l`, the `fi` ligature) excuses nothing. The untoned pair `fi` is measured the same way, the dot of `i` against the hook of `f`, and is advisory only (it is the parent font's own drawing; a ligated `fi` is one glyph and has nothing to measure), while `f` + toned `i` (`fì`, `fî`, `fī`) is a hard item because the tone breaks the ligature that hid the clash. Plate `03` shows the reference pairs; plates `07`–`10` end with a `TOUCH` / `TIGHT` / `NATIVE` zoom row per flagged pair beside its untoned form.
+- **Automatic fix (`build_poj.py`)**: the last build step, `fix_neighbor_clearance()`, shapes the same pairs on the built font and, for each one closer than 2.5% of the em, adds the smallest kern that leaves **3%** (`NEIGHBOR_CLEAR`): a `GPOS` `PairPos` (`LookupFlag 0`, so `T + ī` never leaks onto `T + i`) when the toned cluster is one glyph, a `ChainContextPos` rule when it stays base + mark glyphs (`T` before `dotlessi` + ring). Lookups are appended to `kern`; no outline changes. `--neighbor-kerns-only` runs just this pass on an already built font, `--no-neighbor-kerns` switches it off, and `build.json` → `neighbor_clearance` lists `kerned` `{pair: units}` and `left` `{pair: [gap, reason]}`. Never kerned: `native-overlap`; `joined` (the two letters join at or below the x-height, connected scripts); `too-far` (needs more than 15% of the em, `NEIGHBOR_KERN_MAX`); `decomposed` (the cluster cannot be singled out); monospace fonts; fonts whose only kerning is a legacy `kern` table.
+- **Manual fix order for what is left**: (1) narrow or re-centre the mark over narrow `i` (short macron, narrow circumflex and breve on `ī î ĭ`, in the precomposed glyphs too); (2) add positive `GPOS` `PairPos` kerning for the pairs that still touch (`j + ī`, `T + ī`, `K + ī`, `f + î`), in a lookup appended to `kern` so existing kerning stays; (3) on connected scripts, move the mark instead of opening the join. Never fix it by lowering the mark into the base or by dropping the dot of `j`.
+- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `03-spotlight-ou-nasal`, `06-sentences`, `07-features`, `08-special-poj`, `09-kpl`, `10-pfs`.
 
 ### `I-07` · Syllabic Nasals (`m, n, ng` & Capitals)
 - **Failure modes**:
   1. Missing `top` anchors or `.case` mark coverage on `m, n, M, N` (e.g., lookup covering `A N O` but omitting `M`, throwing `Ḿ M̀ M̂` onto the next glyph), or missing `m̊/M̊`, `n̊/N̊`, `g/G`.
   2. `ccmp` swapping `.case` tone marks after capitals without adding GPOS anchors for those `.case` marks.
   3. Visible horizontal gap splitting toned `n` from `g` in `chia̍h-pn̄g`, `n̍g`, `n̊g`, `N̍g`.
-- **Check in Plates**: `02-tone-variants`, `04-combined-words`, `06-sentences`, `07-features`.
+- **Check in Plates**: `02-tone-variants`, `04-combined-words`, `06-sentences`, `07-features`, `09-kpl`, `10-pfs`.
 
 ### `I-08` · Coastal & Pha̍k-fa-sṳ Vowels (`o̤, O̤, ṳ, Ṳ`) & Dual Stacking
 - **Failure modes**:
   1. Missing `bottom` anchor for `U+0324` (`◌̤`) on `o, O, u, U` and precomposed `ó..ů..ő / Ó..Ů..Ő`.
-  2. Lost attachment or missing `.case` swap when both top tone (including Hailu `U+030A` and Yang Ru `U+030D`) and bottom diaeresis stack (`kŏ̤, Ŏ̤, O̤̍, ṳ̂ ṳ̀ ṳ́ ṳ̊ ṳ̄ ṳ̍, sṳ̍t, chhṳ̊, Ṳ̊, Ṳ̍, ṳ̂iⁿ, tiān-chṳ́-gia̍p`).
+  2. Lost attachment or missing `.case` swap when both top tone (including Hailu `U+030A` and tone 8 `U+030D`) and bottom diaeresis stack (`kŏ̤, Ŏ̤, O̤̍, ṳ̂ ṳ̀ ṳ́ ṳ̊ ṳ̄ ṳ̍, sṳ̍t, chhṳ̊, Ṳ̊, Ṳ̍, ṳ̂iⁿ, tiān-chṳ́-gia̍p`).
   3. Vertical metrics (`usWinAscent`/`usWinDescent`, `hhea.ascender`/`descender`) clipping low `U+0324` or stacked uppercase marks across wrapped lines.
-- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `04-combined-words`, `05-normalization`, `06-sentences`.
+- **Check in Plates**: `01-alphabet`, `02-tone-variants`, `04-combined-words`, `05-normalization`, `06-sentences`, `08-special-poj`, `10-pfs`.
 
 ### `I-09` · Normalization Equivalence (`NFC / NFD / dot-first / tone-first`) & Mandatory `ccmp`
 - **Failure modes**:
   1. Different visual glyph rendering, mark offsets, or total advance width across `NFC`, `NFD`, `dot-first` (`o + 0358 + tone`), and `tone-first` (`ů + 0324`, `ú + 0324`).
   2. Composite `hmtx.lsb != glyf.xMin` shifting wide precomposed glyphs (`ī, î, ĭ, i̋, I̋, y̍, Y̊`) horizontally.
   3. POJ/PFS composition placed in `liga`/`clig` or capital marks placed only in `case`, or `ccmp` placed after `liga` in `GSUB.LookupList`.
-- **Check in Plates**: `05-normalization`, plus live `letter-spacing` test in report HTML.
+- **Check in Plates**: `05-normalization`, `08-special-poj`, `09-kpl`, `10-pfs`, plus live `letter-spacing` test in report HTML.
 
 ### `I-10` · Hyphens, Double Hyphens (`--`) & OpenType Feature Interactions
 - **Failure modes**:
-  1. `calt`/`liga` collapsing neutral-tone `--` into an en-dash (`tńg--khì` → `tńg–khì`), or hyphens touching/having excessive gap.
+  1. `calt`/`liga` collapsing neutral-tone `--` into an en-dash (`o̍h--o͘h` → `o̍h–o͘h`), or hyphens touching/having excessive gap.
   2. Native `liga` (`f + i -> fi`) swallowing `i` before `ccmp` can compose `i_uni030D`/`i_uni030A`, breaking `fi̍t` / `fi̊`.
   3. Patching `GSUB`/`GPOS` dropping existing `latn`/`DFLT` features (`kern`, `liga`, `ss##`).
   4. `smcp`/`c2sc` detaching marks, ignoring `Obreve`/`ṳ`/`ṳ̊`/`ḿ`/`ǹ`/`ŷ`, or leaving zero empty row / cramped tittle on `.sc` `i̍ / i̋ / i̊`.
   5. `ss01–ss20`, `cv01–cv99`, `salt`, `swsh`, `titl` swapping dotted `i` back onto `i̍`/`i̊`, or lacking anchors on `.cv04`/`.salt` alternates.
   6. Contextual `fina` firing word-final swashes mid-word before combining marks or `ⁿ` (`IgnoreMarks` missing).
-- **Check in Plates**: `06-sentences`, `07-features`, plus `context_sweep` zoom rows.
+- **Check in Plates**: `06-sentences`, `07-features`, `08-special-poj`, `09-kpl`, `10-pfs`, plus `context_sweep` zoom rows.
 
 ### `I-11` · Architecture-Specific Integrity (CJK Han-Lo, Monospace, Variable, Colour, Webfont)
 - **Failure modes**:
@@ -152,7 +158,7 @@ Every font claiming full Taigi POJ & Hakka Pha̍k-fa-sṳ support must render bo
   3. **Variable (`fvar`/`gvar`)**: Uninstantiated `glyf` edits corrupting `gvar` deltas or missing anchor interpolation across masters.
   4. **Colour (`COLR`/`CPAL`, `SVG`)**: Outlines/advances updated in `glyf` without mirroring `COLR` layers or `SVG` documents.
   5. **Webfont (`.woff2`)**: `pyftsubset` missing `--layout-features='*'` or `unicode-range` splitting base `o` from `U+0358`, or family mirrors drifting from canonical TTF.
-- **Check in Plates**: `03-spotlight-ou-nasal` (monospace grid), `06-sentences` (Han-Lo mixed text), `evidence.json` deterministic gates.
+- **Check in Plates**: `03-spotlight-ou-nasal` (monospace grid), `06-sentences` (Han-Lo mixed text), `08-special-poj`, `09-kpl`, `10-pfs`, `evidence.json` deterministic gates.
 
 ---
 
@@ -164,11 +170,11 @@ Both Stage 2 (`poj-font-design-guideline`) and Stage 3 (`poj-auto-refine`) valid
 - `summary` *(non-empty string, required)*: concise overall verdict naming renderer (`HarfBuzz`), font architecture, and key findings or clean pass confirmation.
 - `limitations` *(non-empty string, required)*: explicit scope notes (e.g., renderer used, donor availability, uninspected instances).
 - `checks` *(object, required)*: must contain **all 11 keys** `"I-01"` through `"I-11"`, each mapping to `{"status": "pass" | "issue" | "inconclusive", "observation": "<non-empty string>"}`.
-  - Any failed item in `evidence.json["deterministic_gates"]` **must** mark its mapped category `"issue"` (`missing_codepoints` → `I-01`; `normalization_failures`, `lsb_mismatches` → `I-09`; `double_hyphen_preserved`, `lost_original_features`, feature-scoped `context_sweep_flags` → `I-10`; `default:notdef` → `I-01`, `default:tittle` → `I-05`, `default:far`/`inside` → one of `I-03`/`I-06`/`I-07`/`I-08`/`I-10`; `monospace_mismatches`, `vmtx_missing_count` → `I-11`).
+  - Any failed item in `evidence.json["deterministic_gates"]` **must** mark its mapped category `"issue"` (`missing_codepoints` → `I-01`; `normalization_failures`, `lsb_mismatches` → `I-09`; `double_hyphen_preserved`, `lost_original_features`, feature-scoped `context_sweep_flags` → `I-10`; `default:notdef` → `I-01`, `default:tittle` → `I-05`, `default:far`/`inside` → one of `I-03`/`I-06`/`I-07`/`I-08`/`I-10`; `neighbor_collisions` → one of `I-03`/`I-04`/`I-06`/`I-07`; `monospace_mismatches`, `vmtx_missing_count` → `I-11`).
 - `findings` *(array, required)*: `[]` when all 11 checks pass (or when checks are `"inconclusive"` with no `"issue"` categories); otherwise every category marked `"issue"` in `checks` must appear in at least one finding's `groups` list, and every category listed in `findings[*].groups` must be marked `"issue"` in `checks` (`issue_groups == marked_issues`). Each finding requires:
   - `groups`: non-empty list of `"I-##"` IDs
   - `sample`: exact failing Unicode string (used for 96pt Before/After zoom crops)
-  - `image`: plate filename (`"01-alphabet.png"`..`"07-features.png"`)
+  - `image`: plate filename (`"01-alphabet.png"`..`"10-pfs.png"`)
   - `observation`: visible defect description
   - `fix`: actionable engineering repair prompt
   - `retest`: exact `hb-view` / feature verification command or criterion (include the OpenType tag such as `--features=smcp`, `ss01`, `cv04` when feature-specific)

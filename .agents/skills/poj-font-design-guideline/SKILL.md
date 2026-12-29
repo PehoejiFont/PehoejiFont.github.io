@@ -1,6 +1,6 @@
 ---
 name: poj-font-design-guideline
-description: Generate a standalone 2-part offline HTML visual audit report and I-01..I-11 review for a built TTF/OTF Taigi POJ & Hakka Pha̍k-fa-sṳ font. Use when producing full 7-plate specimen reports, PojTofuTrap live benches, and repair prompts.
+description: Generate a standalone 2-part offline HTML visual audit report and I-01..I-11 review for a built TTF/OTF Taigi POJ & Hakka Pha̍k-fa-sṳ font. Use when producing full 10-plate specimen reports, PojTofuTrap live benches, and repair prompts.
 ---
 
 # Stage 2 · Visual POJ & Pha̍k-fa-sṳ Font Audit & 2-Part Report
@@ -21,7 +21,7 @@ For variable fonts, inspect the default instance and instantiate any non-default
 
 ## 2. Inspect every plate visually (AI evaluation)
 
-Open **all 7 PNG plates** with your image-reading tool and inspect `evidence.json["deterministic_gates"]`. Render targeted `hb-view` crops for any subtle warning or feature signal before deciding.
+Open **all 10 PNG plates** (`01`–`07` POJ, then only the differences: `08` special POJ, `09` KPL, `10` PFS) with your image-reading tool and inspect `evidence.json["deterministic_gates"]`. Render targeted `hb-view` crops for any subtle warning or feature signal before deciding. Read the tone-mark/neighbour rows closely: plate `03` sets the reference pairs (`jī lī tī kī Jī Tī Kī Pî chiū lâi īⁿ`), and plates `07`–`10` end with one `TOUCH` / `TIGHT` / `NATIVE` zoom row for each pair the neighbour gate flagged. A mark that touches or visually merges with the letter beside it is an `I-06` issue (`I-04` beside `ⁿ`, `I-03` for the `o͘` dot, `I-07` on `m`/`n`).
 
 Evaluate every category `I-01` through `I-11` against [`references/poj-knowledge-and-issues.md`](references/poj-knowledge-and-issues.md) Sections 1 & 3: record every `deterministic_gates` failure plus any visible plate defects within the mandatory scope as `"issue"` with a matching entry in `findings`.
 
@@ -33,7 +33,7 @@ Write `WORK/<FACE>/review.json` conforming to [`references/poj-knowledge-and-iss
 python3 <SKILL_DIR>/tools/report.py WORK/<FACE>/evidence.json WORK/<FACE>/review.json --out REPORTS/<STEM>.html [--font INPUT] [--rounds ROUNDS.json] [--scope SCOPE.json]
 ```
 
-`--scope SCOPE.json` (optional) records an audit-scope decision instead of hand-editing evidence: keys `rule`, `out_of_scope_codepoints` (list or `"all"`), `out_of_scope_features`, `out_of_scope_chars`, and `visual_false_positives` (`{feature, text, reason, evidence}`, reason required). Matching gate items move to `deterministic_gates.scope_exclusions`, hard failures are recomputed, and the gate table shows a *Scope exclusions* row. Use it only for items you verified visually or that the brief puts out of scope.
+`--scope SCOPE.json` (optional) records an audit-scope decision instead of hand-editing evidence: keys `rule`, `out_of_scope_codepoints` (list or `"all"`), `out_of_scope_features`, `out_of_scope_chars`, and `visual_false_positives` (`{feature, text, reason, evidence}`, reason required; use feature `neighbor` with the pair as `text`, e.g. `Tī`, for a tone-mark/neighbour item). `out_of_scope_chars` also drops the tone-mark/neighbour pairs that contain them. Matching gate items move to `deterministic_gates.scope_exclusions`, hard failures are recomputed, and the gate table shows a *Scope exclusions* row. Use it only for items you verified visually or that the brief puts out of scope.
 
 ## 4. Completion criteria
 

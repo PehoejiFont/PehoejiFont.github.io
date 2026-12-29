@@ -13,7 +13,8 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from tofu_font import build_tofu_trap_data_uri
 
-MARKS = {2: "\u0301", 3: "\u0300", 5: "\u0302", 7: "\u0304", 8: "\u030d", 9: "\u0306", 10: "\u030b", 11: "\u030a"}
+MARKS = {2: "\u0301", 3: "\u0300", 5: "\u0302", 7: "\u0304", 8: "\u030d", 9: "\u0306"}
+SET_LANG = {"pfs": "hak-Latn"}
 
 
 def find_specimens_path() -> Path:
@@ -24,12 +25,6 @@ def find_specimens_path() -> Path:
 
 
 def marked_rows(matrix):
-    extra_tones = {
-        "a": [9, 11, 10], "e": [9, 11, 10], "i": [9, 11, 10],
-        "o": [9, 11, 10], "u": [9, 11, 10], "o\u0358": [9, 11, 10],
-        "y": [11], "m": [3, 9, 11], "n": [9, 11], "ng": [9, 11],
-        "o\u0324": [8, 9, 11], "u\u0324": [9, 11],
-    }
     for row in matrix:
         base = ud.normalize("NFD", row["base"])
         cases = (base, "Ng", "NG") if base == "ng" else (base, base.upper())
@@ -41,7 +36,7 @@ def marked_rows(matrix):
                 if t in MARKS and t not in tones_seen:
                     tones_seen.append(t)
                     forms.append(ud.normalize("NFC", case[0] + MARKS[t] + case[1:]))
-            for t in extra_tones.get(base, []):
+            for t in (9,):
                 if t not in tones_seen:
                     tones_seen.append(t)
                     forms.append(ud.normalize("NFC", case[0] + MARKS[t] + case[1:]))
@@ -49,7 +44,15 @@ def marked_rows(matrix):
                 yield " ".join(forms)
 
 
-def demo_sections(font_path: Path):
+def neighbor_reference_rows(spec: dict | None = None) -> list:
+    """Rows of plate 03 that set tone marks beside neighbouring letters (sections of kind 'neighbors')."""
+    if spec is None:
+        spec = json.loads(find_specimens_path().read_text(encoding="utf-8"))
+    return [r for sec in spec["plates"]["03-spotlight-ou-nasal"]["sections"] if sec.get("kind") == "neighbors"
+            for r in sec["rows"]]
+
+
+def demo_sections(font_path: Path, extra_text: str = ""):
     spec = json.loads(find_specimens_path().read_text(encoding="utf-8"))
     demo = spec["demo"]
     matrix = spec["plates"]["04-combined-words"]["matrix"]
@@ -65,14 +68,31 @@ def demo_sections(font_path: Path):
     )
     tones = "".join(specimen(value) for value in marked_rows(matrix))
     words = specimen("  ".join(demo["words"]))
+    neighbors = "".join(f'<h3>{escape(r["label"])}</h3>' + specimen(r["text"]) for r in neighbor_reference_rows(spec))
     article = demo["article"]
 
     versions = (
         f'<article><h3>POJ / Pe̍h-ōe-jī</h3>{specimen(article["poj"], "nan-Latn", "specimen poj-only")}</article>'
         f'<article><h3>Han-Lo / 漢羅</h3>{specimen(article["hanlo"], "nan-Hant", "specimen hanlo-mix")}</article>'
-        + (f'<article><h3>Hakka Pha̍k-fa-sṳ</h3>{specimen(article["pfs"], "hak-Latn", "specimen poj-only")}</article>' if article.get("pfs") else "")
+    )
+    pfs_article = (
+        (f'<article><h3>Hakka Pha̍k-fa-sṳ</h3>{specimen(article["pfs"], "hak-Latn", "specimen poj-only")}</article>' if article.get("pfs") else "")
         + (f'<article><h3>Hakka Han-Lo / 客語漢羅</h3>{specimen(article["pfs_hanlo"], "hak-Hant", "specimen hanlo-mix")}</article>' if article.get("pfs_hanlo") else "")
     )
+    # Separate sets (special POJ, KPL, PFS): only what differs from POJ, from plates 08-10
+    other_sets = ""
+    for cfg in spec["plates"].values():
+        if "set" not in cfg:
+            continue
+        lang = SET_LANG.get(cfg["set"], "nan-Latn")
+        rows = "".join(
+            f'<h3>{escape(r["label"])}</h3>' + specimen(r["text"], lang)
+            for sec in cfg["sections"] if sec["size"] > 16 for r in sec["rows"]
+        )
+        other_sets += (
+            f'<div class="subblock" id="set-{cfg["set"]}"><h4>{escape(cfg["title"])}</h4>{rows}'
+            + (pfs_article if cfg["set"] == "pfs" else "") + '</div>'
+        )
 
     sections = (
         '<section id="live-demo">'
@@ -90,16 +110,18 @@ def demo_sections(font_path: Path):
         '<button type="button" class="ctrl-btn" data-ls="0.14em" aria-pressed="false">+0.14em (liga-off test)</button>'
         '</div></div>'
         '<div id="live-stage">'
-        '<div class="subblock"><h4>Consonants, finals, nasals &amp; coastal bases</h4>'
+        '<div class="subblock"><h4>POJ: consonants, finals &amp; nasals</h4>'
         + inventory
         + f'<p class="muted">Inventory reference: <a href="{escape(demo["source"])}">SiangSiangTuiTui symbol sets</a></p></div>'
-        '<div class="subblock" id="tones"><h4>All tone-bearing letters (lower &amp; upper)</h4>' + tones + '</div>'
-        '<div class="subblock" id="spacing"><h4>Combined words, o͘ &amp; ⁿ spacing</h4>' + words + '</div>'
+        '<div class="subblock" id="tones"><h4>POJ: all tone-bearing letters (lower &amp; upper)</h4>' + tones + '</div>'
+        '<div class="subblock" id="spacing"><h4>POJ: combined words, o͘ &amp; ⁿ spacing</h4>' + words + '</div>'
+        '<div class="subblock" id="neighbors"><h4>POJ: tone marks beside neighbouring letters</h4>' + neighbors + '</div>'
         f'<div class="subblock" id="article"><h4>{escape(article["source"])}</h4>' + versions + '</div>'
-        '</div></section>'
+        + other_sets
+        + '</div></section>'
     )
 
-    corpus = "\n".join(text_pool) + "\nO\u0358\u0131\u0237"
+    corpus = "\n".join(text_pool) + "\n" + extra_text + "\nO\u0358\u0131\u0237"
     chars = set(corpus + ud.normalize("NFD", corpus))
     unicodes = ",".join(f"{ord(c):X}" for c in sorted(chars))
     subset = subprocess.run(

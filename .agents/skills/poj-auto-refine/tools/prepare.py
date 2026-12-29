@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-prepare.py — Generate the 7 fallback-free HarfBuzz specimen plates (Part 1) and
+prepare.py — Generate the 10 fallback-free HarfBuzz specimen plates (Part 1: 01-07 POJ,
+08 special POJ, 09 KPL, 10 PFS; 08-10 hold only what differs from POJ) and
 deterministic verification gates (for Part 2) from a built TTF or OTF font.
 """
 import argparse
@@ -21,7 +22,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = TOOLS_DIR.parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
-from context_sweep import audit_font
+from context_sweep import audit_font, neighbor_set
 
 
 def find_specimens_path() -> Path:
@@ -203,7 +204,32 @@ def compute_hard_failures(gates: dict) -> list[str]:
             hard_failures.append(f"I-03/I-06/I-07/I-08/I-10: {len(def_other)} default context sweep placement flags")
         if feat_flags:
             hard_failures.append(f"I-10: {len(feat_flags)} feature-scoped context sweep flags")
+    nb = gates.get("neighbor_collisions") or []
+    if nb:
+        hard_failures.append(
+            f"I-03/I-04/I-06/I-07: {len(nb)} tone mark(s) touching the letter beside them "
+            f"({', '.join(f'{t} {d}u' for t, d in nb[:8])})"
+        )
     return hard_failures
+
+
+def neighbor_flag_rows(gates: dict, font: Path, set_name: str, size: int = 44) -> list:
+    """Zoom rows for the tone marks that touch (TOUCH) or crowd (TIGHT / NATIVE) the letter beside them,
+    each next to its untoned pair. `set_name` keeps every writing system in its own plate."""
+    def bare(txt):
+        return "".join(c for c in ud.normalize("NFD", txt) if not ud.combining(c))
+
+    rows = []
+    hard = [x for x in gates.get("neighbor_collisions") or [] if neighbor_set(x[0]) == set_name]
+    soft = [x for x in gates.get("neighbor_advisory") or [] if neighbor_set(x[0]) == set_name]
+    def pair_row(txt):
+        return txt if bare(txt) == txt else f"{txt}   {bare(txt)}"  # an untoned pair (fi) has no other form
+
+    for txt, gap in hard[:10]:
+        rows.append((font, f"TOUCH gap {gap}u", size, pair_row(txt), None))
+    for txt, gap, kind in soft[:6]:
+        rows.append((font, f"{'NATIVE' if kind == 'native-overlap' else 'TIGHT'} gap {gap}u", size, pair_row(txt), None))
+    return rows
 
 
 def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: bool = False):
@@ -260,24 +286,27 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
     build_plate("04-combined-words", p4_specs)
 
     # Plate 5: NFC vs NFD vs dot-first / tone-first visual & advance equivalence
+    def normalization_specs(strings, size):
+        specs = []
+        for idx, s in enumerate(strings, 1):
+            nfd = ud.normalize("NFD", s)
+            nfc = ud.normalize("NFC", s)
+            df = re.sub("([\u0300-\u030d])\u0358", "\u0358\\1", nfd)
+            tf = re.sub(
+                "([ouOU])\u0324([\u0300-\u030d])",
+                lambda m: ud.normalize("NFC", m.group(1) + m.group(2)) + "\u0324",
+                nfd,
+            )
+            specs.append((font, f"#{idx} NFC", size, nfc, None))
+            specs.append((font, f"#{idx} NFD", size, nfd, None))
+            if df != nfd:
+                specs.append((font, f"#{idx} dot-first", size, df, None))
+            if tf != nfd:
+                specs.append((font, f"#{idx} tone-first", size, tf, None))
+        return specs
+
     p5_cfg = plates_cfg["05-normalization"]
-    p5_specs = []
-    for idx, s in enumerate(p5_cfg["strings"], 1):
-        nfd = ud.normalize("NFD", s)
-        nfc = ud.normalize("NFC", s)
-        df = re.sub("([\u0300-\u030d])\u0358", "\u0358\\1", nfd)
-        tf = re.sub(
-            "([ouOU])\u0324([\u0300-\u030d])",
-            lambda m: ud.normalize("NFC", m.group(1) + m.group(2)) + "\u0324",
-            nfd,
-        )
-        p5_specs.append((font, f"#{idx} NFC", p5_cfg["size"], nfc, None))
-        p5_specs.append((font, f"#{idx} NFD", p5_cfg["size"], nfd, None))
-        if df != nfd:
-            p5_specs.append((font, f"#{idx} dot-first", p5_cfg["size"], df, None))
-        if tf != nfd:
-            p5_specs.append((font, f"#{idx} tone-first", p5_cfg["size"], tf, None))
-    build_plate("05-normalization", p5_specs)
+    build_plate("05-normalization", normalization_specs(p5_cfg["strings"], p5_cfg["size"]))
 
     # Plate 6: Connected sentences, letter/word spacing, line-wrap & Han-Lo
     p6_cfg = plates_cfg["06-sentences"]
@@ -303,8 +332,26 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         farg = None if feat == "default" else feat
         p7_specs.append((font, f"FLAG {feat} ({reason})", 40, txt, farg))
     if not gates["features"]:
-        p7_specs.append((font, "double-hyphen check", p7_cfg["size"], "tńg--khì-o͘h  siá--lo̍h-lâi  chhui--loeh", None))
+        p7_specs.append((font, "double-hyphen check", p7_cfg["size"], "siá--lo̍h-lâi  chē--ê  chhui--loeh  o̍h--o͘h", None))
+    p7_specs += neighbor_flag_rows(gates, font, "poj")
     build_plate("07-features", p7_specs)
+
+    # Plates 8-10: separate test sets (special POJ, KPL, PFS), only what differs from POJ
+    for name, cfg in plates_cfg.items():
+        if "set" not in cfg:
+            continue
+        specs = [(font, r["label"], sec["size"], r["text"], None) for sec in cfg["sections"] for r in sec["rows"]]
+        if arch["has_cjk"]:
+            specs += [(font, r["label"], 22, r["text"], None) for r in cfg.get("hanlo_rows", [])]
+        if arch["monospace_cell"]:
+            specs += [(font, r["label"], 36, r["text"], None) for r in cfg.get("monospace_rows", [])]
+        specs += normalization_specs(cfg["strings"], cfg["strings_size"])
+        for tag in gates["features"]:
+            specs.append((font, f"feat: {tag}", p7_cfg["size"], cfg["feature_sample"], tag))
+        specs += neighbor_flag_rows(gates, font, cfg["set"])
+        if original and original.is_file():
+            specs += [(original, r["label"], 36, r["text"], None) for r in cfg.get("original_rows", [])]
+        build_plate(name, specs)
 
     gates["hard_failures"] = compute_hard_failures(gates)
     gates["has_hard_failures"] = bool(gates["hard_failures"])
@@ -336,6 +383,7 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         "deterministic_gates": gates,
         "issues_meta": issues_meta,
         "images": [p.name for p in images],
+        "image_titles": {f"{k}.png": v["title"] for k, v in plates_cfg.items()},
         "image_dimensions": image_dims,
         "image_hashes": {p.name: digest(p) for p in images},
         "rows": rows_meta,

@@ -15,7 +15,7 @@
      ```
    - **Specimen Content Requirements (All Letters & Sentences)**:
      - **All Letters & Marks**: Must include all vowels (`a, e, i, o, u, o͘`), uppercase counterparts (`O͘, Ó͘, Ō͘, A̍, I̍, M̍, N̍g`), syllabic nasals (`m̍, n̍, ḿ, m̄, m̂, n̂, ǹ, n̄`), superscript nasal mark (`ⁿ`), and tone 9 double acute (`i̋`).
-     - **Full Sentences & Connectivity**: Must include full sentences/phrases (e.g., `Chhù-piⁿ tńg--khì-o͘h, saⁿ-koan lóng hó-sè, kiⁿ-á-ji̍t chin hoaⁿ-hí!`) to verify horizontal rhythm, advance widths, kerning, and spacing when connecting to the next letter, double hyphens (`--`), and punctuation without awkward gaps or collisions.
+     - **Full Sentences & Connectivity**: Must include full sentences/phrases (e.g., `Lán hăn-tó͘-luh hōaⁿ ho͘ tiâu, iû-mn̂g chhui--loeh, kóaⁿ-kín tâng-chê lâi o̍h--o͘h!`) to verify horizontal rhythm, advance widths, kerning, and spacing when connecting to the next letter, double hyphens (`--`), and punctuation without awkward gaps or collisions.
    - **Style Consistency Requirement**:
      - All POJ add-ons (combining dot above right `U+0358`, tone diacritics, superscript `ⁿ`, vertical tone lines) **MUST follow the exact design style of the original font**:
        - **Stroke weight & thickness**: Must match the font's primary stem weights and optical sizing (never noticeably thicker or thinner).

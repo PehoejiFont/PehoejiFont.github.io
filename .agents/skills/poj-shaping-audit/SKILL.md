@@ -17,7 +17,7 @@ Execute against any built `.ttf` or `.otf` (using a Python 3.10+ environment wit
 python3 <SKILL_DIR>/tools/context_sweep.py FONT [--original ORIG_FONT] --out sweep.json [--deep]
 ```
 
-`context_sweep.py` always exits `0`, prints `X/N faces flagged` to stderr, and writes `sweep.json` keyed by font stem (`{ "<stem>": { ... } }`), reporting `missing_codepoints`, `normalization_failures`, `normalization_warnings`, `double_hyphen_preserved`, `monospace_mismatches`, `lsb_mismatches`, `vmtx_missing_count`, `lost_original_features`, and `context_sweep_flags` (mapped to `I-01`–`I-11` per `references/poj-knowledge-and-issues.md` Section 4). Non-gating extras: `context_sweep_advisory` (`inside-clear`: the mark is inside the base bbox but its rasterized ink is clear of the base and not enclosed on ≥3 sides — usually a swash/script loop; review visually, since a crowded mark can still be a defect) and `lsb_mismatches_other_count/_sample` (stale lsb on upstream non-POJ glyphs; with `--original`, any glyph new to the build is checked as hard `lsb_mismatches`).
+`context_sweep.py` always exits `0`, prints `X/N faces flagged` to stderr, and writes `sweep.json` keyed by font stem (`{ "<stem>": { ... } }`), reporting `missing_codepoints`, `normalization_failures`, `normalization_warnings`, `double_hyphen_preserved`, `monospace_mismatches`, `lsb_mismatches`, `vmtx_missing_count`, `lost_original_features`, `context_sweep_flags`, and `neighbor_collisions` (a tone mark whose ink touches the letter beside it in a written pair such as `jī`, `Tī`, `chiū`, `īⁿ`; items are `[pair, gap in font units]`) (mapped to `I-01`–`I-11` per `references/poj-knowledge-and-issues.md` Section 4). Non-gating extras: `neighbor_advisory` (`tight`: a tone mark within 2.5% of the em of its neighbour; `native-overlap`: a touching pair whose neighbour already overlaps a plain `l` or `i`; review both at reading size), `context_sweep_advisory` (`inside-clear`: the mark is inside the base bbox but its rasterized ink is clear of the base and not enclosed on ≥3 sides — usually a swash/script loop; review visually, since a crowded mark can still be a defect) and `lsb_mismatches_other_count/_sample` (stale lsb on upstream non-POJ glyphs; with `--original`, any glyph new to the build is checked as hard `lsb_mismatches`).
 
 ## 2. Generate visual plates & targeted zooms
 
@@ -30,13 +30,13 @@ python3 <SKILL_DIR>/tools/prepare.py FONT [--original ORIG_FONT] --out WORK
 For targeted inspection of a failing cluster under a specific feature, render a zoomed strip via `hb-view`:
 
 ```sh
-hb-view FONT --font-size=96 --features=ss01 --margin=12 -o zoom.png "Chhù-piⁿ Mi̍h-kiāⁿ"
+hb-view FONT --font-size=96 --features=ss01 --margin=12 -o zoom.png "Khak-si̍t siaⁿ-im"
 ```
 
 When comparing HarfBuzz against CoreText or DirectWrite, normalize test strings with **NFC** so `U+207F` (`ⁿ`) stays intact.
 
 ## 3. Completion criteria
 
-1. Inspect `sweep.json` (checking all 8 gate fields plus `normalization_warnings`) and account for every flagged item.
+1. Inspect `sweep.json` (checking all 9 gate fields plus `normalization_warnings`) and account for every flagged item.
 2. Inspect rendered `prepare.py` plates (`01-alphabet.png`–`07-features.png`) or targeted `hb-view` zoom PNGs with your image-reading tool whenever defects or visual warnings are investigated.
 3. Report every unresolved failure with its failing cluster, OpenType feature, gate field, and visual observation.
