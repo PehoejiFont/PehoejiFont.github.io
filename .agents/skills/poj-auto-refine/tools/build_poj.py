@@ -1206,7 +1206,7 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
         elif "wght" in axes:
             a = axes["wght"]
             loc["wght"] = 400.0 if a.minValue <= 400.0 <= a.maxValue else a.defaultValue
-        font = instantiateVariableFont(font, loc, inplace=True, downgradeCFF2=True)
+        font = instantiateVariableFont(font, loc, inplace=True, downgradeCFF2="CFF2" in font)
         instantiated = loc
         if "glyf" in font:
             for gn in font.getGlyphOrder():
