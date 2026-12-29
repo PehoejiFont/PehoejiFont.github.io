@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import sys
+import unicodedata
 from html import escape
 from pathlib import Path
 from string import Template
@@ -110,6 +111,65 @@ def style_gate_row(gates: dict) -> tuple:
     return (label, "Pass", True,
             what + " follow the line count, weight, size class and dot shape of the font's own marks of the same case."
             + tail)
+
+
+def raised_n_gate_row(gates: dict) -> tuple:
+    """Gate-table row for the white between a letter and the raised nasal letter after it (advisory, never gating)."""
+    label = "Raised ⁿ / ᴺ beside its letter (I-04, advisory)"
+    if "raised_n_far" not in gates:
+        return (label, "N/A", True, "Not measured: this evidence predates the raised-letter measure; run prepare.py again.")
+    if gates.get("raised_n_error"):
+        return (label, "Not run", True, f"The measure stopped with an error: {gates['raised_n_error']}")
+    if not gates.get("raised_n_checked"):
+        return (label, "N/A", True, "Not measured: sup_near.py is not part of this package.")
+    white = gates.get("raised_n_white") or {}
+    if not white or not any(v.get("pairs") for v in white.values()):
+        return (label, "N/A", True, "The font has no raised nasal letter to measure.")
+    aims = ", ".join(f"{k} {v['aim']:.3f} em" for k, v in white.items())
+    if gates.get("raised_n_fixed_pitch"):
+        return (label, "N/A", True, "Fixed-pitch font: the raised letter keeps its place in the cell, as designers set their own.")
+    far = gates["raised_n_far"]
+    touch = gates.get("raised_n_touch") or []
+    loose = gates.get("raised_n_loose") or []
+    manner = [k for k, v in white.items() if v.get("joined")]
+    if far or touch or loose:
+        def letters(rows, value):
+            """One entry per letter and raised letter: the tone forms of a letter are counted, not listed."""
+            seen = {}
+            for row in rows:
+                key = "".join(c for c in unicodedata.normalize("NFD", row[0]) if not unicodedata.combining(c) or c in "\u0358\u0324")
+                key = unicodedata.normalize("NFC", key)
+                if key not in seen:
+                    seen[key] = [row[0], value(row), 0]
+                seen[key][2] += 1
+            out = [(f"{key if n > 1 else t} {v}".strip()) + (f" ({n} tone forms)" if n > 1 else "") for key, (t, v, n) in list(seen.items())[:8]]
+            return "; ".join(out) + (" …" if len(seen) > 8 else "")
+        parts = []
+        dotted = lambda r: "\u0324" in unicodedata.normalize("NFD", r[0])
+        far_poj, far_low = [r for r in far if not dotted(r)], [r for r in far if dotted(r)]
+        if far_poj:
+            parts.append("Further from its letter than the font's ordinary letters stand from each other (that white: " + aims + "): "
+                         + letters(far_poj, lambda r: f"+{r[2]:.3f} em") + ".")
+        if far_low:
+            parts.append("Further from o̤ or ṳ than from the plain letter: " + letters(far_low, lambda r: f"+{r[2]:.3f} em") + ".")
+        if touch:
+            parts.append("Touching the letter before it: " + letters(touch, lambda r: f"(clear after {r[3]:.3f} em)") + "."
+                         + (" This face draws writing rules with every glyph: a move to the right by kerning would break them. After o̤ and ṳ, sup_near.py --out extends the filler rules (guidefill.N) that the font has for o and u; other touching pairs stay."
+                            if gates.get("raised_n_ruled") else ""))
+        if loose:
+            parts.append("A tone mark is not placed on its letter by any rule and hangs after it: " + letters(loose, lambda r: "")
+                         + ". Kerning would carry the mark along; it needs an anchor on this form of the letter.")
+        counts = gates.get("raised_n_counts") or {"far": len(far), "touch": len(touch), "loose": len(loose)}
+        if sum(counts.values()) > len(far) + len(touch) + len(loose):
+            parts.append(f"(In all {counts['far']} too far, {counts['touch']} touching, {counts['loose']} loose; evidence.json lists the first 40 of each.)")
+        return (label, f"Review ({sum(counts.values())})", True,
+                " ".join(parts) + " Look at khòaⁿ siaⁿ-im sìⁿ-miâ SIAᴺ-IM; `sup_near.py FONT --out DST` moves the far and the touching pairs by kerning.")
+    return (label, "Pass", True,
+            "After every vowel with every tone, and after h, the raised letter stands no more than 0.05 em further off "
+            "than the font's ordinary letters stand from each other (that white: " + aims + "), except under the diagonal of A and "
+            "where it has no room to come nearer, "
+            + ("and the letters of this font touch each other by design, the raised letter too."
+               if manner else "and it touches none of them."))
 
 
 def apply_scope(gates: dict, scope: dict) -> dict:
@@ -251,6 +311,7 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
         ("Context × feature sweep (I-01/I-03/I-05–I-10)", "Pass" if not gates["context_sweep_flags"] else f"Flagged ({len(gates['context_sweep_flags'])})", not gates["context_sweep_flags"], f"{len(gates['features'])} exposed features checked." if not gates["context_sweep_flags"] else "; ".join(f"{f}:{r}({t})" for f, t, r in gates["context_sweep_flags"][:5])),
         neighbor_gate_row(gates),
         style_gate_row(gates),
+        raised_n_gate_row(gates),
         ("Composite hmtx.lsb == xMin (I-09)", ("N/A" if not is_glyf else ("Pass" if not gates["lsb_mismatches"] else f"Fail ({len(gates['lsb_mismatches'])})")), not gates["lsb_mismatches"], "Non-glyf (CFF) font (N/A)." if not is_glyf else ("All POJ glyphs aligned to actual bounds." if not gates["lsb_mismatches"] else str(gates["lsb_mismatches"][:4]))),
         ("Original latn features kept (I-10)", ("N/A" if not has_orig else ("Pass" if not gates["lost_original_features"] else "Fail")), not gates["lost_original_features"], "No --original reference provided (N/A)." if not has_orig else ("All original GSUB/GPOS features intact." if not gates["lost_original_features"] else ", ".join(gates["lost_original_features"]))),
         ("Monospace cell width (I-11)", "Pass" if not gates["monospace_mismatches"] else "Fail", not gates["monospace_mismatches"], (f"Fixed {gates['monospace_cell']} units." if gates["monospace_cell"] else "Proportional font (N/A).") if not gates["monospace_mismatches"] else str(gates["monospace_mismatches"])),

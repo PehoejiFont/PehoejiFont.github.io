@@ -1641,9 +1641,22 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
         # Skip unstyled native .sups glyphs whose slant differs sharply from base N/n (e.g. upright stub in slanted face)
         return abs(glyph_slant_slope(base_gn) - glyph_slant_slope(sup_gn)) <= 0.08
 
+    def _first_script_sup(base_gn, sup_gn):
+        # The raised N / n of the two scripts used before this tool (2026-11/12): a 0.58 copy whose side bearings were
+        # taken from the advance of the FULL-SIZE letter (0.12 / 0.18, at least 48 / 72 units, or 0.10 / 0.16, 40 / 60),
+        # which left a hole before the hyphen ("SIA(N)-IM"). It is our own old drawing, so draw it again.
+        if mono_cell or not base_gn or not sup_gn or base_gn == sup_gn or backend.is_empty(sup_gn) or backend.is_empty(base_gn):
+            return False
+        a_, b_, adv_ = backend.get_bbox(sup_gn), backend.get_bbox(base_gn), backend.hmtx[base_gn][0]
+        lsb_, rsb_ = a_[0], backend.hmtx[sup_gn][0] - a_[2]
+        if any(abs((a_[k_ + 2] - a_[k_]) - 0.58 * (b_[k_ + 2] - b_[k_])) > 3 for k_ in (0, 1)):
+            return False
+        return any(abs(lsb_ - max(x_ * adv_, l_)) <= 2.5 and abs(rsb_ - max(y_ * adv_, r_)) <= 2.5
+                   for x_, y_, l_, r_ in ((0.12, 0.18, 48, 72), (0.10, 0.16, 40, 60)))
+
     _, sups_map = get_feature_single_subst(font, "sups")
     g_207F = name_from_cp(0x207F)
-    if not g_207F or backend.is_empty(g_207F):
+    if not g_207F or backend.is_empty(g_207F) or _first_script_sup(g_n, g_207F):
         g_207F = "uni207F"
         cand_nsup = sups_map.get(g_n)
         native_nsup = cand_nsup if sup_matches_parent(g_n, cand_nsup) else None
@@ -1673,7 +1686,7 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
             added_glyphs.append(g_207F)
 
     g_1D3A = name_from_cp(0x1D3A)
-    if not g_1D3A or backend.is_empty(g_1D3A):
+    if not g_1D3A or backend.is_empty(g_1D3A) or _first_script_sup(g_N, g_1D3A):
         g_1D3A = "uni1D3A"
         cand_Nsup = sups_map.get(g_N)
         native_Nsup = cand_Nsup if sup_matches_parent(g_N, cand_Nsup) else None
@@ -2676,6 +2689,8 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
                     if tuck >= max(1, u(0.025)):
                         pair_map.setdefault(sup_gn, {})[g_hyphen] = -tuck
 
+        if "kern" in font and not _gpos_has_kern(font):
+            pair_map = {}  # only a legacy kern table: a GPOS kern feature would switch the font's own kerning off
         if pair_map:
             first_sorted = sorted(pair_map.keys(), key=font.getGlyphID)
             st = ot.PairPos()
@@ -2921,7 +2936,7 @@ def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: i
                 why = "native-overlap"
             elif not single and (len(h["ng"]) != 1 or tg_marks[0] or not all(tg_marks[1:])):
                 why = "decomposed"
-            elif scan.joined(h["neigh"], h["target_nfd"][0], h["side"]):
+            elif h.get("joined") or scan.joined(h["neigh"], h["target_nfd"][0], h["side"]):
                 why = "joined"
             elif text in accepted and h["gap"] <= accepted[text][2] + 1:
                 why = "unresolved"  # the kern is applied but the mark did not move away: take it out again

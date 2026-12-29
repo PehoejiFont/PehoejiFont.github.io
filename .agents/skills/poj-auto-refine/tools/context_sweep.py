@@ -312,6 +312,34 @@ def _span_gap(a, b, rh, limit):
     return best
 
 
+def _sub_spans(a, b, pad, rows=1):
+    """Row-span ink `a` without what lies within `pad` units (and `rows` rows) of ink `b`."""
+    if not a or not b:
+        return a
+    out = {}
+    for r, spans in a.items():
+        cut = sorted((b0 - pad, b1 + pad) for r2 in range(r - rows, r + rows + 1) for b0, b1 in b.get(r2, ()))
+        if not cut:
+            out[r] = list(spans)
+            continue
+        keep = []
+        for s0, s1 in spans:
+            x = s0
+            for c0, c1 in cut:
+                if c1 <= x or c0 >= s1:
+                    continue
+                if c0 > x:
+                    keep.append((x, c0))
+                x = max(x, c1)
+                if x >= s1:
+                    break
+            if x < s1:
+                keep.append((x, s1))
+        if keep:
+            out[r] = keep
+    return out
+
+
 class NeighborScan:
     """Tone mark vs. neighbouring letter clearance on one built font, default features (I-03, I-04, I-06, I-07).
 
@@ -329,6 +357,8 @@ class NeighborScan:
         self.rh = self.upm / 400.0
         self.touch, self.tight = NEIGHBOR_TOUCH * self.upm, NEIGHBOR_TIGHT * self.upm
         self._rows, self._top, self._native, self._ext, self._joined = {}, {}, {}, {}, {}
+        self._conn = {}
+        self._filler = {}
 
     def shape(self, text):
         buf = hb.Buffer()
@@ -405,23 +435,77 @@ class NeighborScan:
             self._top[ch] = box
         return self._top[ch]
 
-    def mark_ink(self, tg, target_nfd, origin_x):
+    def is_filler(self, gid, adv):
+        """A spacing glyph that draws nothing but full-width horizontal rules: the guide-line filler that a
+        'Guides' school font puts after o͘ to carry its ruled lines under the dot. Never mark ink."""
+        if gid not in self._filler:
+            rows = self.rows(gid)
+            tol = 0.01 * self.upm
+            self._filler[gid] = bool(rows) and adv > 0 and all(
+                len(sp) == 1 and sp[0][0] <= tol and sp[0][1] >= adv - tol for sp in rows.values())
+        return self._filler[gid]
+
+    def _upper(self, bases, top, right, origin_x, dot_right):
+        """What base glyphs draw above the bare letter's top (with dot_right: also right of its right edge)."""
+        slack = 0.015 * self.upm
+        ink = {}
+        for r, spans in self.placed(bases, min_y=top + slack).items():
+            ink.setdefault(r, []).extend(spans)
+        if dot_right:
+            for r, spans in self.placed(bases, min_y=0.5 * top, min_x=origin_x + right + slack).items():
+                ink.setdefault(r, []).extend(spans)
+        return ink
+
+    def connector(self, text, c0, tlen, target_nfd, toned):
+        """Joining stroke of the base letter in a connected script -> (ink, glyph ids). It belongs to the
+        letter, not to the tone mark. Found from the *untoned* letter in this same context: (a) zero-width
+        glyphs that the untoned letter gets as well (Playwrite draws o -> t as a separate connector glyph),
+        (b) what the untoned letter draws above its bare top (for U+0358: right of it) in context but not
+        when it stands alone. Ink is at the toned cluster's position; empty in ordinary fonts."""
+        key = (text, c0)
+        if key in self._conn:
+            return self._conn[key]
+        out, gids = {}, frozenset()
+        base = target_nfd[0]
+        box = self.base_box(base)
+        toned_bases = [x for x in toned if not self.is_mark(x[0], x[4])]
+        g = self.shape(text[:c0] + base + text[c0 + tlen:]) if box and toned_bases else None
+        if g and not any(x[0] == 0 for x in g) and any(x[1] != c0 for x in g):
+            gids = frozenset(x[0] for x in g if x[1] == c0 and self.is_mark(x[0], x[4]))
+            out = self.placed([x for x in toned if x[0] in gids and self.is_mark(x[0], x[4])])
+            tg = [x for x in g if x[1] == c0 and not self.is_mark(x[0], x[4])]
+            alone = [x for x in (self.shape(base) or []) if not self.is_mark(x[0], x[4])]
+            if tg and alone and tuple(x[0] for x in tg) != tuple(x[0] for x in alone):
+                top, right = box
+                dot_right = "\u0358" in target_nfd
+                o = min(x[2] for x in tg)
+                up = self._upper(tg, top, right, o, dot_right)
+                if up:
+                    a0 = min(x[2] for x in alone)
+                    own = self._upper([(x[0], x[1], x[2] - a0 + o, x[3], x[4]) for x in alone], top, right, o, dot_right)
+                    up = _sub_spans(up, own, 0.006 * self.upm)  # the dot of i / j is the letter's own, not a join
+                    dx = min(x[2] for x in toned_bases) - o
+                    for r, sp in up.items():
+                        out.setdefault(r, []).extend((s0 + dx, s1 + dx) for s0, s1 in sp)
+        self._conn[key] = (out, gids)
+        return self._conn[key]
+
+    def mark_ink(self, tg, target_nfd, origin_x, conn=None, conn_gids=()):
         """Ink of the tone mark / o͘ dot inside the target cluster: the mark glyphs, plus whatever a precomposed
         or ligature glyph draws above the top (for U+0358: right) of its bare base letter. For a plain i this
-        is its dot."""
+        is its dot. `conn` / `conn_gids` (see connector) are the letter's joining stroke and are left out."""
         box = self.base_box(target_nfd[0])
         if box is None:
             return None
         top, right = box
-        slack = 0.015 * self.upm
-        marks = [x for x in tg if self.is_mark(x[0], x[4])]
-        bases = [x for x in tg if not self.is_mark(x[0], x[4])]
+        marks = [x for x in tg if self.is_mark(x[0], x[4]) and x[0] not in conn_gids]
+        bases = [x for x in tg if not self.is_mark(x[0], x[4]) and not self.is_filler(x[0], x[4])]
         ink = self.placed(marks, min_y=0.5 * top)
-        for r, spans in self.placed(bases, min_y=top + slack).items():
+        up = self._upper(bases, top, right, origin_x, "\u0358" in target_nfd)
+        if conn:
+            up = _sub_spans(up, conn, 0.006 * self.upm)
+        for r, spans in up.items():
             ink.setdefault(r, []).extend(spans)
-        if "\u0358" in target_nfd:
-            for r, spans in self.placed(bases, min_y=0.5 * top, min_x=origin_x + right + slack).items():
-                ink.setdefault(r, []).extend(spans)
         return ink
 
     def _split(self, text, cut):
@@ -472,7 +556,8 @@ class NeighborScan:
 
     def measure(self, text, c0, tlen, target_nfd, limit=None):
         """Shape `text` whose characters [c0, c0+tlen) are the toned cluster -> None when the pair cannot be
-        told apart or is further apart than `limit`, else {gap, tg, ng, mark, nb}."""
+        told apart or is further apart than `limit`, else {gap, tg, ng, mark, nb, joined}; `joined` is True
+        when the letter's joining stroke reaches the neighbour (a connected script: never kern that open)."""
         limit = self.tight if limit is None else limit
         g = self.shape(text)
         if not g or any(x[0] == 0 for x in g):
@@ -481,15 +566,18 @@ class NeighborScan:
         ng = [x for x in g if not (c0 <= x[1] < c0 + tlen)]
         if not tg or not ng:
             return None  # ligated across the pair; nothing to tell apart
-        res = {"gap": limit, "tg": tg, "ng": ng, "mark": None, "nb": None}
+        res = {"gap": limit, "tg": tg, "ng": ng, "mark": None, "nb": None, "joined": False}
         tb, nbx = self.bbox(tg), self.bbox(ng)
         if tb is None or nbx is None or max(nbx[0] - tb[2], tb[0] - nbx[2], nbx[1] - tb[3], tb[1] - nbx[3]) >= limit:
             return res  # the two clusters' boxes are already further apart than the limit
-        mark = self.mark_ink(tg, target_nfd, min(x[2] for x in tg))
+        conn, conn_gids = self.connector(text, c0, tlen, target_nfd, tg)
+        mark = self.mark_ink(tg, target_nfd, min(x[2] for x in tg), conn, conn_gids)
         if not mark:
             return res
         nb = self.placed(ng)
-        res.update(gap=_span_gap(mark, nb, self.rh, limit), mark=mark, nb=nb)
+        lim = 0.004 * self.upm
+        res.update(gap=_span_gap(mark, nb, self.rh, limit), mark=mark, nb=nb,
+                   joined=bool(conn) and _span_gap(conn, nb, self.rh, lim) < lim)
         return res
 
     def pairs(self):

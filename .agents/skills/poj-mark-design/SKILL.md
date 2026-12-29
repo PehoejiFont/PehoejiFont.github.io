@@ -39,7 +39,14 @@ python3 <SKILL_DIR>/tools/style_check.py OUTPUT_FONT --original BACKUP_FONT --ou
 python3 <SKILL_DIR>/tools/style_fit.py BUILT_FONT OUTPUT_FONT --original BACKUP_FONT --report style_fit.json
 ```
 
-`style_mismatches` must be empty before the font goes to review: draw what `style_fit.py` could not (textured, pixel, outlined and shadowed faces, the weight of `ⁿ`/`ᴺ`) from the font's own acute, hyphen or dot outlines, never from a plain rectangle.
+`style_mismatches` must be empty before the font goes to review: draw what `style_fit.py` could not (textured, pixel, outlined and shadowed faces, the weight of `ⁿ`/`ᴺ`) from the font's own acute, hyphen or dot outlines, never from a plain rectangle. For the tone-8 bar the bundled tool does this:
+
+```sh
+python3 <SKILL_DIR>/tools/bar_from_own.py BUILT_FONT OUTPUT_FONT BACKUP_FONT [--height 1.3] [--turn shear] [--lean DEG] [--fit trim]
+python3 <SKILL_DIR>/tools/style_sheet.py OUTPUT_FONT --original BACKUP_FONT --out style-sheet.png
+```
+
+An empty `style_mismatches` does not end the style work. Open `style-sheet.png` (the original's own accents, the added marks, then own and added side by side, per case) and compare at that size: the measurements pass raised letters as bold as the letter, bars up to 2.4x the own acute, rods beside pen-cut accents and dots copied from a slash-shaped tittle, and a reader sees all of them. The knowledge file lists the hand techniques per mark and the faults a style repair itself introduces (bar variants left behind, new neighbour collisions, stale side bearings).
 
 Known limits of `style_fit.py`: capitals that take the lowercase mark glyph through `GPOS` (no precomposed composite) cannot get their own drawing and are listed under `left`; CFF fonts (`.otf`) are checked but never fitted, so every style item there is hand work. The gate still flags both.
 
@@ -59,4 +66,4 @@ Confirm all checks below pass before handing the font to Stage 2 visual reportin
 2. **Metric & table integrity (`I-09`, `I-11`)**: `hmtx.lsb == glyf.xMin` on every touched/POJ `glyf` glyph; `vmtx` populated for every glyph on CJK fonts while preserving all existing Hanji glyphs unmodified; exact ASCII `cell_width` preserved on monospace fonts; `COLR` v0 composite layers mirrored (review `COLR` v1 / `SVG` / newly synthesized colour glyphs manually when present).
 3. **OpenType preservation (`I-10`)**: `--` renders as two separate hyphens (`o̍h--o͘h`); `fi̍t` and `fi̊` compose ahead of native `fi` ligatures; all pre-existing `latn`/`DFLT` features survive; `smcp`/`c2sc`/`ss##`/`salt`/`fina` keep marks attached and `i` dotless.
 4. **Deterministic sweep clean**: Run `python3 <SKILL_DIR>/tools/context_sweep.py OUTPUT_FONT --original BACKUP_FONT --out sweep.json` (`context_sweep.py` always exits `0`) and confirm `0/1 faces flagged` on stderr, all gate arrays empty (`missing_codepoints`, `normalization_failures`, `monospace_mismatches`, `lsb_mismatches`, `vmtx_missing_count == 0`, `lost_original_features`, `context_sweep_flags`, `neighbor_collisions`), and `double_hyphen_preserved: true`. `neighbor_collisions` lists tone marks that touch the letter beside them (`jī`, `Tī`, `chiū`, `īⁿ`): `build_poj.py` kerns these apart itself (`--neighbor-kerns-only` for an already built font); for the pairs it reports under `neighbor_clearance.left`, narrow or move the mark until the list is empty, and look at every `neighbor_advisory` pair at reading size.
-5. **Style of the added marks (`I-06`, `I-03`, `I-04`)**: Run `style_check.py` as above (`context_sweep.py` does not include it) and confirm `0 style mismatch(es)`; judge by eye every `advisory` and `not compared` line.
+5. **Style of the added marks (`I-06`, `I-03`, `I-04`)**: Run `style_check.py` as above (`context_sweep.py` does not include it) and confirm `0 style mismatch(es)`; judge by eye every `advisory` and `not compared` line, and then the style sheet of the face as a whole (`style_sheet.py`): a clean report is not a judgement of the drawing. Then run `sup_near.py OUTPUT_FONT`: it lists every vowel after which `ⁿ` / `ᴺ` stands further off than the font's ordinary letters stand from each other, and every pair where it touches the letter before it; `sup_near.py OUTPUT_FONT --out FIXED_FONT` moves those by kerning (monospaced fonts are left alone). Look at `khòaⁿ siaⁿ-im sìⁿ-miâ SIAᴺ-IM` before and after.

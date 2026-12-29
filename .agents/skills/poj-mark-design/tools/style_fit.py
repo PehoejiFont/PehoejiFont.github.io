@@ -18,7 +18,8 @@ accent, the hyphen; lowercase and capitals apart) and changes every ADDED mark t
   height   bar more than 2x as tall as the own acute / grave of its case (1.5x in a face with capital-size accents):
            shortened to 1.6x, never below 2.4x its own thickness or 12% of the em, so that it still reads as a line
   dot      U+0358 dot solid where the own dot is hollow (or the reverse), or round where the own dot is square /
-           diamond: replaced by the font's own dot outline at the same size and centre
+           diamond: replaced by the font's own dot outline at the same size and centre (a font without any dot
+           on a letter is compared with its full stop for hollow against solid only)
   double   double acute with fewer strokes than two own acutes of its case, or of another size: two copies of the
            font's own acute of that case, side by side
   below    U+0324 dots solid where the own diaeresis of that case is hollow (or the reverse): the own diaeresis
@@ -206,6 +207,59 @@ def _mark_glyph_of(face, font, base, cp):
     return None, None
 
 
+def _lean(glyph, glyf, upright):
+    """Sideways drift of a stroke per unit of length, from the centres of its two halves."""
+    g = copy.deepcopy(glyph)
+    g.recalcBounds(glyf)
+    pts = list(g.coordinates)
+    k = 1 if upright else 0
+    mid = ((g.yMin + g.yMax) if upright else (g.xMin + g.xMax)) / 2.0
+    lo, hi = [p for p in pts if p[k] <= mid], [p for p in pts if p[k] > mid]
+    if not lo or not hi:
+        return 0.0
+    c = lambda ps, i: sum(p[i] for p in ps) / len(ps)
+    return (c(hi, 1 - k) - c(lo, 1 - k)) / max(1e-6, c(hi, k) - c(lo, k))
+
+
+def _variants_of(font, orig_names, rev, mark, case, upright):
+    """Other added glyphs that draw the same mark for the same case as `mark`: forms cut shorter for a tall neighbour
+    (`.h395`, `.low90`), narrow forms for i. Found by use, not by name: one plain stroke of similar thickness and the
+    same lean that added composites of that case, and of no other, carry. In a font with glyph names the name must
+    also begin like the mark's."""
+    glyf = font["glyf"]
+    mb = _bounds(font, mark)
+    if mb is None or glyf[mark].numberOfContours != 1:
+        return []
+    side = lambda b: ((b[2] - b[0]), (b[3] - b[1])) if upright else ((b[3] - b[1]), (b[2] - b[0]))
+    m_thick, m_len = side(mb)
+    m_lean = _lean(glyf[mark], glyf, upright)
+    root = mark.split(".")[0]
+    users = {}
+    for gname in glyf.keys():
+        g = glyf[gname]
+        if gname in orig_names or not g.isComposite():
+            continue
+        bcp = _base_cp(font, gname, rev)
+        for c in g.components[1:]:
+            users.setdefault(c.glyphName, []).append(bcp is not None and chr(bcp).isupper())
+    out = []
+    for vname, ups in users.items():
+        g = glyf[vname]
+        if vname == mark or vname in orig_names or g.isComposite() or g.numberOfContours != 1:
+            continue
+        if any(ups) != (case == "upper") or not all(u == ups[0] for u in ups):
+            continue
+        if not vname.startswith("glyph") and not root.startswith("glyph") and not vname.startswith(root):
+            continue
+        thick, length = side(_bounds(font, vname))
+        if not (0.6 * m_thick <= thick <= 1.6 * m_thick) or length < (1.25 if upright else 1.5) * thick:
+            continue
+        if abs(_lean(g, glyf, upright) - m_lean) > 0.12:
+            continue
+        out.append(vname)
+    return sorted(out)
+
+
 def _new_glyph_name(glyf, mark):
     target, k = mark + ".case", 1
     while target in glyf.keys():
@@ -246,15 +300,23 @@ def _cbox(contour):
     return (min(xs), min(ys), max(xs), max(ys))
 
 
-def _own_mark_contours(orig, variations, pairs):
-    """Outline of a mark the font draws itself: the contours a precomposed letter has and its bare letter has not."""
+def _own_mark_contours(orig, variations, pairs, want):
+    """Outline of a mark the font draws itself: the contours a precomposed letter has and its bare letter has not.
+    `want` is that mark as style_check.py measured it; what is lifted must have its size, or it is not the mark
+    (in a face of several layers the shadow of the letter is left over as well)."""
     cmap = orig.getBestCmap() or {}
     gs = orig.getGlyphSet(location=variations) if (variations and "fvar" in orig) else orig.getGlyphSet()
+    slack = 0.02 * orig["head"].unitsPerEm
     for comp_cp, base_cp in pairs:
         if comp_cp in cmap and base_cp in cmap:
             cc, bc = _contours_of(gs, cmap[comp_cp]), _contours_of(gs, cmap[base_cp])
             rest = _minus(cc, bc)
-            if rest is not None and 1 <= len(rest) <= 6:
+            if rest is None or not (1 <= len(rest) <= 6):
+                continue
+            boxes = [_cbox(c) for c in rest]
+            w = max(q[2] for q in boxes) - min(q[0] for q in boxes)
+            h = max(q[3] for q in boxes) - min(q[1] for q in boxes)
+            if abs(w - want["w"]) <= max(slack, 0.2 * want["w"]) and abs(h - want["h"]) <= max(slack, 0.2 * want["h"]):
                 return rest, cmap[comp_cp]
     return None, None
 
@@ -325,7 +387,7 @@ DIERESIS_PAIRS = {"lower": ((0xE4, 0x61), (0xF6, 0x6F), (0xFC, 0x75), (0xEB, 0x6
                   "upper": ((0xC4, 0x41), (0xD6, 0x4F), (0xDC, 0x55), (0xCB, 0x45))}
 
 
-def _own_dot_glyph(orig, built_font, size, centre, variations=None):
+def _own_dot_glyph(orig, built_font, size, centre, variations=None, want=None):
     """The font's own dot as a TrueType glyph centred on `centre`, with the silhouette area of a round dot of
     diameter `size`. Taken from where the font really draws a dot accent (ė, ż, ċ, ġ, then the dot of i), because
     the full stop may be another shape; only then from the spacing dot accent or the full stop."""
@@ -339,13 +401,46 @@ def _own_dot_glyph(orig, built_font, size, centre, variations=None):
         if comp_cp in cmap and base_cp in cmap:
             rest = _minus(_contours_of(gs, cmap[comp_cp]), _contours_of(gs, cmap[base_cp]))
             if rest is not None and 1 <= len(rest) <= 3:
+                boxes = [_cbox(c) for c in rest]
+                w = max(q[2] for q in boxes) - min(q[0] for q in boxes)
+                h = max(q[3] for q in boxes) - min(q[1] for q in boxes)
+                slack = 0.02 * orig["head"].unitsPerEm
+                if want and not (abs(w - want["w"]) <= max(slack, 0.25 * want["w"])
+                                 and abs(h - want["h"]) <= max(slack, 0.25 * want["h"])):
+                    continue                   # not the dot that was measured: a layer or a piece of the letter
                 found, src = rest, cmap[comp_cp]
+                break
+    if found is None:
+        # one dot of the font's own diaeresis: the accent dot of a font that sets no dot accent on a letter
+        for comp_cp, base_cp in ((0xE4, 0x61), (0xF6, 0x6F), (0xEB, 0x65), (0xC4, 0x41), (0xD6, 0x4F)):
+            if comp_cp in cmap and base_cp in cmap:
+                rest = _minus(_contours_of(gs, cmap[comp_cp]), _contours_of(gs, cmap[base_cp]))
+                if rest is None or not 2 <= len(rest) <= 6:
+                    continue
+                boxes = [_cbox(c) for c in rest]
+                mid = (min(q[0] for q in boxes) + max(q[2] for q in boxes)) / 2.0
+                one = [c for c, q in zip(rest, boxes) if (q[0] + q[2]) / 2.0 < mid]
+                if not one or len(one) == len(rest):
+                    continue
+                boxes = [_cbox(c) for c in one]
+                w = max(q[2] for q in boxes) - min(q[0] for q in boxes)
+                h = max(q[3] for q in boxes) - min(q[1] for q in boxes)
+                slack = 0.02 * orig["head"].unitsPerEm
+                if want and not (abs(w - want["w"]) <= max(slack, 0.25 * want["w"])
+                                 and abs(h - want["h"]) <= max(slack, 0.25 * want["h"])):
+                    continue
+                found, src = one, cmap[comp_cp]
                 break
     if found is None:
         for cp in (0x2D9, 0x307, 0x2E):
             if cp in cmap:
                 cc = [c for c in _contours_of(gs, cmap[cp]) if any(args for _o, args in c)]
                 if 1 <= len(cc) <= 3:
+                    boxes = [_cbox(c) for c in cc]
+                    w = max(q[2] for q in boxes) - min(q[0] for q in boxes)
+                    h = max(q[3] for q in boxes) - min(q[1] for q in boxes)
+                    if want and not (0.75 <= (w / max(h, 1e-6)) / (want["w"] / max(want["h"], 1e-6)) <= 1.33):
+                        continue               # another shape than the dot the font puts on its letters
                     found, src = cc, cmap[cp]
                     break
     if not found:
@@ -439,7 +534,7 @@ def apply(built_path, out_path, orig_path, variations=None):
             want_size = big and lc is not None and size_now < 0.8 * own_scale
             ob = _bounds(font, mark)
             cx, y0 = (ob[0] + ob[2]) / 2.0, ob[1]
-            new, detail = None, None
+            new, detail, variant = None, None, None
             if want_lines or want_size:
                 if name == "bar":
                     height = band_h if (want_size or (want_lines and m["h"] < 0.9 * band_h and case == "upper")) else m["h"]
@@ -448,6 +543,8 @@ def apply(built_path, out_path, orig_path, variations=None):
                     k, t = (n, stroke) if multi else (1, max(stroke, m["stroke"]))
                     new = draw_strokes(glyf, k, t, gap, height, cx, y0, True, rounded)
                     detail = {"why": "lines" if want_lines else "case", "lines": k, "stroke": round(t), "gap": round(gap), "height": round(height)}
+                    variant = lambda vb, _g, k=k, t=t, gap=gap, height=height, rounded=rounded: draw_strokes(
+                        glyf, k, t, gap, min(vb[3] - vb[1], height), (vb[0] + vb[2]) / 2.0, vb[1], True, rounded)
                 elif name == "macron":
                     width = m["w"]
                     if want_size:
@@ -455,6 +552,8 @@ def apply(built_path, out_path, orig_path, variations=None):
                     k, t = (n, stroke) if multi else (1, m["stroke"])
                     new = draw_strokes(glyf, k, t, gap, width, cx, y0, False, rounded)
                     detail = {"why": "lines" if want_lines else "case", "lines": k, "stroke": round(t), "gap": round(gap), "width": round(width)}
+                    variant = lambda vb, _g, k=k, t=t, gap=gap, s=width / max(1.0, m["w"]), rounded=rounded: draw_strokes(
+                        glyf, k, t, gap, (vb[2] - vb[0]) * s, (vb[0] + vb[2]) / 2.0, vb[1], False, rounded)
                 else:
                     s = (up["tilde"]["w"] / lo["tilde"]["w"]) if ("tilde" in lo and "tilde" in up and lo["tilde"]["w"] > 0) else own_scale
                     t = up["tilde"]["stroke"] if "tilde" in up else m["stroke"]
@@ -465,7 +564,7 @@ def apply(built_path, out_path, orig_path, variations=None):
                 f, new_len, why = 1.0, None, []
                 thk, own_thk = sc.thickness(m), sc._median([sc.thickness(x) for x in straight])
                 own_thin = sc._median([sc.thickness(x, "thin") for x in straight])
-                sure = all(x.get("how") != "clipped" for x in straight) and m.get("how") != "clipped"
+                sure = all(sc.exact(x) for x in straight) and sc.exact(m)
                 if sure and thk and own_thk and own_thin:
                     r_min, r_max, goal = own_thin, max(own_thk, s90), own_thk
                     if name == "macron" and hyphen and hyphen.get("lines") == 1 and hyphen["w"] > 1.5 * hyphen["h"]:
@@ -503,11 +602,24 @@ def apply(built_path, out_path, orig_path, variations=None):
                     else:
                         detail = {"why": "+".join(why), "thickness": round(f * thk),
                                   "length": round(new_len if new_len else (m["h"] if name == "bar" else m["w"]))}
+
+                        def variant(vb, g, f=f, new_len=new_len, up=(name == "bar"), new=new):
+                            # a shorter bar keeps its length (it was cut for a neighbour); a taller one takes the new drawing
+                            if up and new_len and vb[3] - vb[1] > 1.02 * new_len:
+                                v = copy.deepcopy(new)
+                                v.recalcBounds(glyf)
+                                dx, dy = round((vb[0] + vb[2]) / 2.0 - (v.xMin + v.xMax) / 2.0), round(vb[1] - v.yMin)
+                                v.coordinates.translate((dx, dy))
+                                v.recalcBounds(glyf)
+                                return v
+                            return adjust_stroke(g, glyf, up, f, None) if abs(f - 1.0) > 0.03 else None
             if new is not None:
-                plans[(case, name)] = (mark, new, detail, ob)
+                plans[(case, name)] = (mark, new, detail, ob, variant)
 
     # write the plans: lowercase in place; capitals in place when they have their own glyph, else in a .case glyph
-    for (case, name), (mark, new, detail, ob) in sorted(plans.items()):
+    siblings = {(case, name): _variants_of(font, orig_names, rev, plan[0], case, name == "bar")
+                for (case, name), plan in plans.items() if plan[4] and name in ("bar", "macron")}
+    for (case, name), (mark, new, detail, ob, variant) in sorted(plans.items()):
         cp = sc.MARKS[name][0]
         lower_mark, _ = _mark_glyph_of(bface, font, "a", cp)
         _um, ucomp = _mark_glyph_of(bface, font, "A", cp)
@@ -540,8 +652,22 @@ def apply(built_path, out_path, orig_path, variations=None):
                         c.x, c.y = c.x + dx, c.y + dy
                         touched.add(gname)
         report[f"{name} ({case})"] = dict(detail, glyph=target)
+        # the other glyphs of this mark in the same case (cut shorter for a neighbour, narrow for i) follow, so that
+        # one case does not end up with bars of two heights or weights
+        done = []
+        for vname in siblings.get((case, name), []):
+            if vname in touched or vname == target:
+                continue
+            g = variant(_bounds(font, vname), pristine_glyph(vname))
+            if g is None:
+                continue
+            glyf[vname] = g
+            touched.add(vname)
+            done.append(vname)
+        if done:
+            report[f"{name} ({case})"]["variants"] = done
     # a lowercase mark changed in place while the capitals share its glyph and wanted no change: keep theirs
-    for (case, name), (mark, new, detail, ob) in sorted(plans.items()):
+    for (case, name), (mark, new, detail, ob, _variant) in sorted(plans.items()):
         if case != "lower" or ("upper", name) in plans:
             continue
         cp = sc.MARKS[name][0]
@@ -574,14 +700,19 @@ def apply(built_path, out_path, orig_path, variations=None):
         d = data["built"][case].get("dot0358")
         if not d or not d.get("added") or case == "upper" and "dot (lower)" in report:
             continue
-        own = data["own"][case].get("dotaccent") or data["glyphs"].get("tittle") or data["glyphs"].get("period")
-        if not own or own.get("solid") is None or d.get("solid") is None:
+        rname, own = sc.dot_reference(data["own"], data["glyphs"], case)   # the same dot style_check.py compares with
+        if not own or d.get("solid") is None or sc._pixel(own) or d["contours"] > 6 or own["contours"] > 6:
             continue
         hollow_mismatch = (own["solid"] < sc.SOLID_HOLLOW) != (d["solid"] < sc.SOLID_HOLLOW)
-        shape_mismatch = (min(own["solid"], d["solid"]) >= 0.9
+        shape_mismatch = (rname != "full stop" and min(own["solid"], d["solid"]) >= 0.9
                           and abs((own.get("boxfill") or 0) - (d.get("boxfill") or 0)) > sc.BOXFILL_GAP)
         if not hollow_mismatch and not shape_mismatch:
             continue
+        if rname != "full stop" and any(
+                (alt["solid"] < sc.SOLID_HOLLOW) == (d["solid"] < sc.SOLID_HOLLOW)
+                and not (min(alt["solid"], d["solid"]) >= 0.9 and abs((alt.get("boxfill") or 0) - (d.get("boxfill") or 0)) > sc.BOXFILL_GAP)
+                for _n, alt in sc.dot_alternatives(data["own"], case)):
+            continue   # it follows one dot of the font's own diaeresis: as good a model as the dot of i
         o = "o" if case == "lower" else "O"
         mark, _comp = _mark_glyph_of(bface, font, o, 0x358)
         if not mark or mark in orig_names or glyf[mark].isComposite() or mark in touched:
@@ -589,7 +720,7 @@ def apply(built_path, out_path, orig_path, variations=None):
         ob = _bounds(font, mark)
         size = max(ob[2] - ob[0], ob[3] - ob[1])
         new, src_name = _own_dot_glyph(orig, font, d.get("diam") or size, ((ob[0] + ob[2]) / 2.0, (ob[1] + ob[3]) / 2.0),
-                                       variations)
+                                       variations, own if rname != "full stop" else None)
         if new is None:
             left[f"dot ({case})"] = "the original has no dot accent or full stop to copy"
             continue
@@ -656,16 +787,17 @@ def apply(built_path, out_path, orig_path, variations=None):
         da, ac = built.get("dblacute"), own.get("acute")
         if not da or not da.get("added") or not ac or sc._pixel(ac) or da["contours"] > 8 or ac["contours"] > 6:
             continue
-        if ac.get("how") == "clipped" or da.get("how") == "clipped" or not ac["h"]:
+        if not sc.exact(ac) or not sc.exact(da) or not ac["h"]:
             continue
         n = ac["lines"] if (ac["lines"] >= 2 and ac["fill"] <= 0.86) else 1
         r = da["h"] / ac["h"]
-        if not ((n >= 2 and da["lines"] < 2 * n) or r < sc.DBL_LOW_ADV or r > sc.DBL_HIGH_ADV):
+        few = n >= 2 and max(da["lines"], da.get("across") or 0) < 2 * n
+        if not (few or r < sc.DBL_LOW_ADV or r > sc.DBL_HIGH_ADV):
             continue
         mark, _comp = _mark_glyph_of(bface, font, base, 0x30B)
         if not mark or mark in orig_names or glyf[mark].isComposite() or mark in touched:
             continue
-        cont, src_name = _own_mark_contours(orig, variations, ACUTE_PAIRS[case])
+        cont, src_name = _own_mark_contours(orig, variations, ACUTE_PAIRS[case], ac)
         if not cont:
             left[f"double acute ({case})"] = "the font's own acute cannot be lifted out of its letters"
             continue
@@ -684,7 +816,7 @@ def apply(built_path, out_path, orig_path, variations=None):
         new = _glyph_from([(cont, (k_upm, 0, 0, k_upm, ox - dx / 2.0, oy)), (cont, (k_upm, 0, 0, k_upm, ox + dx / 2.0, oy))], reverse)
         target = place(case, "double acute", 0x30B, base, new, ob, "bottom")
         if target:
-            report[f"double acute ({case})"] = {"why": "lines" if (n >= 2 and da["lines"] < 2 * n) else "case",
+            report[f"double acute ({case})"] = {"why": "lines" if few else "case",
                                                 "from": src_name, "offset": round(dx), "glyph": target}
 
     # the dots below: the font's own diaeresis of that case where ours is another kind of dot
@@ -699,7 +831,7 @@ def apply(built_path, out_path, orig_path, variations=None):
         mark, _comp = _mark_glyph_of(bface, font, base, 0x324)
         if not mark or mark in orig_names or glyf[mark].isComposite() or mark in touched:
             continue
-        cont, src_name = _own_mark_contours(orig, variations, DIERESIS_PAIRS[case])
+        cont, src_name = _own_mark_contours(orig, variations, DIERESIS_PAIRS[case], ref)
         if not cont:
             left[f"dots below ({case})"] = "the font's own diaeresis cannot be lifted out of its letters"
             continue
@@ -728,6 +860,23 @@ def apply(built_path, out_path, orig_path, variations=None):
         b = _bounds(font, gname)
         if b:
             hmtx[gname] = (hmtx[gname][0], b[0])
+    if "vmtx" in font:
+        # vertical setting: a glyph whose top moved keeps its vertical origin (top side bearing + yMax), so that a
+        # letter with a redrawn mark stays on the line of the letters beside it
+        before = TTFont(str(built_path), lazy=True)
+        had, vmtx = set(before.getGlyphOrder()), font["vmtx"]
+        for gname in touched:
+            b = _bounds(font, gname)
+            if not b or gname not in vmtx.metrics:
+                continue
+            src = gname if gname in had else next((n for n in (gname.rsplit(".case", 1)[0],) if n in had), None)
+            if src is None or src not in before["vmtx"].metrics:
+                continue
+            og = before["glyf"][src]
+            og.recalcBounds(before["glyf"])
+            if og.numberOfContours == 0:
+                continue
+            vmtx[gname] = (vmtx[gname][0], before["vmtx"][src][1] + og.yMax - b[3])
     if "maxp" in font:
         font["maxp"].numGlyphs = len(font.getGlyphOrder())
     font.save(str(out_path))

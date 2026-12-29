@@ -11,9 +11,11 @@ rings above capitals, dots above lowercase), so one global stem weight says noth
   bar U+030D, macron      acute and grave             lines, weight, texture, terminals; bar height band
   breve, caron            tilde (then circumflex)     weight, capital / lowercase size class
   dot U+0358              dot accent, tittle of i     hollow or solid, round / square / diamond, size
+                          (no dot accent on any letter: the tittle or one dot of the diaeresis, either passes)
   double acute U+030B     acute                       two own acutes side by side: line count, height
   dots below U+0324       diaeresis                   hollow or solid; count and width (advisory)
-  superscript n, N        the letters n, N            stroke weight, shape
+  superscript n, N        the letters n, N, and the   stroke weight (the share of the stem the font's own
+                          font's own ª º ¹ / own ⁿ    raised forms keep), shape
 
 Result keys (each item is [code, case, detail]):
   style_mismatches   clear-cut breaks of the font's design: a hard gate (prepare.py maps them to I-06, the dot to
@@ -43,6 +45,10 @@ Usage:
 A variable original is set to the instance the built font was made from (OS/2 weight and width class) unless
 --variations says otherwise. Exit status is always 0. Needs only fontTools and uharfbuzz.
 style_fit.py repairs much of what this check finds on bar, macron, breve, double acute and dots (TrueType only).
+
+A clean report is not a judgement of the drawing. On 1,108 faces this check named hard items in 43 and advisory
+items in 186, and reviewers looking at own-against-added sheets (style_sheet.py) still found a visible difference in
+135 faces that no measurement had flagged. Always look at the sheet as well.
 """
 import argparse
 import json
@@ -59,15 +65,19 @@ WEIGHT_LOW, WEIGHT_LOW_ADV = 0.70, 0.80   # added bar / macron thickness against
 WEIGHT_HIGH, WEIGHT_HIGH_ADV = 1.60, 1.30  # ... against the thickest part of the font's own acute / grave
 CURVE_LOW, CURVE_HIGH = 0.60, 1.80         # stroke of an added breve / caron against its nearest relative (hard)
 CURVE_LOW_ADV, CURVE_HIGH_ADV = 0.70, 1.50
+SUP_AGREE_LOW, SUP_AGREE_HIGH = 0.72, 0.95   # middle of the strokes / stems must agree before sup-weight is hard
 SUP_LOW, SUP_HIGH = 0.55, 1.25             # stroke of the superscript nasal against the letter it is drawn from (hard)
 SUP_LOW_ADV, SUP_HIGH_ADV = 0.62, 1.12
+SUP_OWN_LOW, SUP_OWN_HIGH = 0.80, 1.25     # stem share of the raised letter / stem share of the font's own raised forms (advisory; at 1.12 the rule named 100 faces, nearly all fine by eye)
+SUP_OWN_FULL = 0.88                        # ... "heavier" only for a raised letter that keeps nearly the whole stem
 DOT_SIZE_LOW, DOT_SIZE_HIGH = 0.62, 1.45   # diameter of the U+0358 dot / the font's own dot (advisory)
+DOT_SIZE_HARD_LOW, DOT_SIZE_HARD_HIGH = 0.45, 2.00   # hard, when both dots are cleanly isolated accent dots
 ROUGH_BENDS = 12                           # own marks with this many changes of bending direction are "rough"
 SHARP_GAP = 0.55                           # |sharp(added) - sharp(own)| above this = round against angular terminals
 BOXFILL_GAP = 0.15                         # round (0.785) against square (1.0) or diamond (0.5) dots
 SOLID_HOLLOW = 0.80                        # ink / silhouette below this = hollow or striped blob
 CASE_SCALE, CASE_SCALE_HARD = 1.30, 1.60   # capital accents this much larger than lowercase ones are a size class
-BAND_LOW, BAND_HIGH = 0.50, 3.00           # height of the added bar / height of the font's own acute, same case (hard)
+BAND_LOW, BAND_HIGH = 0.50, 2.40           # height of the added bar / height of the font's own acute, same case (hard)
 BAND_LOW_ADV, BAND_HIGH_ADV = 0.75, 2.00
 DBL_LOW, DBL_HIGH = 0.60, 1.80             # height of the added double acute / the font's own acute, same case (hard)
 DBL_LOW_ADV, DBL_HIGH_ADV = 0.75, 1.40
@@ -366,11 +376,39 @@ def _wpct(items, q):
     return items[-1][0]
 
 
+def _bends(c, eps):
+    """Changes of bending direction along one contour, points closer than `eps` merged first. -> (count, length)"""
+    pts = [c[0]]
+    for p in c[1:]:
+        if math.hypot(p[0] - pts[-1][0], p[1] - pts[-1][1]) >= eps:
+            pts.append(p)
+    if len(pts) > 2 and math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) < eps:
+        pts.pop()
+    if len(pts) < 3:
+        return 0, 0.0
+    m, last, infl, length = len(pts), 0, 0, 0.0
+    for i in range(m):
+        a, b, d = pts[i - 1], pts[i], pts[(i + 1) % m]
+        length += math.hypot(b[0] - a[0], b[1] - a[1])
+        sg = (math.atan2(d[1] - b[1], d[0] - b[0]) - math.atan2(b[1] - a[1], b[0] - a[0]) + math.pi) % (2 * math.pi) - math.pi
+        if abs(sg) > math.radians(4):
+            sgn = 1 if sg > 0 else -1
+            if last and sgn != last:
+                infl += 1
+            last = sgn
+    return infl, length
+
+
 def turning(contours, upm):
-    """-> (sharp share, wiggle, inflections per contour). Points closer than 0.4% of the em are merged first."""
+    """-> (sharp share, wiggle, bends of the main contour). Points closer than 0.4% of the em are merged first.
+
+    Bends (changes of bending direction) tell a rough, hand-made or eroded edge from a clean one. They are counted
+    on the longest contour only, after merging points closer than 1% of the em: specks beside a rough letter have
+    no bends and would pull an average down, and a curve stored as many short straight pieces is not rough."""
     eps = 0.004 * upm
     tot = sharp = 0.0
     n = infl = 0
+    main = max(((_bends(c, 0.010 * upm)) for c in contours), key=lambda t: t[1], default=(0, 0.0))
     for c in contours:
         pts = [c[0]]
         for p in c[1:]:
@@ -399,7 +437,7 @@ def turning(contours, upm):
                 last = sgn
     if not n or tot <= 0:
         return None, None, None
-    return round(sharp / tot, 3), round(tot / (2 * math.pi * n), 3), round(infl / n, 1)
+    return round(sharp / tot, 3), round(tot / (2 * math.pi * n), 3), float(main[0])
 
 
 def measure(contours, upm, blob=False):
@@ -449,6 +487,7 @@ def measure(contours, upm, blob=False):
                 if dd:
                     grid = math.gcd(grid, dd)
     mid = [(x1 - x0, x1 - x0) for i, r in enumerate(rows0) if 0.35 * len(rows0) <= i <= 0.65 * len(rows0) for x0, x1 in r]
+    across = sorted(len(r) for i, r in enumerate(rows0) if 0.2 * len(rows0) <= i <= 0.8 * len(rows0) and r)
     signed = [sum(c[i - 1][0] * c[i][1] - c[i][0] * c[i - 1][1] for i in range(len(c))) / 2.0 for c in contours]
     lead = max(signed, key=abs) if signed else 0.0
     holes = sum(1 for a in signed if a * lead < 0 and abs(a) > 0.02 * abs(lead))   # counters: wound the other way
@@ -459,6 +498,7 @@ def measure(contours, upm, blob=False):
         "lines": int(best[1]), "fill": round(best[2], 3), "sharp": sharp, "wiggle": wiggle,
         "contours": len(contours), "ortho": round(orth / seg, 3) if seg else None,
         "hstem": round(_wpct(mid, 0.5), 1) if mid else None, "holes": holes,
+        "across": across[len(across) // 2] if across else 0,   # strokes a level line crosses (two acutes side by side)
     }
     if blob:
         out["solid"] = round(area / hull, 3) if hull > 0 else None
@@ -493,7 +533,10 @@ def mark_ink(face, base, mark_cp, where="above"):
         elif where == "right":
             small = [c for c in small if (_key(c)[1] + _key(c)[3]) / 2 > bb[1] + 0.45 * (bb[3] - bb[1])]
         if small and len(small) <= 14:
-            return small, "contours"
+            # some contours of the bare letter are not in the cluster: the letter is redrawn there (a lowered or
+            # narrowed capital, a longer exit stroke), and what is left may hold pieces of it.  Not when the size and
+            # place test above set aside as many contours as the letter lost: then only the mark is left (Lobster).
+            return small, ("contours" if len(rest) - len(small) == len(bc) - matched else "redrawn")
         return None, "complex" if small else "merged"
     # the base is redrawn or merged with the mark: cut at the top (or bottom) of the bare letter
     pad = 0.006 * face.upm
@@ -579,6 +622,21 @@ def collect(built, orig):
                                  added=not can_render(orig, b + chr(cp)) if orig is not None else None)
                         data["built"][case][name] = m
                         break
+        # one dot of the font's own diaeresis: the accent dot of fonts that set no dot accent on a letter
+        if orig is not None and data["own"][case].get("dieresis", {}).get("how") == "contours":
+            for b in BASES[case]:
+                ink, how = mark_ink(orig, b, 0x308)
+                if not ink or how != "contours":
+                    continue
+                boxes = [bbox([c]) for c in ink]
+                mid = (min(x[0] for x in boxes) + max(x[2] for x in boxes)) / 2.0
+                left = [c for c, x in zip(ink, boxes) if (x[0] + x[2]) / 2.0 < mid]
+                if left and len(left) < len(ink):
+                    m = measure(left, upm, blob=True)
+                    if m:
+                        m.update(base=b, how=how, kind="b")
+                        data["own"][case]["dieresis_dot"] = m
+                        break
     # single glyphs: superscript nasals, the letters they come from, the font's own superscripts, dots, strokes
     singles = {"sup_n": "\u207f", "sup_N": "\u1d3a", "n": "n", "N": "N", "ordfeminine": "\u00aa",
                "ordmasculine": "\u00ba", "one_sup": "\u00b9", "two_sup": "\u00b2", "three_sup": "\u00b3",
@@ -607,6 +665,15 @@ def collect(built, orig):
                 if m:
                     data["glyphs"]["tittle"] = m
     return data
+
+
+def _spread(vals, pick):
+    """Median of the measurements, or `pick` (min / max) of them when they disagree by more than 1.5x: one
+    relative measured as a whole bundle and the other as a single stroke must not be averaged."""
+    vals = [v for v in vals if v]
+    if not vals:
+        return None
+    return pick(vals) if max(vals) > 1.5 * min(vals) else _median(vals)
 
 
 def _ref(own, names, key):
@@ -640,9 +707,14 @@ def coverage(built, orig, data):
     for case in ("lower", "upper"):
         own, made = data["own"][case], data["built"][case]
 
-        def note(name, texts, m, has_ref, what):
+        def note(name, texts, m, has_ref, what, say_own=False):
             if any(can_render(orig, t) for t in texts) or not any(can_render(built, t) for t in texts):
-                return   # the original draws it itself, or the built font does not have it (I-01)
+                # the original draws it itself, or the built font does not have it (I-01). For the two marks that
+                # hardly any designer draws for POJ, say so: the glyph may come from another script's set of marks.
+                if say_own and any(can_render(orig, t) for t in texts):
+                    missed.append([name, case, "the original already has this mark; it is used as it is and was not "
+                                               "compared with the font's Latin accents"])
+                return
             if m is None:
                 missed.append([name, case, "cannot be told apart from its letter"])
             elif not has_ref:
@@ -652,14 +724,43 @@ def coverage(built, orig, data):
 
         for name, rel in rels.items():
             note(name, [b + chr(MARKS[name][0]) for b in BASES[case]], made.get(name), any(k in own for k in rel),
-                 "acute" if name == "dblacute" else "accent")
+                 "acute" if name == "dblacute" else "accent", say_own=(name == "bar"))
         o, u = ("o", "u") if case == "lower" else ("O", "U")
-        dots = [own.get("dotaccent"), data["own"]["lower"].get("dotaccent"), g.get("tittle"), g.get("period")]
-        note("dot U+0358", [o + "\u0358"], made.get("dot0358"), any(dots), "dot")
+        dots = [own.get("dotaccent"), own.get("dieresis_dot"), data["own"]["lower"].get("dotaccent"),
+                data["own"]["lower"].get("dieresis_dot"), g.get("tittle"), g.get("period")]
+        note("dot U+0358", [o + "\u0358"], made.get("dot0358"), any(dots), "dot", say_own=True)
         note("dots below U+0324", [o + "\u0324", u + "\u0324"], made.get("below0324"), "dieresis" in own, "diaeresis")
         sup, letter, ch = ("sup_n", "n", "\u207f") if case == "lower" else ("sup_N", "N", "\u1d3a")
         note(ch, [ch], g.get(sup), letter in g, "letter " + letter)
     return compared, missed
+
+
+def dot_reference(own_all, glyphs, case):
+    """The dot of the original that the U+0358 dot of `case` is compared with: -> (name, measurements) or (None, None).
+    The dot accent of that case, the dot of i, the lowercase dot accent; the full stop only when the font has no
+    dot on a letter at all (it may be another shape, so it settles hollow against solid and nothing else)."""
+    cands = [("dot accent", own_all[case].get("dotaccent"))]
+    if case == "lower":
+        cands.append(("tittle of i", glyphs.get("tittle")))
+    cands += [("dot accent", own_all["lower"].get("dotaccent")), ("tittle of i", glyphs.get("tittle")),
+              ("full stop", glyphs.get("period"))]
+    return next(((n, r) for n, r in cands if r and r.get("solid") is not None), (None, None))
+
+
+def dot_alternatives(own_all, case):
+    """Other dots of the original that the U+0358 dot may follow just as well, when the font sets no dot accent on
+    a letter: one dot of its diaeresis (of that case, then lowercase). Tangerine and Zhi Mang Xing draw the dot of
+    i as a slash and the dots of ä round; Hachi Maru Pop draws the dot of i as a ring and the dots of ä solid.
+    Which of the two suits o͘ is for the eye; the checker accepts either. -> [(name, measurements)]"""
+    if own_all[case].get("dotaccent") or own_all["lower"].get("dotaccent"):
+        return []
+    out = [("diaeresis dot", own_all[c].get("dieresis_dot")) for c in dict.fromkeys((case, "lower"))]
+    return [(n, r) for n, r in out if r and r.get("solid") is not None and r.get("contours", 9) <= 6]
+
+
+def exact(m):
+    """The mark was lifted out of its cluster as whole contours, beside an unchanged letter."""
+    return m is not None and m.get("how", "contours") in ("contours", "contours (build)")
 
 
 def _pixel(m):
@@ -677,6 +778,7 @@ def judge(data):
     hard, soft = [], []
     own_all, built_all, g = data["own"], data["built"], data["glyphs"]
     upm = data["upm"]
+    pixel_face = any(_pixel(g.get(k)) for k in ("n", "a", "N", "l"))   # a plain rectangle alone is no pixel face
     straight = ("acute", "grave")
     relatives = {"bar": straight, "macron": straight, "breve": ("tilde", "breve", "circumflex", "caron"),
                  "caron": ("circumflex", "caron", "acute", "grave"), "circumflex": ("caron", "acute", "grave"),
@@ -706,7 +808,7 @@ def judge(data):
                     hard.append(["pixel", case, f"{tag} is off the font's pixel grid ({m['grid']} against {step} units)"])
                 continue
             # a reference that could only be cut out of its letter may hold pieces of the letter: advisory only
-            sure = all(own[k].get("how") != "clipped" for k in rel) and m.get("how") != "clipped"
+            sure = all(exact(own[k]) for k in rel) and exact(m)
             hard_ = hard if sure else soft
             r_lines, r_fill = _ref(own, rel, "lines"), _ref(own, rel, "fill")
             r_env = _ref(own, rel, "envelope")
@@ -717,23 +819,36 @@ def judge(data):
                 if r_lines >= 2 and r_fill <= 0.86 and m["lines"] < r_lines and m["fill"] >= 0.93:
                     hard_.append(["lines", case, f"{tag} is one plain stroke; the font's own {names} in this case is "
                                                 f"drawn in {int(r_lines)} parallel lines"])
-                elif r_lines == 1 and r_fill >= 0.95 and m["lines"] >= 2 and m["fill"] <= 0.86:
+                elif r_lines == 1 and r_fill >= 0.95 and m["lines"] >= 2 and m["fill"] <= 0.86 \
+                        and (_ref(own, rel, "stroke90") or 0) < 2.2 * (_ref(own, rel, "stroke50") or 1):
+                    # (an open frame drawn as one contour also counts one line; its widest runs give it away)
                     hard_.append(["lines", case, f"{tag} is drawn in {m['lines']} lines; the font's own {names} in "
                                                 f"this case is one plain stroke"])
             elif busy and r_fill is not None and abs(m["fill"] - r_fill) > 0.25:
                 soft.append(["lines", case, f"{tag} ink share {m['fill']:.2f} against {r_fill:.2f} on the font's own "
                                             f"{names}: compare the texture by eye"])
             # weight: not lighter than the middle of the font's own stroke, not heavier than its thickest part
-            r_thk = _median([thickness(own[k]) for k in rel if k in own])
-            r_thin = _median([thickness(own[k], "thin") for k in rel if k in own])
+            thk = [t for t in (thickness(own[k]) for k in rel if k in own) if t]
+            thin = [t for t in (thickness(own[k], "thin") for k in rel if k in own) if t]
+            r_thk, r_thin = _spread(thk, max), _spread(thin, min)
             m_thk = thickness(m)
             if not busy and name in ("bar", "macron") and r_thk and r_thin and m_thk:
                 r_max = max(r_thk, _ref(own, rel, "stroke90") or 0)
                 r_min = r_thin
                 hy = g.get("hyphen")
-                if name == "macron" and hy and hy.get("lines") == 1 and hy["w"] > 1.5 * hy["h"]:
-                    # a horizontal line: in a face with contrast it may be as light as the font's own hyphen
-                    r_min, r_max = min(r_min, hy["h"]), max(r_max, hy["h"])
+                if name == "macron" and hy and hy["w"] > 1.5 * hy["h"]:
+                    # a horizontal line: in a face with contrast it may be as light as the font's own hyphen,
+                    # in a face of boxes and shadows as heavy as it
+                    t_hy = hy["h"] if hy.get("lines") == 1 else (thickness(hy) or hy["h"])
+                    r_min, r_max = min(r_min, t_hy), max(r_max, t_hy)
+                # self-test, for faces built of outlines, inner lines or shadows: the font's own level stroke
+                # (its macron, else its hyphen) must pass the same comparison. Where it does not, this
+                # measurement reads slanted and level marks differently: leave the weight to the eye.
+                level = own.get("macron") if (own.get("macron") and not built.get("macron", {}).get("added")) else hy
+                built_up = [x for x in [level] + [own[k] for k in rel] if x and ((x.get("fill") or 1) <= 0.86 or x.get("holes"))]
+                t_lv = thickness(level) if level else None
+                if built_up and t_lv and (t_lv / r_min < WEIGHT_LOW or t_lv / r_max > WEIGHT_HIGH):
+                    hard_ = soft
                 lo_, hi_ = m_thk / r_min, m_thk / r_max
                 if lo_ < WEIGHT_LOW_ADV:
                     (hard_ if lo_ < WEIGHT_LOW else soft).append(
@@ -752,52 +867,76 @@ def judge(data):
                             ["weight", case, f"{tag} strokes are {m['stroke']:.0f} units; the font's own {names} in "
                                              f"this case is {rs:.0f} ({r:.2f}x)"])
             # texture: a clean outline on a font whose own marks have a rough, hand-made or eroded edge
-            r_inf = _ref(own, [k for k in rel if k in straight] or rel, "infl")
+            # every relative is rough, not one of them; the straight accents always count, because a tilde or a
+            # circumflex bends by its form and a mark redrawn from the own acute would be measured against that
+            kin = [k for k in rel if k in straight] or ([k for k in rel if k in own] + [k for k in straight if k in own])
+            infs = [own[k]["infl"] for k in kin if own[k].get("infl") is not None]
+            r_inf = min(infs) if infs else None
             if r_inf is not None and m.get("infl") is not None and r_inf >= ROUGH_BENDS and m["infl"] <= r_inf / 3.0:
                 hard.append(["texture", case, f"{tag} has a clean outline ({m['infl']:.0f} bends); the font's own "
                                               f"{names} has a rough one ({r_inf:.0f} bends)"])
             # terminals
+            hy_sharp = (g.get("hyphen") or {}).get("sharp")
             if name in ("bar", "macron") and r_sharp is not None and m.get("sharp") is not None \
-                    and abs(m["sharp"] - r_sharp) > SHARP_GAP:
+                    and abs(m["sharp"] - r_sharp) > SHARP_GAP \
+                    and not (hy_sharp is not None and abs(m["sharp"] - hy_sharp) <= SHARP_GAP / 2):
                 soft.append(["terminals", case, f"{tag} corners {m['sharp']:.2f} against {r_sharp:.2f} on the font's "
                                                 f"own {names} (0 = all round, 1 = all angular)"])
         # dot above right against the font's own dot
         d = built.get("dot0358")
-        cands = [("dot accent", own.get("dotaccent"))]
-        if case == "lower":
-            cands.append(("tittle of i", g.get("tittle")))
-        cands += [("dot accent", own_all["lower"].get("dotaccent")), ("tittle of i", g.get("tittle")),
-                  ("full stop", g.get("period"))]
-        rname, ref = next(((n, r) for n, r in cands if r and r.get("solid") is not None), (None, None))
-        if d and d.get("added") and ref and d.get("solid") is not None and d["contours"] <= 6 and ref["contours"] <= 6:
+        rname, ref = dot_reference(own_all, g, case)
+
+        def dot_faults(rname, ref):
+            """-> [(hard?, item)] of the added dot against one dot of the original."""
+            out = []
             tag = f"U+0358 dot ({case})"
             hollow_d, hollow_r = d["solid"] < SOLID_HOLLOW, ref["solid"] < SOLID_HOLLOW
-            if _pixel(ref):
+            ex = exact(d) and exact(ref)   # a redrawn letter may have left pieces
+            if _pixel(ref) and pixel_face:
                 if not _pixel(d) and rname != "full stop":
-                    hard.append(["pixel", case, f"{tag} is round; the font's own {rname} is drawn in square pixels"])
+                    out.append((ex, ["pixel", case, f"{tag} is round; the font's own {rname} is drawn in square pixels"]))
             elif hollow_d != hollow_r:
-                hard.append(["dot", case, f"{tag} is {'hollow' if hollow_d else 'solid'}; the font's own {rname} is "
-                                          f"{'hollow' if hollow_r else 'solid'}"])
+                out.append((ex, ["dot", case, f"{tag} is {'hollow' if hollow_d else 'solid'}; the font's own {rname} is "
+                                              f"{'hollow' if hollow_r else 'solid'}"]))
             elif abs(d["boxfill"] - ref["boxfill"]) > BOXFILL_GAP and rname != "full stop":
                 # eroded and textured dots differ from letter to letter: only clean solid dots have one shape
-                (hard if min(d["solid"], ref["solid"]) >= 0.9 else soft).append(["dot", case, f"{tag} is shaped differently from the font's own {rname} (box fill "
+                out.append((ex and min(d["solid"], ref["solid"]) >= 0.9,
+                            ["dot", case, f"{tag} is shaped differently from the font's own {rname} (box fill "
                                           f"{d['boxfill']:.2f} against {ref['boxfill']:.2f}; 0.79 round, 1.0 square, "
-                                          f"0.5 diamond)"])
+                                          f"0.5 diamond)"]))
             r = d["diam"] / ref["diam"] if ref.get("diam") else None
             if r and rname != "full stop" and (r < DOT_SIZE_LOW or r > DOT_SIZE_HIGH):
-                soft.append(["dot-size", case, f"{tag} is {d['diam']:.0f} units across; the font's own {rname} is "
-                                               f"{ref['diam']:.0f} ({r:.2f}x)"])
+                # hard only when it is far from every dot the designer drew (accent dots and the dot of i may differ)
+                dots = [x["diam"] for x in (own.get("dotaccent"), own_all["lower"].get("dotaccent"), g.get("tittle"),
+                                            own.get("dieresis_dot"), own_all["lower"].get("dieresis_dot"))
+                        if x and x.get("diam") and x.get("solid") is not None and x["contours"] <= 6]
+                far = dots and (d["diam"] > DOT_SIZE_HARD_HIGH * max(dots) or d["diam"] < DOT_SIZE_HARD_LOW * min(dots))
+                out.append((ex and bool(far), ["dot-size", case, f"{tag} is {d['diam']:.0f} units across; the font's own "
+                                                                 f"{rname} is {ref['diam']:.0f} ({r:.2f}x)"]))
             if not _pixel(ref) and ref.get("infl") is not None and d.get("infl") is not None and ref["infl"] >= ROUGH_BENDS \
                     and d["infl"] <= ref["infl"] / 3.0:
-                hard.append(["texture", case, f"{tag} has a clean outline ({d['infl']:.0f} bends); the font's own "
-                                              f"{rname} has a rough one ({ref['infl']:.0f} bends)"])
+                out.append((True, ["texture", case, f"{tag} has a clean outline ({d['infl']:.0f} bends); the font's own "
+                                                    f"{rname} has a rough one ({ref['infl']:.0f} bends)"]))
+            return out
+
+        if d and d.get("added") and ref and d.get("solid") is not None and d["contours"] <= 6 and ref["contours"] <= 6:
+            faults = dot_faults(rname, ref)
+            if faults and rname != "full stop":
+                # no dot accent on any letter: the dot may follow one dot of the diaeresis instead of the dot of i
+                for aname, aref in dot_alternatives(own_all, case):
+                    if not dot_faults(aname, aref):
+                        faults = []
+                        break
+            for is_hard, item in faults:
+                (hard if is_hard else soft).append(item)
         # double acute: two of the font's own acutes of this case, side by side
         da, ac = built.get("dblacute"), own.get("acute")
         if da and da.get("added") and ac and not pix and da["contours"] <= 8 and ac["contours"] <= 6 \
-                and ac.get("how") != "clipped" and da.get("how") != "clipped" and ac["h"] > 0:
+                and exact(ac) and exact(da) and ac["h"] > 0:
             n = ac["lines"] if (ac["lines"] >= 2 and ac["fill"] <= 0.86) else 1
-            if n >= 2 and da["lines"] < 2 * n:
-                hard.append(["lines", case, f"double acute ({case}) shows {da['lines']} stroke(s); two of the font's "
+            shown = max(da["lines"], da.get("across") or 0)   # the pair may stand wider apart than its own lines
+            if n >= 2 and shown < 2 * n:
+                hard.append(["lines", case, f"double acute ({case}) shows {shown} stroke(s); two of the font's "
                                             f"own acutes of this case make {2 * n}"])
             r = da["h"] / ac["h"]
             if r < DBL_LOW_ADV or r > DBL_HIGH_ADV:
@@ -810,13 +949,14 @@ def judge(data):
                 and b["contours"] <= 6 and ref["contours"] <= 6:
             if b.get("holes") is not None and ref.get("holes") is not None and bool(b["holes"]) != bool(ref["holes"]):
                 hollow = bool(b["holes"])   # two dots side by side: counters tell rings from dots
-                hard.append(["below", case, f"U+0324 dots below ({case}) are {'hollow' if hollow else 'solid'}; the "
+                (hard if (exact(b) and exact(ref)) else soft).append(["below", case, f"U+0324 dots below ({case}) are {'hollow' if hollow else 'solid'}; the "
                                             f"font's own diaeresis of this case is {'solid' if hollow else 'hollow'}"])
-            elif b["contours"] != ref["contours"] or abs(b["fill"] - ref["fill"]) > 0.15 \
+            elif b["contours"] != ref["contours"] or abs(b["area"] - ref["area"]) > 0.25 * ref["area"] \
                     or abs(b["w"] - ref["w"]) > 0.25 * ref["w"]:
+                # ink area, not the ink share along the scan: for two dots that share flips with the scan direction
                 soft.append(["below", case, f"U+0324 dots below ({case}) are not the font's own diaeresis of this case "
-                                            f"({b['contours']} contours, {b['w']:.0f} wide, ink share {b['fill']:.2f}; "
-                                            f"own: {ref['contours']}, {ref['w']:.0f}, {ref['fill']:.2f})"])
+                                            f"({b['contours']} contours, {b['w']:.0f} wide, ink {b['area']:.0f}; "
+                                            f"own: {ref['contours']}, {ref['w']:.0f}, {ref['area']:.0f})"])
     # size: the bar stands in the height band of the font's own acute / grave of its case, and reads as a bar
     for case in ("lower", "upper"):
         own, m = own_all[case], built_all[case].get("bar")
@@ -865,18 +1005,56 @@ def judge(data):
             elif l_.get("grid", 0) >= 8 and s_.get("grid") and s_["grid"] % l_["grid"]:
                 hard.append(["pixel", case, f"{tag} is off the pixel grid of {letter} ({s_['grid']} against "
                                             f"{l_['grid']} units)"])
+            elif l_.get("grid", 0) >= 8:
+                # stems counted in pixels: a one-pixel raised letter beside two-pixel stems is a hairline
+                px = float(l_["grid"])
+                ps, pl, pw = round(s_["hstem"] / px), round(l_["hstem"] / px), round(s_["w"] / px)
+                own_px = [round(g[k]["hstem"] / px) for k in ("ordfeminine", "ordmasculine", "one_sup", "two_sup", "three_sup")
+                          if k in g and g[k].get("hstem") and _pixel(g[k])]
+                if len(own_px) >= 2 and ps >= 1 and ps == sorted(own_px)[len(own_px) // 2]:
+                    pass   # as many pixels as the font's own raised forms keep (Redaction 50: one, beside two in n)
+                elif pl >= 2 and ps >= 1 and 2 * ps <= pl:
+                    (hard if pw >= 2 * pl + 1 else soft).append(
+                        ["sup-weight", case, f"{tag} stems are {ps} pixel{'s' if ps > 1 else ''} wide; {letter} has "
+                                             f"{pl} (the raised letter is {pw} pixels wide)"])
             continue
         if s_["contours"] > 8 or l_["contours"] > 8:
             continue
+        # three measurements of the same thing: the lighter third of the strokes, their middle, and the stems
+        # at mid height. On a letter with contrast or a diagonal each one alone can land on another stroke in
+        # the raised letter than in the full-size one, so a hard item needs all three to agree.
         r = s_["stroke"] / l_["stroke"] if l_.get("stroke") else None
-        if r and (r < SUP_LOW_ADV or r > SUP_HIGH_ADV):
-            (hard if (r < SUP_LOW or r > SUP_HIGH) else soft).append(
-                ["sup-weight", case, f"{tag} strokes are {s_['stroke']:.0f} units, {r:.2f}x those of {letter} "
-                                     f"({l_['stroke']:.0f})"])
+        r50 = s_["stroke50"] / l_["stroke50"] if (l_.get("stroke50") and s_.get("stroke50")) else r
         rr = s_["hstem"] / l_["hstem"]
-        if own_ratio and 0.4 <= own_ratio <= 1.1 and rr < 0.8 * own_ratio:
-            soft.append(["sup-weight", case, f"{tag} stems are {rr:.2f}x those of {letter}; the font's own superscripts "
-                                             f"keep {own_ratio:.2f}x"])
+        # light, but not lighter than the font's own raised forms (Kalnia: ª and ¹ keep half the stem, ⁿ 0.60)
+        like_own = bool(r and r < SUP_LOW_ADV and own_ratio and 0.4 <= own_ratio <= 1.1
+                        and min(r, r50 or rr, rr) >= SUP_OWN_LOW * own_ratio)
+        if r and (r < SUP_LOW_ADV or r > SUP_HIGH_ADV) and not like_own:
+            light = r < SUP_LOW and r50 < SUP_AGREE_LOW and rr < SUP_AGREE_LOW
+            heavy = r > SUP_HIGH and r50 > SUP_AGREE_HIGH
+            if light or heavy:
+                hard.append(["sup-weight", case, f"{tag} strokes are {s_['stroke']:.0f} units, {r:.2f}x those of "
+                                                 f"{letter} ({l_['stroke']:.0f}); middle of the strokes {r50:.2f}x, "
+                                                 f"stems {rr:.2f}x"])
+            elif r < SUP_LOW or r > SUP_HIGH or not (SUP_AGREE_LOW <= r50 <= SUP_AGREE_HIGH):
+                soft.append(["sup-weight", case, f"{tag} strokes differ from {letter}: lighter third {r:.2f}x, "
+                                                 f"middle {r50:.2f}x, stems {rr:.2f}x; compare thin and thick "
+                                                 f"strokes by eye"])
+        # the font's own raised forms say how much of the stem a raised letter keeps: its own ⁿ for an added ᴺ,
+        # else ª and ¹. Lighter was the usual fault of a scaled copy; a redrawn letter that keeps the full stem
+        # is the opposite one, and the eye sees it as a bold letter beside ª.
+        ref_ratio, ref_name = own_ratio, "superscripts"
+        if sup == "sup_N":
+            sn, ln = g.get("sup_n"), g.get("n")
+            if sn and ln and not sn.get("added") and sn.get("hstem") and ln.get("hstem") and not _pixel(ln):
+                ref_ratio, ref_name = sn["hstem"] / ln["hstem"], "ⁿ"
+        if ref_ratio and 0.4 <= ref_ratio <= 1.1:
+            if rr < SUP_OWN_LOW * ref_ratio and (sup == "sup_n" or ref_name == "ⁿ"):
+                soft.append(["sup-weight", case, f"{tag} stems are {rr:.2f}x those of {letter}; the font's own {ref_name} "
+                                                 f"keep {ref_ratio:.2f}x"])
+            elif rr >= SUP_OWN_FULL and rr > SUP_OWN_HIGH * ref_ratio:
+                soft.append(["sup-weight", case, f"{tag} stems are {rr:.2f}x those of {letter}, heavier than the font's "
+                                                 f"own {ref_name}, which keep {ref_ratio:.2f}x"])
         if l_.get("infl") is not None and s_.get("infl") is not None and l_["infl"] >= 16 and s_["infl"] <= l_["infl"] / 3.0:
             hard.append(["texture", case, f"{tag} has a clean outline ({s_['infl']:.0f} bends); {letter} has a rough "
                                           f"one ({l_['infl']:.0f} bends)"])

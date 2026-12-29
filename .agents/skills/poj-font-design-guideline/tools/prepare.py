@@ -4,6 +4,11 @@ prepare.py — Generate the 10 fallback-free HarfBuzz specimen plates (Part 1: 0
 08 special POJ, 09 KPL, 10 PFS; 08-10 hold only what differs from POJ) and
 deterministic verification gates (for Part 2) from a built TTF or OTF font.
 
+The white before the raised n / N is measured against the white between the font's ordinary
+letters (sup_near.py): gate "raised_n_far" (advisory) lists the pairs that stand too far,
+"raised_n_touch" (advisory) the pairs where the raised letter touches the letter before it, and
+"raised_n_loose" (advisory) the clusters in which a tone mark is not placed on its letter by any rule.
+
 With --original, the added marks are also measured against the font's own marks of the same
 case (style_check.py): gates "style_mismatches" / "style_advisory", the full measurements in
 style.json, and on plate 01 the rows "Style pairs", "Original marks" and one "STYLE ..." row
@@ -29,6 +34,10 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from context_sweep import audit_font, neighbor_set
 from style_check import issue_of, sample_for, style_audit
+try:
+    from sup_near import check as raised_n_check
+except ImportError:  # a skill package without the tool: the gate is skipped, see "raised_n_checked"
+    raised_n_check = None
 
 
 def find_specimens_path() -> Path:
@@ -311,6 +320,29 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
             (dest / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception as exc:  # must not stop the other gates; compute_hard_failures() reports it
             gates["style_error"] = repr(exc)
+
+    # White before the raised n / N against the white between the font's ordinary letters (sup_near.py).
+    # Advisory: "raised_n_far" lists [text, group, em over the aim, white in em]; "raised_n_touch" lists
+    # [text, group, white in em, em to the right that clears it]; "raised_n_loose" lists [text, group] where a
+    # mark between the letter and the raised letter hangs on the advance (no anchor). Fixed-pitch fonts are not listed.
+    gates["raised_n_checked"] = False
+    gates["raised_n_far"] = []
+    gates["raised_n_touch"] = []
+    gates["raised_n_loose"] = []
+    if raised_n_check is not None:
+        try:
+            near = raised_n_check(font)
+            gates["raised_n_checked"] = True
+            gates["raised_n_white"] = near["groups"]
+            gates["raised_n_fixed_pitch"] = bool(near["mono"])
+            gates["raised_n_far"] = [] if near["mono"] else near["far"][:40]
+            gates["raised_n_touch"] = [] if near["mono"] else near.get("touch", [])[:40]
+            gates["raised_n_loose"] = [] if near["mono"] else near.get("loose", [])[:40]
+            gates["raised_n_ruled"] = bool(near.get("ruled"))
+            # the lists above are cut at 40 rows each; these are the full numbers
+            gates["raised_n_counts"] = {k: 0 if near["mono"] else len(near.get(k, [])) for k in ("far", "touch", "loose")}
+        except Exception as exc:
+            gates["raised_n_error"] = repr(exc)
 
     images = []
     image_dims = {}
