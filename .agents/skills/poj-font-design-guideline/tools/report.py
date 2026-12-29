@@ -76,6 +76,35 @@ def validate_neighbor_gate(gates: dict, checks: dict) -> None:
         )
 
 
+def validate_marks_gate(gates: dict, checks: dict) -> None:
+    """A tone mark that stands beside or in its letter must surface as an 'issue' in its category."""
+    from mark_place import issue_of
+    for item in gates.get("marks_misplaced") or []:
+        gid = issue_of(item)
+        if checks[gid]["status"] != "issue":
+            raise ValueError(f"The mark of '{item[1]}' ({item[0]}) stands beside or in its letter, so {gid} must be marked 'issue'")
+    if gates.get("marks_error") and checks["I-06"]["status"] == "pass":
+        raise ValueError("The place of the marks could not be measured, so I-06 cannot be marked 'pass'")
+
+
+def marks_gate_row(gates: dict) -> tuple:
+    """Gate-table row for the place of every tone mark against the font's own accents."""
+    from mark_place import names
+    label = "Tone marks on their letters (I-03/I-05/I-06/I-07/I-08)"
+    if "marks_misplaced" not in gates:
+        return (label, "N/A", True, "Not measured: this evidence predates the mark place gate; run prepare.py again.")
+    if gates.get("marks_error"):
+        return (label, "Not run", False, f"The measure stopped with an error: {gates['marks_error']}")
+    bad, adv, missed = gates["marks_misplaced"], gates.get("marks_advisory") or [], gates.get("marks_not_measured") or []
+    tail = f" To judge by eye: {names(adv)}." if adv else ""
+    if missed:
+        tail += f" Not measured, judge by eye: {', '.join(dict.fromkeys(missed[:12]))}" + (f" … ({len(missed)} in all)." if len(missed) > 12 else ".")
+    if bad:
+        return (label, f"Fail ({len({(b[0], b[1]) for b in bad})})", False,
+                f"Beside or in the letter: {names(bad)}. Each needs an anchor (GPOS mark) or a composed glyph where the font puts its own accents on that letter; a mark that is listed as spaced needs the GDEF mark class and no advance, and fi̍ a lookup before f and i are joined." + tail)
+    return (label, "Pass", True, "Every tone mark stands where the font puts its own accents, in every input order and every letter feature." + tail)
+
+
 def validate_style_gate(gates: dict, checks: dict) -> None:
     """An added mark that is not drawn like the font's own marks must surface as an 'issue' in its category."""
     from style_check import issue_of
@@ -185,7 +214,8 @@ def apply_scope(gates: dict, scope: dict) -> dict:
                                  individually verified bbox-heuristic flags ("text" may be omitted
                                  to cover every flag of that feature; "reason" is required).
                                  Use feature "neighbor" with the pair as text (e.g. "Tī") for a verified
-                                 neighbor_collisions item, and feature "style" with the style code as text
+                                 neighbor_collisions item, feature "mark" with the cluster as text (e.g. "M̋") for a
+                                 verified marks_misplaced item, and feature "style" with the style code as text
                                  (e.g. "weight") for a verified style_mismatches item.
     out_of_scope_chars also drops neighbor_collisions / neighbor_advisory pairs that contain them.
     Existing gates['scope_exclusions'] (e.g. written by an earlier scope script) are kept and merged."""
@@ -233,6 +263,19 @@ def apply_scope(gates: dict, scope: dict) -> dict:
     if "neighbor_collisions" in gates:
         gates["neighbor_collisions"] = nb_kept
         gates["neighbor_advisory"] = [a for a in gates.get("neighbor_advisory") or [] if not oos_text(a[0])]
+    mp_kept, mp_oos = [], []
+    for item in gates.get("marks_misplaced") or []:
+        hit = next((fp for fp in fps if fp.get("feature") == "mark" and fp.get("text", item[1]) == item[1]), None)
+        if hit:
+            moved_fp.append({"flag": ["mark", item[1], item[3]], "reason": hit["reason"], "evidence": hit.get("evidence", "")})
+        elif item[0] in feats or oos_text(item[1]):
+            mp_oos.append(item)
+        else:
+            mp_kept.append(item)
+    if "marks_misplaced" in gates:
+        gates["marks_misplaced"] = mp_kept
+    if mp_oos:
+        ex.setdefault("marks_misplaced", []).extend(mp_oos)
     st_kept = []
     for item in gates.get("style_mismatches") or []:
         hit = next((fp for fp in fps if fp.get("feature") == "style" and fp.get("text", item[0]) == item[0]), None)
@@ -273,6 +316,8 @@ def scope_note(gates: dict) -> str:
         parts.append(f"{len(ex['visual_false_positives'])} visually verified false-positive flag(s) excluded")
     if ex.get("neighbor_collisions"):
         parts.append(f"{len(ex['neighbor_collisions'])} out-of-scope tone-mark/neighbour pair(s) excluded")
+    if ex.get("marks_misplaced"):
+        parts.append(f"{len(ex['marks_misplaced'])} out-of-scope mark place item(s) excluded")
     for key, label in (("normalization_failures", "normalization"), ("monospace_mismatches", "monospace")):
         if ex.get(key):
             parts.append(f"{len(ex[key])} out-of-scope {label} item(s) excluded")
@@ -309,6 +354,7 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
         ("NFC / NFD / dot-first / tone-first parity (I-09)", "Pass" if not norm_fail else f"Fail ({len(norm_fail)})", not norm_fail, norm_detail),
         ("Neutral-tone double hyphen (--) preservation (I-10)", "Pass" if gates["double_hyphen_preserved"] else "Fail", bool(gates["double_hyphen_preserved"]), "Two separate hyphen glyphs preserved in o̍h--o͘h." if gates["double_hyphen_preserved"] else "Double hyphen (--) collapsed into a single glyph."),
         ("Context × feature sweep (I-01/I-03/I-05–I-10)", "Pass" if not gates["context_sweep_flags"] else f"Flagged ({len(gates['context_sweep_flags'])})", not gates["context_sweep_flags"], f"{len(gates['features'])} exposed features checked." if not gates["context_sweep_flags"] else "; ".join(f"{f}:{r}({t})" for f, t, r in gates["context_sweep_flags"][:5])),
+        marks_gate_row(gates),
         neighbor_gate_row(gates),
         style_gate_row(gates),
         raised_n_gate_row(gates),
@@ -505,6 +551,7 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
         if failed and checks[issue_id]["status"] != "issue":
             raise ValueError(f"Hard deterministic gate '{key}' failed, so {issue_id} must be marked 'issue'")
     validate_sweep_gate_flags(gates.get("context_sweep_flags", []), checks)
+    validate_marks_gate(gates, checks)
     validate_neighbor_gate(gates, checks)
     validate_style_gate(gates, checks)
 

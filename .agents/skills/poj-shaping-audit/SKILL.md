@@ -25,6 +25,12 @@ To check only whether the added marks are drawn like the font's own (line count,
 python3 <SKILL_DIR>/tools/style_check.py FONT --original ORIG_FONT --out style.json
 ```
 
+To check whether every tone mark stands on its letter (tones on `A E I O U M N Y`, `o͘`, `o̤`, `ṳ`, `fi̍t`, small capitals and stylistic sets included; needs no original), run the mark place gate. A mark beside or in its letter is a `FAULT`; coverage and normalization checks do not see it:
+
+```sh
+python3 <SKILL_DIR>/tools/mark_place.py FONT [--json]
+```
+
 ## 2. Generate visual plates & targeted zooms
 
 When `sweep.json` flags a defect, shows `normalization_warnings`, or you need visual proof of spacing/style behavior (requires `Pillow` plus `hb-view`/`hb-shape` on `PATH`):
@@ -43,6 +49,6 @@ When comparing HarfBuzz against CoreText or DirectWrite, normalize test strings 
 
 ## 3. Completion criteria
 
-1. Inspect `sweep.json` (checking all 9 gate fields plus `normalization_warnings`, and `style_mismatches` from `style_check.py`, the tenth gate, whenever the original font is at hand) and account for every flagged item.
+1. Inspect `sweep.json` (checking all 9 gate fields plus `normalization_warnings`, the faults of `mark_place.py`, the tenth gate, and `style_mismatches` from `style_check.py`, the eleventh, whenever the original font is at hand) and account for every flagged item.
 2. Inspect rendered `prepare.py` plates (`01-alphabet.png`–`10-pfs.png`) or targeted `hb-view` zoom PNGs with your image-reading tool whenever defects or visual warnings are investigated.
 3. Report every unresolved failure with its failing cluster, OpenType feature, gate field, and visual observation.

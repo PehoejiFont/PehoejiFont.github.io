@@ -400,7 +400,7 @@ code.nowrap { white-space: nowrap; }
   <text class="hd" x="284" y="60">Stage 2 · Evidence &amp; Gates</text>
   <text class="mut" x="284" y="80">prepare.py + context_sweep.py</text>
   <text class="sub" x="284" y="102">10 HarfBuzz PNG specimen plates</text>
-  <text class="sub" x="284" y="120">+ 10 deterministic gates</text>
+  <text class="sub" x="284" y="120">+ 11 deterministic gates</text>
   <text class="mut" x="284" y="142">SHA-256 lock · PojTofuTrap live</text>
 
   <line class="arr" x1="514" y1="98" x2="546" y2="98"/>
@@ -436,7 +436,7 @@ code.nowrap { white-space: nowrap; }
       </div>
       <div class="stage-card">
         <h3>Stage 2 · Evidence &amp; 2-Part Report</h3>
-        <p><code>poj-font-design-guideline</code> + <code>poj-shaping-audit</code> + <code>poj-webfont-subsetting</code> run 10 deterministic checks, render 10 fallback-free HarfBuzz PNG plates (<code>prepare.py</code>), embed <code>PojTofuTrap</code> live testing, and compile the 2-part report (<code>report.py</code>).</p>
+        <p><code>poj-font-design-guideline</code> + <code>poj-shaping-audit</code> + <code>poj-webfont-subsetting</code> run 11 deterministic checks, render 10 fallback-free HarfBuzz PNG plates (<code>prepare.py</code>), embed <code>PojTofuTrap</code> live testing, and compile the 2-part report (<code>report.py</code>).</p>
       </div>
       <div class="stage-card critic">
         <h3>Stage 3 · Fresh-Critic Auto-Loop</h3>
@@ -473,7 +473,7 @@ code.nowrap { white-space: nowrap; }
     </div>
 
     <h3 id="stage-2">Stage 2: 10 HarfBuzz Plates, <code>PojTofuTrap</code> &amp; 2-Part Report</h3>
-    <p>Each audit generates a self-contained two-part HTML report unlocked only when the <code>evidence.json</code> SHA-256 hash, all 10 PNG plate hashes, and all 10 deterministic hard gates align. One more row of the gate table is advisory and never blocks the report: how far the raised <code>ⁿ</code> / <code>ᴺ</code> stands from its letter (<code>sup_near.py</code>).</p>
+    <p>Each audit generates a self-contained two-part HTML report unlocked only when the <code>evidence.json</code> SHA-256 hash, all 10 PNG plate hashes, and all 11 deterministic hard gates align. One of them measures every tone mark on every letter against the place of the font's own accents, so a mark that stands beside its letter or runs into it stops the report (<code>mark_place.py</code>). One more row of the gate table is advisory and never blocks the report: how far the raised <code>ⁿ</code> / <code>ᴺ</code> stands from its letter (<code>sup_near.py</code>).</p>
     <div class="table-wrapper" tabindex="0" role="region" aria-label="Ten HarfBuzz specimen plates in Part 1 of the audit report">
       <table>
         <thead>
@@ -493,7 +493,7 @@ code.nowrap { white-space: nowrap; }
         </tbody>
       </table>
     </div>
-    <p>Beneath the 10 static HarfBuzz plates, Part 1 mounts a live editable specimen powered by <code>PojTofuTrap</code>—an in-memory TrueType font mapping <code>U+0021–036F</code>, <code>U+1D00–1EFF</code>, and <code>U+2010–209F</code> to unmistakable crossed tofu boxes placed immediately behind the audited webfont—plus interactive <code>letter-spacing</code> toggles (<code>0em</code>, <code>+0.06em</code>, <code>+0.14em</code>) to expose any dependency on optional ligatures or missing glyphs. Part 2 pairs the 10 automated verification gates (<code>context_sweep.py</code>, <code>style_check.py</code>) with the AI inspection cards and copyable repair prompts.</p>
+    <p>Beneath the 10 static HarfBuzz plates, Part 1 mounts a live editable specimen powered by <code>PojTofuTrap</code>—an in-memory TrueType font mapping <code>U+0021–036F</code>, <code>U+1D00–1EFF</code>, and <code>U+2010–209F</code> to unmistakable crossed tofu boxes placed immediately behind the audited webfont—plus interactive <code>letter-spacing</code> toggles (<code>0em</code>, <code>+0.06em</code>, <code>+0.14em</code>) to expose any dependency on optional ligatures or missing glyphs. Part 2 pairs the 11 automated verification gates (<code>context_sweep.py</code>, <code>mark_place.py</code>, <code>style_check.py</code>) with the AI inspection cards and copyable repair prompts.</p>
 
     <h3 id="stage-3">Stage 3: Closed-Loop Case Study (<code>Alkatra</code> Round 0 → Pass)</h3>
     <p>Rather than trusting the builder's own assumptions, <code>loop_runner.py</code> enforces strict role separation: each round generates fresh evidence plates and launches a brand-new read-only visual critic subagent with zero memory of how the fix was coded.</p>

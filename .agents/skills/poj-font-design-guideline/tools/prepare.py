@@ -4,6 +4,10 @@ prepare.py — Generate the 10 fallback-free HarfBuzz specimen plates (Part 1: 0
 08 special POJ, 09 KPL, 10 PFS; 08-10 hold only what differs from POJ) and
 deterministic verification gates (for Part 2) from a built TTF or OTF font.
 
+Every tone mark on every letter of Taigi and Hakka, with and without the letter features of the font, is
+measured against the place where the font puts its own accents (mark_place.py): gate "marks_misplaced"
+(hard) lists the marks that stand beside their letter or run into it.
+
 The white before the raised n / N is measured against the white between the font's ordinary
 letters (sup_near.py): gate "raised_n_far" (advisory) lists the pairs that stand too far,
 "raised_n_touch" (advisory) the pairs where the raised letter touches the letter before it, and
@@ -33,6 +37,7 @@ SKILL_ROOT = TOOLS_DIR.parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 from context_sweep import audit_font, neighbor_set
+from mark_place import check as mark_place_check, issue_of as mark_issue_of, names as mark_names
 from style_check import issue_of, sample_for, style_audit
 try:
     from sup_near import check as raised_n_check
@@ -225,6 +230,12 @@ def compute_hard_failures(gates: dict) -> list[str]:
             f"I-03/I-04/I-06/I-07: {len(nb)} tone mark(s) touching the letter beside them "
             f"({', '.join(f'{t} {d}u' for t, d in nb[:8])})"
         )
+    mp = gates.get("marks_misplaced") or []
+    if mp:
+        ids = "/".join(sorted({mark_issue_of(i) for i in mp}))
+        hard_failures.append(f"{ids}: tone mark(s) standing beside or in the letter: {mark_names(mp)}")
+    if gates.get("marks_error"):
+        hard_failures.append(f"I-06: the place of the marks could not be measured ({gates['marks_error']})")
     sm = gates.get("style_mismatches") or []
     if sm:
         ids = "/".join(sorted({issue_of(code) for code, _case, _detail in sm}))
@@ -299,6 +310,18 @@ def neighbor_flag_rows(gates: dict, font: Path, set_name: str, size: int = 44) -
     return rows
 
 
+def mark_flag_rows(gates: dict, font: Path, set_name: str, size: int = 44) -> list:
+    """Zoom rows for the marks that stand beside or in their letter: the letter with the acute, then as it is drawn."""
+    seen, rows = set(), []
+    for feat, text, *_rest in gates.get("marks_misplaced") or []:
+        if neighbor_set(text) != set_name or (feat, text) in seen:
+            continue
+        seen.add((feat, text))
+        own = ud.normalize("NFC", ud.normalize("NFD", text)[:-1 if text[0] == "f" else 1] + "\u0301")
+        rows.append((font, "MISPLACED" + ("" if feat == "default" else f" ({feat})"), size, f"{own}   {text}   {text}n", None if feat == "default" else feat))
+    return rows[:10]
+
+
 def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: bool = False):
     specimens = json.loads(find_specimens_path().read_text(encoding="utf-8"))
     plates_cfg = specimens["plates"]
@@ -320,6 +343,19 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
             (dest / "style.json").write_text(json.dumps(style, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception as exc:  # must not stop the other gates; compute_hard_failures() reports it
             gates["style_error"] = repr(exc)
+
+    # Place of every tone mark on every letter against the font's own accents (mark_place.py). Hard: "marks_misplaced"
+    # lists [feature or "default", cluster, input order, unplaced / beside / into / spaced / joined, tone / dot / dots below, em sideways, em in height].
+    gates["marks_checked"] = False
+    gates["marks_misplaced"] = []
+    try:
+        place = mark_place_check(font)
+        gates["marks_checked"] = True
+        gates["marks_misplaced"] = place["faults"]
+        gates["marks_advisory"] = place["unwritten"] + place["low"]
+        gates["marks_not_measured"] = [f"{t} ({f})" if f else t for f, t, _why in place["unmeasured"]]
+    except Exception as exc:  # must not stop the other gates; compute_hard_failures() reports it
+        gates["marks_error"] = repr(exc)
 
     # White before the raised n / N against the white between the font's ordinary letters (sup_near.py).
     # Advisory: "raised_n_far" lists [text, group, em over the aim, white in em]; "raised_n_touch" lists
@@ -439,7 +475,7 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         p7_specs.append((font, f"FLAG {feat} ({reason})", 40, txt, farg))
     if not gates["features"]:
         p7_specs.append((font, "double-hyphen check", p7_cfg["size"], "siá--lo̍h-lâi  chē--ê  chhui--loeh  o̍h--o͘h", None))
-    p7_specs += neighbor_flag_rows(gates, font, "poj")
+    p7_specs += mark_flag_rows(gates, font, "poj") + neighbor_flag_rows(gates, font, "poj")
     build_plate("07-features", p7_specs)
 
     # Plates 8-10: separate test sets (special POJ, KPL, PFS), only what differs from POJ
@@ -454,7 +490,7 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         specs += normalization_specs(cfg["strings"], cfg["strings_size"])
         for tag in gates["features"]:
             specs.append((font, f"feat: {tag}", p7_cfg["size"], cfg["feature_sample"], tag))
-        specs += neighbor_flag_rows(gates, font, cfg["set"])
+        specs += mark_flag_rows(gates, font, cfg["set"]) + neighbor_flag_rows(gates, font, cfg["set"])
         if original and original.is_file():
             specs += [(original, r["label"], 36, r["text"], None) for r in cfg.get("original_rows", [])]
         build_plate(name, specs)
