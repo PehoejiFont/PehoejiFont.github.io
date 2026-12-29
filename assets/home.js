@@ -11,7 +11,6 @@
     ['Atkinson Hyperlegible Next POJ', 'Atkinson Hyperlegible Next'],
     ['Bangers POJ', 'Bangers'],
     ['Be Vietnam Pro POJ', 'Be Vietnam Pro'],
-    ['Archivo Black POJ', 'Archivo Black'],
     ['Arima POJ', 'Arima']
   ];
   var plate = document.getElementById('plate');

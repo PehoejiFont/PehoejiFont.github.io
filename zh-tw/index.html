@@ -43,7 +43,7 @@
         <h1>台語白話字（<span class="poj">Pe̍h-ōe-jī</span>）是台語第一個標準化書寫系統，已經使用超過150年。</h1>
         <p class="lead">自1870年起，白話字的文獻數量最多，但是到目前，大部分的公開字型卻還無法完整支援，這個專案希望能改變這個現況。<span class="poj">Pe̍h-ōe-jī</span>（白話字，POJ）是用羅馬字母書寫台語的文字，自 1865 年傳入台灣起就印在報紙、聖經、小說和家書裡。但在今天的螢幕上，它的字母常常破掉：<span class="poj">o͘</span> 右上角的點飄走、聲調符號疊在一起，或是直接變成空白方框。我們正在一套一套地修好開源字型，並把每一份修改送回給字型的原作者。</p>
         <div class="hero-actions">
-          <a class="hbtn solid" href="showcase.html">看 87 套修好的字型</a>
+          <a class="hbtn solid" data-n="cards" href="showcase.html">看 1,184 套字型</a>
           <a class="hbtn line" href="maintainers.html">我是字型維護者</a>
         </div>
       </div>
@@ -159,13 +159,13 @@
       <p class="intro">與其要大家改用少數幾套特殊字型，我們直接替大家已經在用的字型加上白話字，再把修改送給每套字型的設計者，讓修正出現在下一次的正式版本裡。</p>
       <ol class="steps">
         <li><h3>普查所有字型</h3><p>我們檢查了 Google Fonts 上全部 2,067 個字型家族的授權，以及每一個白話字字母。</p></li>
-        <li><h3>挑出能修的字型</h3><p>其中 1,471 個家族採開放授權、原始碼放在 GitHub。這裡面有 1,393 個至少缺一個白話字字母。</p></li>
+        <li><h3>挑出能修的字型</h3><p>其中 <span data-n="shortlist">1,472</span> 個家族採開放授權、原始碼放在 GitHub。這裡面有 <span data-n="missing">1,394</span> 個至少缺一個白話字字母。</p></li>
         <li><h3>補畫缺少的零件</h3><p>我們依照每套字型自己的風格，補上右上點、第 8 聲直線和小 n，再測試每一種組合。</p></li>
         <li><h3>送回原作者</h3><p>我們以 pull request 把修改送回每套字型的原專案，讓所有使用這套字型的人都能受益。</p></li>
       </ol>
       <div class="progress">
-        <div class="progress-head"><strong>87 套字型已修好並通過測試</strong><span>需要修改的字型共 1,393 套</span></div>
-        <div class="bar" role="img" aria-label="1,393 套中已修好 87 套"><i style="width:6.25%"></i></div>
+        <div class="progress-head"><strong data-n="fixed">1,240 套字型已修好並通過測試</strong><span data-n="missing">原本需要修改的字型共 1,394 套</span></div>
+        <div class="bar" role="img" aria-label="1,394 套中已修好 1,240 套"><i style="width:89.0%"></i></div>
         <p>不論文字用哪一種方式輸入，每一套都通過全部 26 項白話字測試。<a href="showcase.html">用你自己的句子試試看</a>。</p>
       </div>
     </div>
@@ -197,7 +197,7 @@
         <a href="letters.html"><h3>電腦怎麼儲存白話字</h3><p>Unicode 字元、組合附加符號、NFC 與 NFD、符號順序、無點 i、上標 n、舊式編碼和雙連字號。</p></a>
         <a href="fonts.html"><h3>字型怎麼畫白話字</h3><p>字型實作的四種技術、相關的 OpenType 功能，以及 Google Fonts 網頁切塊為什麼會弄丟白話字符號。</p></a>
         <a href="choose.html"><h3>24 套字型逐字實測</h3><p>今天寫白話字、寫漢羅該用哪些字型，附完整 HarfBuzz 檢驗與樣張。</p></a>
-        <a href="catalog.html"><h3>Google Fonts 普查</h3><p>全部 2,067 個家族的授權、1,471 個候選家族的白話字狀態，以及我們 fork 的 989 個儲存庫。</p></a>
+        <a href="catalog.html"><h3>Google Fonts 普查</h3><p>全部 2,067 個家族的授權、<span data-n="shortlist">1,472</span> 個候選家族的白話字狀態，以及我們 fork 的 989 個儲存庫。</p></a>
         <a href="problems.html"><h3>疑難排解</h3><p>空白方框、浮動的點、<span class="poj">i̍</span> 多一點、<span class="poj">ⁿ</span> 不見、搜尋不到、PDF 問題，以及 macOS 和 Windows 的差異。</p></a>
         <a href="makers.html"><h3>字型開發者指南</h3><p>完整配方：字符、錨點、可直接複製的 OpenType 功能程式碼、度量、可變字型與視覺檢查。</p></a>
         <a href="skill.html"><h3>AI 自動精修技能（Why &amp; How）</h3><p>Unicode 與字型原理、11 種視覺故障對照（I-01–I-11），以及三階段閉環自動精修管線。</p></a>
@@ -208,7 +208,7 @@
       <div class="quick">
         <h3>現在就想找字型來用？</h3>
         <ul>
-          <li><b>純白話字：</b>Lesson One、POJ Chhiu-ki、Charis SIL、Gentium、TASA Explorer，或<a href="showcase.html">我們修好的 87 套字型</a>。</li>
+          <li><b>純白話字：</b>Lesson One、POJ Chhiu-ki、Charis SIL、Gentium、TASA Explorer，或<a href="showcase.html">我們修好的 <span data-n="cards-poj">1,170</span> 套純白話字字型</a>。</li>
           <li><b>漢羅混寫：</b>jf open 粉圓、芫荽、WD-XL 滑油字、源樣明體或一點明體。<a href="choose.html#hanlo">比較看看</a>。</li>
           <li><b>網站使用：</b>自己架設完整字型檔。Google Fonts 切塊後的檔案可能會弄丟白話字符號。<a href="fonts.html#google-fonts">原因</a>。</li>
         </ul>

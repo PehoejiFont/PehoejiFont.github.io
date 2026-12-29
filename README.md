@@ -49,26 +49,61 @@ This project works on fonts that meet all three conditions:
 2. **No reserved name**, so a modified version can be released under the same name.
 3. Source repository **on GitHub**, so the change can be sent upstream as a pull request.
 
-That gives **1,471 families**. I checked each one's main font file for the POJ characters:
+That gives **1,472 families**. I checked each one's main font file for the POJ characters:
 
 | Status | Families | Meaning |
 |---|---|---|
-| Needs work | 1,393 | Missing at least one POJ character |
+| Fixed | 1,240 | Was missing at least one POJ character; this project published a version with POJ support |
+| Needs work | 154 | Missing at least one POJ character, no fixed version published (includes the reserved names below) |
 | Has POJ characters | 55 | Has all three POJ characters and all five tone marks |
 | Not Latin | 23 | No basic Latin letters, out of scope |
 
-Of the 1,393 that need work:
-- 1,242 are missing all three POJ characters.
-- 371 are also missing one or more combining tone marks.
+### Reserved names: rename before publishing
+
+POJ support is prepared for these 23 projects (28 families), but a modified version may not keep a reserved name without permission, so our versions are not published. Later batches must skip or rename them.
+
+The survey above read only the license copies in `google/fonts`, so these families are still counted in the 1,472. Before publishing any font, check three places for a Reserved Font Name: the upstream project's current license files, the `google/fonts` copy, and the font's own name table (fields 0 and 13). The same list is in [`data/reserved-names.json`](data/reserved-names.json).
+
+| Font family | Reserved name | Where it is declared | Upstream project |
+|---|---|---|---|
+| Alegreya, Alegreya SC | Alegreya, Alegreya SC | `LICENSE.md` | [huertatipografica/Alegreya](https://github.com/huertatipografica/Alegreya) |
+| Alegreya Sans, Alegreya Sans SC | Alegreya Sans | `LICENSE.md` | [huertatipografica/Alegreya-Sans](https://github.com/huertatipografica/Alegreya-Sans) |
+| Archivo Black | Archivo | `OFL.txt` and font name table | [Omnibus-Type/ArchivoBlack](https://github.com/Omnibus-Type/ArchivoBlack) |
+| Dhyana | Dhyana | `OFL.txt` | [vernnobile/DhyanaFont](https://github.com/vernnobile/DhyanaFont) |
+| Englebert | Englebert | `OFL.txt` | [librefonts/englebert](https://github.com/librefonts/englebert) |
+| Finlandica Headline | Finlandica Headline | `LICENSE` | [HelsinkiTypeStudio/FinlandicaHeadline](https://github.com/HelsinkiTypeStudio/FinlandicaHeadline) |
+| Finlandica Text | Finlandica Text | `LICENSE` | [HelsinkiTypeStudio/FinlandicaText](https://github.com/HelsinkiTypeStudio/FinlandicaText) |
+| IM Fell DW Pica | IM FELL DW Pica Roman | Font name table | [librefonts/imfelldwpica](https://github.com/librefonts/imfelldwpica) |
+| IM Fell DW Pica SC | IM FELL DW Pica SC | Font name table | [librefonts/imfelldwpicasc](https://github.com/librefonts/imfelldwpicasc) |
+| IM Fell English | IM FELL English Roman | Font name table | [librefonts/imfellenglish](https://github.com/librefonts/imfellenglish) |
+| IM Fell English SC | IM FELL English SC | Font name table | [librefonts/imfellenglishsc](https://github.com/librefonts/imfellenglishsc) |
+| IM Fell French Canon | IM FELL French Canon Roman | Font name table | [librefonts/imfellfrenchcanon](https://github.com/librefonts/imfellfrenchcanon) |
+| IM Fell French Canon SC | IM FELL French Canon SC | Font name table | [librefonts/imfellfrenchcanonsc](https://github.com/librefonts/imfellfrenchcanonsc) |
+| IM Fell Great Primer | IM FELL Great Primer Roman | Font name table | [librefonts/imfellgreatprimer](https://github.com/librefonts/imfellgreatprimer) |
+| IM Fell Great Primer SC | IM FELL Great Primer SC | Font name table | [librefonts/imfellgreatprimersc](https://github.com/librefonts/imfellgreatprimersc) |
+| Jaldi | Jaldi, Asap | Font name table | [Omnibus-Type/Jaldi](https://github.com/Omnibus-Type/Jaldi) |
+| Mountains of Christmas | Mountains of Christmas | Font name table (the license file is Apache 2.0) | [googlefonts/mountainsofchristmas](https://github.com/googlefonts/mountainsofchristmas) |
+| Nixie One | Nixie | Font name table | [googlefonts/nixieone](https://github.com/googlefonts/nixieone) |
+| Questrial | Questrial | Name table of version 1.000, the file our build starts from (the current `OFL.txt` reserves no name) | [googlefonts/questrial](https://github.com/googlefonts/questrial) |
+| Red Hat Display, Red Hat Mono, Red Hat Text | Red Hat | `LICENSE` | [RedHatOfficial/RedHatFont](https://github.com/RedHatOfficial/RedHatFont) |
+| OFL Sorts Mill Goudy TT, Sorts Mill Goudy | OFL Sorts Mill Goudy | Font name table | [theleagueof/sorts-mill-goudy](https://github.com/theleagueof/sorts-mill-goudy) |
+| Source Serif 4 | Source | `LICENSE.md` and font name table | [adobe-fonts/source-serif](https://github.com/adobe-fonts/source-serif) |
+| Sumana | Sumana | Font name table | [cyrealtype/Sumana](https://github.com/cyrealtype/Sumana) |
+
+### What needs work
+
+Of the 1,394 that were missing POJ characters:
+- 1,243 are missing all three POJ characters.
+- 372 are also missing one or more combining tone marks.
 - 365 have no `mark` positioning feature at all, so the marks need anchors built from scratch.
 
-Fonts that already have the characters include Noto Sans, Noto Serif, Montserrat, Inter Tight, Arimo, Cousine, the Cormorant and Libertinus families, and LXGW WenKai TC. Full list: [`data/shortlist.json`](data/shortlist.json) (filter on `"status": "has-poj-chars"`).
+Fonts that already have the characters include Noto Sans, Noto Serif, Montserrat, Inter Tight, Arimo, Cousine, the Cormorant and Libertinus families, and LXGW WenKai TC. Full list: [`data/shortlist.json`](data/shortlist.json) (filter on `"status": "has-poj-chars"`). The statuses in that file describe the original Google Fonts files; the families this project has fixed are in [`data/fixed-fonts.json`](data/fixed-fonts.json).
 
 This check only reads which characters each font maps. It doesn't confirm that the marks are positioned well, so even the "has POJ characters" fonts should be checked visually.
 
 ## Forks
 
-The 1,393 families that need work come from 989 unique GitHub repositories, after leaving out `googlefonts/googlefontdirectory-hg`, an archive of the old Mercurial repo rather than a real source. Each one is forked into the [PehoejiFont](https://github.com/PehoejiFont) organization, using only its default branch. The list is in [`data/fork-list.tsv`](data/fork-list.tsv) (columns: upstream, fork name, families).
+The 1,394 families that were missing POJ characters come from 989 unique GitHub repositories, after leaving out `googlefonts/googlefontdirectory-hg`, an archive of the old Mercurial repo rather than a real source. Each one is forked into the [PehoejiFont](https://github.com/PehoejiFont) organization, using only its default branch. The list is in [`data/fork-list.tsv`](data/fork-list.tsv) (columns: upstream, fork name, families).
 
 Three repo names exist under more than one owner (`baloo2-variable`, `signika`, `wixmadefor`). Those forks are named `<owner>-<repo>` so they don't collide.
 
@@ -107,6 +142,7 @@ data/
   shortlist.json           the 1,472 shortlisted families with POJ coverage results & zhtw/type
   shortlist-hanlo.json     Han-Lo (zh-tw) shortlisted families (14 active + 3 skipped Bpmf)
   shortlist-poj.json       Pure POJ shortlisted families (1,455)
+  fixed-fonts.json         families with a published fixed version (written by tools/build_catalog_status.py)
   fork-list.tsv            upstream repo → fork name → families
   fork-list-hanlo.tsv      Han-Lo (zh-tw) upstream repos prioritized first
   fork-list-poj.tsv        Pure POJ upstream repos
@@ -119,6 +155,7 @@ tools/
   build_catalog.py    builds google-fonts.json from a sparse checkout of google/fonts
   download_fonts.py   downloads one main font file per family
   check_coverage.py   checks POJ characters and the mark feature (needs fonttools)
+  build_catalog_status.py  finds the fixed families and updates every count on the site (needs fonttools); run it after adding fonts
   fork_repos.sh       forks the repos in fork-list.tsv into the org
   poj_font_audit.py   per-font POJ audit: cmap, features, anchors, IVS, PUA (needs fonttools, uharfbuzz)
   poj_shape_test.py   HarfBuzz test: how each POJ cluster is built, NFC vs NFD

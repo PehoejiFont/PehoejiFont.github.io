@@ -39,19 +39,6 @@
     "verified_clusters": "26/26"
   },
   {
-    "id": "archivo-black",
-    "family": "Archivo Black",
-    "repo": "ArchivoBlack",
-    "designer": "Omnibus-Type",
-    "category": "Display",
-    "desc": "Ultra-bold headline sans serif built for maximum punch and clarity",
-    "ttf_name": "ArchivoBlack-Regular.ttf",
-    "woff2_name": "ArchivoBlack-Regular.woff2",
-    "ttf_size_kb": 102,
-    "woff2_size_kb": 38,
-    "verified_clusters": "26/26"
-  },
-  {
     "id": "atkinson-hyperlegible",
     "family": "Atkinson Hyperlegible",
     "repo": "atkinson-hyperlegible",

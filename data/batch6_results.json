@@ -27,9 +27,9 @@
     },
     {
       "repo": "Cabin",
-      "family": "Cabin Condensed",
+      "family": "Cabin",
       "category": "Sans Serif",
-      "designer": "Impallari Type",
+      "designer": "Impallari Type, Rodrigo Fuenzalida",
       "ttf_name": "Cabin-Regular.ttf",
       "woff2_name": "Cabin-Regular.woff2",
       "img_rel": "assets/img/batch6/Cabin-Regular.png",

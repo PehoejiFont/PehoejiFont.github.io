@@ -97,7 +97,7 @@ def sidebar_html(lang: str) -> str:
       <ul>
         <li><a href="./">首頁</a></li>
         <li><a href="maintainers.html">給字型維護者</a></li>
-        <li><a href="showcase.html">101 套漢羅與 POJ 字型</a></li>
+        <li><a href="showcase.html">1,184 套漢羅與 POJ 字型</a></li>
         <li><a href="test.html">即時 POJ 測試台</a></li>
       </ul>
     </div>
@@ -130,7 +130,7 @@ def sidebar_html(lang: str) -> str:
       <ul>
         <li><a href="./">Home</a></li>
         <li><a href="maintainers.html">For font maintainers</a></li>
-        <li><a href="showcase.html">101 Han-Lo &amp; POJ Fonts</a></li>
+        <li><a href="showcase.html">1,184 Han-Lo &amp; POJ Fonts</a></li>
         <li><a href="test.html">Live POJ Test Bench</a></li>
       </ul>
     </div>
@@ -197,8 +197,8 @@ ISSUE_CARDS = [
         "Soft-Dotted i/j, fi-Trap & Alternate Swaps", "i／j 去點替換、fi 衝突與變體特徵",
         "`i̍` / `i̊` retains the tittle dot under default rendering or `ss01`/`salt`/`smcp` alternates, or native `liga` (`f + i → fi`) swallows `i` ahead of `ccmp` on Hakka `fi̍t` and `fi̊`.",
         "若 `ccmp` 遺漏 `U+030D`/`U+030A` 或排在 `liga`/`ss01`/`salt`/`smcp` 之後，`i̍`/`i̊` 會殘留圓點，或客語 `fi̍t`、`fi̊` 被 `fi` 連字吞噬。",
-        "Before (Alegreya pre-fix `ss01`): `i̍` keeps dotted alternate under `ss01`", "After (fixed `Alegreya` `ss01`): dotless `i̍` triggers before `ss01` swaps",
-        "修正前（Alegreya 開啟 `ss01`）：`i̍` 被換成帶點變體字形", "修正後（修補後之 `ss01`）：優先完成無點替換，各變體組皆維持無點 `i̍`",
+        "Before (Allura pre-fix `ss01`): `i̍` keeps dotted alternate under `ss01`", "After (fixed `Allura` `ss01`): dotless `i̍` triggers before `ss01` swaps",
+        "修正前（Allura 開啟 `ss01`）：`i̍` 被換成帶點變體字形", "修正後（修補後之 `ss01`）：優先完成無點替換，各變體組皆維持無點 `i̍`",
     ),
     (
         "I-06", "i06", False,

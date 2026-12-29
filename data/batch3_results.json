@@ -50,18 +50,6 @@
       "verified_clusters": 26
     },
     {
-      "repo": "Alegreya-Sans",
-      "family": "Alegreya Sans SC",
-      "category": "Sans Serif",
-      "designer": "Juan Pablo del Peral, HT Fonts",
-      "ttf_name": "AlegreyaSans-Regular.ttf",
-      "woff2_name": "AlegreyaSans-Regular.woff2",
-      "img_rel": "assets/img/batch3/AlegreyaSans-Regular.png",
-      "ttf_size_kb": 253.5,
-      "woff2_size_kb": 87.9,
-      "verified_clusters": 26
-    },
-    {
       "repo": "Alexandria",
       "family": "Alexandria",
       "category": "Sans Serif",
@@ -111,7 +99,7 @@
     },
     {
       "repo": "AntonFont",
-      "family": "Anton SC",
+      "family": "Anton",
       "category": "Display",
       "designer": "Vernon Adams",
       "ttf_name": "Anton-Regular.ttf",

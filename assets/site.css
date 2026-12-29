@@ -125,13 +125,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Archivo Black POJ";
-  src: url("fonts/poj/ArchivoBlack-Regular.woff2") format("woff2"), url("fonts/poj/ArchivoBlack-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: "Atkinson Hyperlegible POJ";
   src: url("fonts/poj/AtkinsonHyperlegible-Regular.woff2") format("woff2"), url("fonts/poj/AtkinsonHyperlegible-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -204,13 +197,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Alegreya Sans SC POJ";
-  src: url("fonts/poj/AlegreyaSans-Regular.woff2") format("woff2"), url("fonts/poj/AlegreyaSans-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: "Alexandria POJ";
   src: url("fonts/poj/Alexandria-Regular.woff2") format("woff2"), url("fonts/poj/Alexandria-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -239,7 +225,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Anton SC POJ";
+  font-family: "Anton POJ";
   src: url("fonts/poj/Anton-Regular.woff2") format("woff2"), url("fonts/poj/Anton-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -267,14 +253,14 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Arsenal SC POJ";
+  font-family: "Arsenal POJ";
   src: url("fonts/poj/Arsenal-Regular.woff2") format("woff2"), url("fonts/poj/Arsenal-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Asap Condensed POJ";
+  font-family: "Asap POJ";
   src: url("fonts/poj/Asap-Regular.woff2") format("woff2"), url("fonts/poj/Asap-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -302,7 +288,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Bahianita POJ";
+  font-family: "Bahiana POJ";
   src: url("fonts/poj/Bahiana-Regular.woff2") format("woff2"), url("fonts/poj/Bahiana-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -330,7 +316,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Bellota Text POJ";
+  font-family: "Bellota POJ";
   src: url("fonts/poj/Bellota-Regular.woff2") format("woff2"), url("fonts/poj/Bellota-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -365,14 +351,14 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Bodoni Moda SC POJ";
+  font-family: "Bodoni Moda POJ";
   src: url("fonts/poj/BodoniModa-Regular.woff2") format("woff2"), url("fonts/poj/BodoniModa-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Bona Nova SC POJ";
+  font-family: "Bona Nova POJ";
   src: url("fonts/poj/BonaNova-Regular.woff2") format("woff2"), url("fonts/poj/BonaNova-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -393,7 +379,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Cabin Condensed POJ";
+  font-family: "Cabin POJ";
   src: url("fonts/poj/Cabin-Regular.woff2") format("woff2"), url("fonts/poj/Cabin-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -442,14 +428,14 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Alumni Sans SC POJ";
+  font-family: "Alumni Sans POJ";
   src: url("fonts/poj/AlumniSans-Regular.woff2") format("woff2"), url("fonts/poj/AlumniSans-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Alumni Sans Collegiate One SC POJ";
+  font-family: "Alumni Sans Collegiate One POJ";
   src: url("fonts/poj/AlumniSansCollegiateOne-Regular.woff2") format("woff2"), url("fonts/poj/AlumniSansCollegiateOne-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -547,7 +533,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Big Shoulders Text SC POJ";
+  font-family: "Big Shoulders Text POJ";
   src: url("fonts/poj/BigShouldersText-Regular.woff2") format("woff2"), url("fonts/poj/BigShouldersText-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
@@ -1630,6 +1616,7 @@ td.center, th.center { text-align: center; }
   background: var(--bg);
   color: var(--ink);
 }
+.filter-bar select { padding-block: 0; height: 40px; line-height: 1.5; }
 .filter-bar input[type="search"]:focus,
 .filter-bar select:focus { border-color: var(--accent); outline: none; }
 .filter-bar input[type="search"] { flex: 1 1 220px; min-width: 180px; }

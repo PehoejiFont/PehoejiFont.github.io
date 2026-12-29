@@ -37,8 +37,8 @@ FONTS = {
     "alkatra_fixed": SCRATCH_TEST / "Alkatra-Regular.ttf",
     "alkatra_r0": SCRATCH_LOOP / "round-0" / "font" / "Alkatra-Seeded.ttf",
     "alkatra_r2": SCRATCH_LOOP / "round-4" / "font" / "Alkatra-Seeded.ttf",
-    "alegreya_before": SCRATCH_GOAL / "fixes" / "bak_sweep" / "Alegreya-Regular.ttf",
-    "alegreya_after": SITE_ROOT / "assets" / "fonts" / "poj" / "Alegreya-Regular.ttf",
+    "allura_before": SCRATCH_GOAL / "fixes" / "bak_sweep" / "Allura-Regular.ttf",
+    "allura_after": SITE_ROOT / "assets" / "fonts" / "poj" / "Allura-Regular.ttf",
     "bitcount_before": SCRATCH_GOAL / "fixes" / "bak_sweep" / "BitcountGridSingle-Regular.ttf",
     "bitcount_after": SITE_ROOT / "assets" / "fonts" / "poj" / "BitcountGridSingle-Regular.ttf",
     "bagel_before": SCRATCH_GOAL / "fixes" / "bak_sweep" / "BagelFatOne-Regular.ttf",
@@ -400,8 +400,8 @@ def main():
             shape_to_svg(FONTS["alkatra_r2"], "N ᴺ SIᴺ SAᴺ-KOAN", "I-04 After: slant-matched calligraphic ᴺ and PairPos hyphen tuck"),
         ),
         "i05": (
-            shape_to_svg(FONTS["alegreya_before"], "i̍ í î īⁿ", "I-05 Before: dotted alternate i under ss01", features={"ss01": True}),
-            shape_to_svg(FONTS["alegreya_after"], "i̍ í î īⁿ", "I-05 After: dotless i swaps cleanly before ss01", features={"ss01": True}),
+            shape_to_svg(FONTS["allura_before"], "i̍ í î īⁿ", "I-05 Before: dotted alternate i under ss01", features={"ss01": True}),
+            shape_to_svg(FONTS["allura_after"], "i̍ í î īⁿ", "I-05 After: dotless i swaps cleanly before ss01", features={"ss01": True}),
         ),
         "i06": (
             shape_to_svg(FONTS["bitcount_before"], "m̄ m̆ I̍ I̋", "I-06 Before: mismatched V-macron and cramped I̋"),

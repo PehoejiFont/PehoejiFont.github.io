@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google Fonts Survey &amp; 989 Forks — POJ Font Documentation</title>
-<meta name="description" content="License survey of all 2,067 Google Fonts families, interactive 1,471-family POJ shortlist explorer, 55 ready families, 989 upstream GitHub forks, and Google Fonts upstream standards efforts.">
+<meta name="description" content="License survey of all 2,067 Google Fonts families, interactive 1,472-family POJ shortlist explorer, 55 ready families, 989 upstream GitHub forks, and Google Fonts upstream standards efforts.">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
 <link rel="alternate" hreflang="zh-Hant-TW" href="zh-tw/catalog.html">
@@ -39,7 +39,7 @@
       <ul>
         <li><a href="./">Home</a></li>
         <li><a href="maintainers.html">For font maintainers</a></li>
-        <li><a href="showcase.html">101 Han-Lo &amp; POJ Fonts</a></li>
+        <li><a href="showcase.html">1,184 Han-Lo &amp; POJ Fonts</a></li>
         <li><a href="test.html">Live POJ Test Bench</a></li>
       </ul>
     </div>
@@ -74,8 +74,8 @@
 
     <div class="stat-grid">
       <div class="stat-card"><div class="stat-num">2,067</div><div class="stat-label">Total Google Fonts families surveyed</div></div>
-      <div class="stat-card"><div class="stat-num">1,471</div><div class="stat-label">Shortlisted (open + no RFN + GitHub)</div></div>
-      <div class="stat-card"><div class="stat-num">1,393</div><div class="stat-label">Shortlisted families missing POJ characters</div></div>
+      <div class="stat-card"><div class="stat-num" data-n="shortlist">1,472</div><div class="stat-label">Shortlisted (open + no RFN + GitHub)</div></div>
+      <div class="stat-card"><div class="stat-num" data-n="fixed">1,240</div><div class="stat-label">Families we fixed, of <span data-n="missing">1,394</span> that were missing POJ characters</div></div>
       <div class="stat-card"><div class="stat-num">989</div><div class="stat-label">Unique GitHub repos forked into <span class="mono">PehoejiFont</span></div></div>
     </div>
 
@@ -92,29 +92,30 @@
     </table></div>
     <p>OFL derivatives must remain under the OFL and cannot be sold by themselves. When changes are merged by the font’s own upstream maintainers, the official release keeps its original name in every case. Per-family raw metadata is stored in <a href="data/google-fonts.json"><code>data/google-fonts.json</code></a>.</p>
 
-    <h2 id="shortlist">Shortlist &amp; coverage breakdown (1,471 families)</h2>
+    <h2 id="shortlist">Shortlist &amp; coverage breakdown (<span data-n="shortlist">1,472</span> families)</h2>
     <p>PehoejiFont focuses on Google Fonts families satisfying three conditions:</p>
     <ol>
       <li><strong>Open license</strong> (SIL OFL 1.1 or Apache 2.0).</li>
       <li><strong>No Reserved Font Name</strong>, so modified builds can be released under the same name.</li>
       <li><strong>Source repository hosted on GitHub</strong>, so changes can be contributed upstream as pull requests.</li>
     </ol>
-    <p>We downloaded and checked the main font file of each of the <strong>1,471 shortlisted families</strong> for the three core POJ characters (<code>U+0358</code>, <code>U+030D</code>, <code>U+207F</code>), the five combining tone marks, and the GPOS <code>mark</code> feature:</p>
+    <p>We downloaded and checked the main font file of each of the <strong><span data-n="shortlist">1,472</span> shortlisted families</strong> for the three core POJ characters (<code>U+0358</code>, <code>U+030D</code>, <code>U+207F</code>), the five combining tone marks, and the GPOS <code>mark</code> feature:</p>
 
     <div class="table-wrap"><table>
       <thead><tr><th>Status</th><th>Families</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><span class="tag warn">Needs work</span></td><td><strong>1,393</strong></td><td>Missing at least one required POJ character</td></tr>
+        <tr><td><span class="tag good">Fixed</span></td><td><strong data-n="fixed">1,240</strong></td><td>Was missing at least one required POJ character; we added POJ support and published our version. <span data-n="fixed-card">1,175</span> are in the <a href="showcase.html">showcase</a>, together with <span data-n="cards-ready">9</span> Han-Lo families that already had the characters (<span data-n="cards">1,184</span> in total).</td></tr>
+        <tr><td><span class="tag warn">Needs work</span></td><td><strong data-n="todo">154</strong></td><td>Missing at least one required POJ character, with no fixed version published. Includes the <span data-n="reserved">28</span> families <a href="#reserved-names">held back for a reserved name</a> and <span data-n="skipped">3</span> skipped Bpmf families.</td></tr>
         <tr><td><span class="tag good">Has POJ characters</span></td><td><strong>55</strong></td><td>Maps all three POJ characters and all five tone marks</td></tr>
         <tr><td><span class="tag neutral">Not Latin</span></td><td><strong>23</strong></td><td>Contains no basic Latin letters; out of scope</td></tr>
       </tbody>
     </table></div>
 
-    <p>Breakdown of the <strong>1,393 families that need work</strong>:</p>
+    <p>Breakdown of the <strong><span data-n="missing">1,394</span> families that were missing POJ characters</strong> in Google Fonts:</p>
     <ul>
-      <li><strong>1,242</strong> are missing all three POJ characters (<code>U+0358</code>, <code>U+030D</code>, <code>U+207F</code>).</li>
-      <li><strong>371</strong> are also missing one or more standard combining tone marks.</li>
-      <li><strong>365</strong> have <strong>no GPOS <code>mark</code> positioning feature at all</strong>, so anchors must be built from scratch.</li>
+      <li><strong data-n="no-poj-char">1,243</strong> are missing all three POJ characters (<code>U+0358</code>, <code>U+030D</code>, <code>U+207F</code>).</li>
+      <li><strong data-n="no-tone">372</strong> are also missing one or more standard combining tone marks.</li>
+      <li><strong data-n="no-mark">365</strong> have <strong>no GPOS <code>mark</code> positioning feature at all</strong>, so anchors must be built from scratch.</li>
     </ul>
 
     <h3 id="ready-55">The 55 shortlisted families that already map POJ characters</h3>
@@ -124,16 +125,49 @@
     </div>
     <p class="legend">Adobe Blank, Agbalumo, Agu Display, Arimo, Briem Hand, Cactus Classical Serif, Cardo, Chiron Hei HK, Chiron Sung HK, Chocolate Classical Sans, Cormorant, Cormorant Garamond, Cormorant Infant, Cormorant SC, Cormorant Unicase, Cousine, Danfo, Elms Sans, Freeman, Gothic A1, Great Vibes, Huninn, Iansui, Inter Tight, Iosevka Charon, Iosevka Charon Mono, Jaro, LXGW WenKai Mono TC, LXGW WenKai TC, Libertinus Math, Libertinus Mono, Libertinus Sans, Libertinus Serif, Libertinus Serif Display, M PLUS 1p, Montserrat, Montserrat Underline, Noto Sans, Noto Sans Display, Noto Sans Mono, Noto Serif, Noto Serif Display, Oi, Ojuju, Playfair, Sankofa Display, Savate, TASA Explorer, TASA Orbiter, Tac One, Tiny5, Tiny5 Duo, WDXL Lubrifont JP N, WDXL Lubrifont SC, WDXL Lubrifont TC.</p>
 
+    <h3 id="reserved-names">Fonts held back for a reserved name (28 families)</h3>
+    <p><span class="tag bad">Reserved name: needs renaming, not published</span></p>
+    <p>POJ support is prepared for these 23 projects, but a modified version may not keep a reserved name without permission, so our versions are not published. The survey above read only the license copies in <code>google/fonts</code>. These names are reserved in the upstream project’s own license file or in the font’s name table, so the families are still counted in the <span data-n="shortlist">1,472</span>.</p>
+    <div class="table-wrap"><table class="compact">
+      <thead><tr><th>Font family</th><th>Reserved name</th><th>Where it is declared</th><th>Upstream project</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Alegreya, Alegreya SC</strong></td><td>Alegreya, Alegreya SC</td><td><code>LICENSE.md</code></td><td><a href="https://github.com/huertatipografica/Alegreya">huertatipografica/Alegreya</a></td></tr>
+        <tr><td><strong>Alegreya Sans, Alegreya Sans SC</strong></td><td>Alegreya Sans</td><td><code>LICENSE.md</code></td><td><a href="https://github.com/huertatipografica/Alegreya-Sans">huertatipografica/Alegreya-Sans</a></td></tr>
+        <tr><td><strong>Archivo Black</strong></td><td>Archivo</td><td><code>OFL.txt</code> and font name table</td><td><a href="https://github.com/Omnibus-Type/ArchivoBlack">Omnibus-Type/ArchivoBlack</a></td></tr>
+        <tr><td><strong>Dhyana</strong></td><td>Dhyana</td><td><code>OFL.txt</code></td><td><a href="https://github.com/vernnobile/DhyanaFont">vernnobile/DhyanaFont</a></td></tr>
+        <tr><td><strong>Englebert</strong></td><td>Englebert</td><td><code>OFL.txt</code></td><td><a href="https://github.com/librefonts/englebert">librefonts/englebert</a></td></tr>
+        <tr><td><strong>Finlandica Headline</strong></td><td>Finlandica Headline</td><td><code>LICENSE</code></td><td><a href="https://github.com/HelsinkiTypeStudio/FinlandicaHeadline">HelsinkiTypeStudio/FinlandicaHeadline</a></td></tr>
+        <tr><td><strong>Finlandica Text</strong></td><td>Finlandica Text</td><td><code>LICENSE</code></td><td><a href="https://github.com/HelsinkiTypeStudio/FinlandicaText">HelsinkiTypeStudio/FinlandicaText</a></td></tr>
+        <tr><td><strong>IM Fell DW Pica</strong></td><td>IM FELL DW Pica Roman</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfelldwpica">librefonts/imfelldwpica</a></td></tr>
+        <tr><td><strong>IM Fell DW Pica SC</strong></td><td>IM FELL DW Pica SC</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfelldwpicasc">librefonts/imfelldwpicasc</a></td></tr>
+        <tr><td><strong>IM Fell English</strong></td><td>IM FELL English Roman</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfellenglish">librefonts/imfellenglish</a></td></tr>
+        <tr><td><strong>IM Fell English SC</strong></td><td>IM FELL English SC</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfellenglishsc">librefonts/imfellenglishsc</a></td></tr>
+        <tr><td><strong>IM Fell French Canon</strong></td><td>IM FELL French Canon Roman</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfellfrenchcanon">librefonts/imfellfrenchcanon</a></td></tr>
+        <tr><td><strong>IM Fell French Canon SC</strong></td><td>IM FELL French Canon SC</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfellfrenchcanonsc">librefonts/imfellfrenchcanonsc</a></td></tr>
+        <tr><td><strong>IM Fell Great Primer</strong></td><td>IM FELL Great Primer Roman</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfellgreatprimer">librefonts/imfellgreatprimer</a></td></tr>
+        <tr><td><strong>IM Fell Great Primer SC</strong></td><td>IM FELL Great Primer SC</td><td>Font name table</td><td><a href="https://github.com/librefonts/imfellgreatprimersc">librefonts/imfellgreatprimersc</a></td></tr>
+        <tr><td><strong>Jaldi</strong></td><td>Jaldi, Asap</td><td>Font name table</td><td><a href="https://github.com/Omnibus-Type/Jaldi">Omnibus-Type/Jaldi</a></td></tr>
+        <tr><td><strong>Mountains of Christmas</strong></td><td>Mountains of Christmas</td><td>Font name table (the license file is Apache 2.0)</td><td><a href="https://github.com/googlefonts/mountainsofchristmas">googlefonts/mountainsofchristmas</a></td></tr>
+        <tr><td><strong>Nixie One</strong></td><td>Nixie</td><td>Font name table</td><td><a href="https://github.com/googlefonts/nixieone">googlefonts/nixieone</a></td></tr>
+        <tr><td><strong>Questrial</strong></td><td>Questrial</td><td>Name table of version 1.000, the file our build starts from (the current <code>OFL.txt</code> reserves no name)</td><td><a href="https://github.com/googlefonts/questrial">googlefonts/questrial</a></td></tr>
+        <tr><td><strong>Red Hat Display, Red Hat Mono, Red Hat Text</strong></td><td>Red Hat</td><td><code>LICENSE</code></td><td><a href="https://github.com/RedHatOfficial/RedHatFont">RedHatOfficial/RedHatFont</a></td></tr>
+        <tr><td><strong>OFL Sorts Mill Goudy TT, Sorts Mill Goudy</strong></td><td>OFL Sorts Mill Goudy</td><td>Font name table</td><td><a href="https://github.com/theleagueof/sorts-mill-goudy">theleagueof/sorts-mill-goudy</a></td></tr>
+        <tr><td><strong>Source Serif 4</strong></td><td>Source</td><td><code>LICENSE.md</code> and font name table</td><td><a href="https://github.com/adobe-fonts/source-serif">adobe-fonts/source-serif</a></td></tr>
+        <tr><td><strong>Sumana</strong></td><td>Sumana</td><td>Font name table</td><td><a href="https://github.com/cyrealtype/Sumana">cyrealtype/Sumana</a></td></tr>
+      </tbody>
+    </table></div>
+
     <h2 id="two-tracks">Two-track font lists: Han-Lo (<code>zh-tw</code>) vs Pure POJ</h2>
     <p>PehoejiFont separates every catalog list into two build tracks so <strong>Han-Lo (漢羅, Traditional Chinese <code>zh-tw</code> + POJ)</strong> fonts can be prioritized first, while <strong>Pure POJ</strong> (Latin-only / non-<code>zh-tw</code>) fonts proceed on their own track:</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Track</th><th>All Google Fonts</th><th>Shortlisted</th><th>Needs POJ work</th><th>Has POJ chars</th><th>Data files</th></tr></thead>
+      <thead><tr><th>Track</th><th>All Google Fonts</th><th>Shortlisted</th><th>Needed POJ work</th><th>Fixed</th><th>Has POJ chars</th><th>Data files</th></tr></thead>
       <tbody>
         <tr>
           <td><strong>Han-Lo (<code>zh-tw</code>)</strong> <span class="tag good">Priority 1</span></td>
           <td><strong>17</strong> (14 active, 3 Bpmf skipped)</td>
           <td><strong>17</strong> (14 active)</td>
-          <td><strong>5</strong> active (4 repos)</td>
+          <td><strong data-n="missing-hanlo">5</strong> active (4 repos)</td>
+          <td><strong data-n="fixed-hanlo">5</strong></td>
           <td><strong>9</strong> (audited for full POJ)</td>
           <td><a href="data/google-fonts-hanlo.json"><code>google-fonts-hanlo.json</code></a> · <a href="data/shortlist-hanlo.json"><code>shortlist-hanlo.json</code></a> · <a href="data/fork-list-hanlo.tsv"><code>fork-list-hanlo.tsv</code></a></td>
         </tr>
@@ -141,16 +175,17 @@
           <td><strong>Pure POJ</strong> <span class="tag neutral">Track 2</span></td>
           <td><strong>2,050</strong></td>
           <td><strong>1,455</strong></td>
-          <td><strong>1,386</strong> (985 repos)</td>
+          <td><strong data-n="missing-poj">1,386</strong> (985 repos)</td>
+          <td><strong data-n="fixed-poj">1,235</strong></td>
           <td><strong>46</strong></td>
           <td><a href="data/google-fonts-poj.json"><code>google-fonts-poj.json</code></a> · <a href="data/shortlist-poj.json"><code>shortlist-poj.json</code></a> · <a href="data/fork-list-poj.tsv"><code>fork-list-poj.tsv</code></a></td>
         </tr>
       </tbody>
     </table></div>
-    <p class="legend"><strong>14 active Han-Lo (<code>zh-tw</code>) families:</strong> <em>Needs work (5):</em> Chiron GoRound TC, LXGW Marker Gothic, Noto Sans TC, Noto Serif TC, UoqMunThenKhung. <em>Has POJ chars (9, audited for full POJ):</em> Cactus Classical Serif, Chiron Hei HK, Chiron Sung HK, Chocolate Classical Sans, Huninn, Iansui, LXGW WenKai Mono TC, LXGW WenKai TC, WDXL Lubrifont TC. (<em>Skipped Bpmf IVS fonts:</em> Bpmf Huninn, Bpmf Iansui, Bpmf Zihi Kai Std. Note: Noto Sans TC’s OFL RFN reserves <code>'Source'</code>, not <code>'Noto Sans TC'</code>, so it requires no rename.)</p>
+    <p class="legend"><strong>14 active Han-Lo (<code>zh-tw</code>) families:</strong> <em>Fixed (5):</em> Chiron GoRound TC, LXGW Marker Gothic, Noto Sans TC, Noto Serif TC, UoqMunThenKhung. <em>Has POJ chars (9, audited for full POJ):</em> Cactus Classical Serif, Chiron Hei HK, Chiron Sung HK, Chocolate Classical Sans, Huninn, Iansui, LXGW WenKai Mono TC, LXGW WenKai TC, WDXL Lubrifont TC. (<em>Skipped Bpmf IVS fonts:</em> Bpmf Huninn, Bpmf Iansui, Bpmf Zihi Kai Std. Note: Noto Sans TC’s OFL RFN reserves <code>'Source'</code>, not <code>'Noto Sans TC'</code>, so it requires no rename.)</p>
 
     <h2 id="shortlist-explorer">Interactive shortlist browser (1,472 families)</h2>
-    <p>Filter and search <a href="data/shortlist.json"><code>data/shortlist.json</code></a> by build track (Han-Lo <code>zh-tw</code> vs Pure POJ), name, designer, repository, POJ status, category, GPOS <code>mark</code> support, or variable-font status:</p>
+    <p>Filter and search <a href="data/shortlist.json"><code>data/shortlist.json</code></a> by build track (Han-Lo <code>zh-tw</code> vs Pure POJ), name, designer, repository, POJ status, category, GPOS <code>mark</code> support, or variable-font status. The columns to the right of the status describe the original Google Fonts file, so a fixed family still shows which characters the original lacks:</p>
 
     <div class="filter-bar">
       <input type="search" id="sl-search" placeholder="Search family, designer, or GitHub repo…">
@@ -163,7 +198,8 @@
       <select id="sl-status" aria-label="Filter by status">
         <option value="all">All statuses (1,472)</option>
         <option value="has-poj-chars">Has POJ chars (55)</option>
-        <option value="needs-work">Needs work (1,394)</option>
+        <option value="fixed" data-n="fixed">Fixed (1,240)</option>
+        <option value="needs-work" data-n="todo">Needs work (154)</option>
         <option value="not-latin">Not Latin (23)</option>
       </select>
       <select id="sl-cat" aria-label="Filter by category">
@@ -193,7 +229,7 @@
     <div class="pager" id="sl-pager"></div>
 
     <h2 id="forks-explorer">Upstream fork directory (989 repositories)</h2>
-    <p>The 1,393 families needing work map to <strong>989 unique GitHub repositories</strong> (excluding <code>googlefonts/googlefontdirectory-hg</code>, an archive of the legacy Mercurial directory rather than an active upstream source). Each repository is forked into the <a href="https://github.com/PehoejiFont">PehoejiFont GitHub organization</a> on its default branch.</p>
+    <p>The <span data-n="missing">1,394</span> families that were missing POJ characters map to <strong>989 unique GitHub repositories</strong> (excluding <code>googlefonts/googlefontdirectory-hg</code>, an archive of the legacy Mercurial directory rather than an active upstream source). Each repository is forked into the <a href="https://github.com/PehoejiFont">PehoejiFont GitHub organization</a> on its default branch, except the 23 projects <a href="#reserved-names">held back for a reserved name</a>, which are marked in the list.</p>
     <p>Three repository names exist under multiple upstream owners (<code>baloo2-variable</code>, <code>signika</code>, <code>wixmadefor</code>); their forks are named <code>&lt;owner&gt;-&lt;repo&gt;</code> to prevent collisions. Browse <a href="data/fork-list.tsv"><code>data/fork-list.tsv</code></a>:</p>
 
     <div class="filter-bar">
@@ -259,6 +295,19 @@
   var esc = window.POJEscapeHtml;
   var PAGE_SIZE = 30;
 
+  // Fonts held back because their license reserves the name (data/reserved-names.json)
+  // Families with a published fixed version (data/fixed-fonts.json, written by tools/build_catalog_status.py)
+  var heldFamilies = {}, heldForks = {}, fixedFamilies = {};
+  var HELD_TAG = '<a class="tag bad" style="white-space:normal; border-radius:8px; min-width:150px; margin-top:4px" href="#reserved-names">Reserved name: needs renaming, not published</a>';
+  var heldReady = fetch('data/reserved-names.json')
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (d) {
+      d.forEach(function (x) {
+        heldForks[x.fork] = true;
+        x.families.forEach(function (f) { heldFamilies[f] = true; });
+      });
+    });
+
   // ── Shortlist Explorer ────────────────────────────────────────────────────
   var slData = [], slPage = 1;
   var slSearch = document.getElementById('sl-search');
@@ -301,13 +350,14 @@
         ? '<span class="tag neutral">Skipped (Bpmf)</span>'
         : (x.status === 'has-poj-chars'
           ? '<span class="tag good">Has POJ</span>'
+          : x.status === 'fixed' ? '<span class="tag good">Fixed</span>'
           : (x.status === 'needs-work' ? '<span class="tag warn">Needs work</span>' : '<span class="tag neutral">Not Latin</span>'));
       var trackTag = x.zhtw ? ' <span class="tag good" style="font-size:11px">Han-Lo zh-tw</span>' : '';
       var miss = (x.missing_poj && x.missing_poj.length) ? x.missing_poj.map(function (c) { return '<code>' + esc(c) + '</code>'; }).join(' ') : '<span class="muted">—</span>';
       var repoShort = (x.repo || '').replace(/^https?:\/\/github\.com\//, '');
       return '<tr>' +
         '<td><strong>' + esc(x.name) + '</strong>' + trackTag + '<br><span class="muted" style="font-size:12px">' + esc(x.designer) + '</span></td>' +
-        '<td>' + badge + '</td>' +
+        '<td>' + badge + (heldFamilies[x.name] ? '<br>' + HELD_TAG : '') + '</td>' +
         '<td>' + esc(x.category) + '</td>' +
         '<td>' + miss + '</td>' +
         '<td class="center">' + (x.mark ? '✓' : '✗') + '</td>' +
@@ -325,9 +375,16 @@
     el.addEventListener('change', function () { slPage = 1; renderShortlist(); });
   });
 
-  fetch('data/shortlist.json')
-    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .then(function (d) { slData = d; renderShortlist(); })
+  Promise.all([
+    fetch('data/shortlist.json').then(function (r) { if (!r.ok) throw new Error(); return r.json(); }),
+    heldReady,
+    fetch('data/fixed-fonts.json').then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+  ])
+    .then(function (res) {
+      slData = res[0]; fixedFamilies = res[2];
+      slData.forEach(function (x) { if (x.status === 'needs-work' && fixedFamilies[x.name] && !heldFamilies[x.name]) x.status = 'fixed'; });
+      renderShortlist();
+    })
     .catch(function () {
       slCount.innerHTML = 'Open over HTTP (GitHub Pages or <code>python3 -m http.server</code>) to browse <code>data/shortlist.json</code> interactively.';
     });
@@ -363,7 +420,7 @@
     fkTbody.innerHTML = rows.map(function (r) {
       return '<tr>' +
         '<td><a href="https://github.com/' + esc(r.up) + '" target="_blank" rel="noopener">' + esc(r.up) + '</a></td>' +
-        '<td><a href="https://github.com/PehoejiFont/' + esc(r.fork) + '" target="_blank" rel="noopener">PehoejiFont/' + esc(r.fork) + '</a></td>' +
+        '<td>' + (heldForks[r.fork] ? HELD_TAG : '<a href="https://github.com/PehoejiFont/' + esc(r.fork) + '" target="_blank" rel="noopener">PehoejiFont/' + esc(r.fork) + '</a>') + '</td>' +
         '<td>' + esc(r.fams) + '</td>' +
       '</tr>';
     }).join('');
@@ -377,7 +434,8 @@
   Promise.all([
     fetch('data/fork-list-hanlo.tsv').then(function (r) { if (!r.ok) throw new Error(); return r.text(); }),
     fetch('data/fork-list-poj.tsv').then(function (r) { if (!r.ok) throw new Error(); return r.text(); }),
-    fetch('data/fork-list.tsv').then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
+    fetch('data/fork-list.tsv').then(function (r) { if (!r.ok) throw new Error(); return r.text(); }),
+    heldReady
   ])
     .then(function (res) {
       fkByType.hanlo = parseTsv(res[0]);
