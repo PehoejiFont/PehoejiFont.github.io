@@ -25,10 +25,10 @@ To check only whether the added marks are drawn like the font's own (line count,
 python3 <SKILL_DIR>/tools/style_check.py FONT --original ORIG_FONT --out style.json
 ```
 
-To check whether every tone mark stands on its letter (tones on `A E I O U M N Y`, `o͘`, `o̤`, `ṳ`, `fi̍t`, small capitals and stylistic sets included; needs no original), run the mark place gate. A mark beside or in its letter is a `FAULT`; coverage and normalization checks do not see it:
+To check whether every tone mark stands on its letter (tones on `A E I O U M N Y`, `o͘`, `o̤`, `ṳ`, `fi̍t`, small capitals and stylistic sets included), and in line with the font's other accents, run the mark place gate. A mark beside or in its letter, too high, too low or aside is a `FAULT`; with `--original`, marks that stand where the designer has them are not; coverage and normalization checks do not see it:
 
 ```sh
-python3 <SKILL_DIR>/tools/mark_place.py FONT [--json]
+python3 <SKILL_DIR>/tools/mark_place.py FONT [--original ORIG_FONT] [--json]
 ```
 
 ## 2. Generate visual plates & targeted zooms

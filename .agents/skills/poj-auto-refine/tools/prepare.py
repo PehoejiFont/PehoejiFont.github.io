@@ -353,14 +353,14 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
             gates["style_error"] = repr(exc)
 
     # Place of every tone mark on every letter against the font's own accents (mark_place.py). Hard: "marks_misplaced"
-    # lists [feature or "default", cluster, input order, unplaced / beside / into / spaced / joined, tone / dot / dots below, em sideways, em in height].
+    # lists [feature or "default", cluster, input order, unplaced / beside / into / spaced / joined / uneven / aside / ink / shifted, tone / dot / dots below, em sideways, em in height].
     gates["marks_checked"] = False
     gates["marks_misplaced"] = []
     try:
-        place = mark_place_check(font)
+        place = mark_place_check(font, original=original if original and original.is_file() else None)
         gates["marks_checked"] = True
         gates["marks_misplaced"] = place["faults"]
-        gates["marks_advisory"] = place["unwritten"] + place["low"]
+        gates["marks_advisory"] = place["unwritten"] + place["low"] + place["slight"]
         gates["marks_not_measured"] = [f"{t} ({f})" if f else t for f, t, _why in place["unmeasured"]]
     except Exception as exc:  # must not stop the other gates; compute_hard_failures() reports it
         gates["marks_error"] = repr(exc)

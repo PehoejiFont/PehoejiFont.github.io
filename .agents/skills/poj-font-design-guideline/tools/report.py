@@ -82,7 +82,7 @@ def validate_marks_gate(gates: dict, checks: dict) -> None:
     for item in gates.get("marks_misplaced") or []:
         gid = issue_of(item)
         if checks[gid]["status"] != "issue":
-            raise ValueError(f"The mark of '{item[1]}' ({item[0]}) stands beside or in its letter, so {gid} must be marked 'issue'")
+            raise ValueError(f"The mark of '{item[1]}' ({item[0]}) stands off its place (beside, in, too high or too low, or aside), so {gid} must be marked 'issue'")
     if gates.get("marks_error") and checks["I-06"]["status"] == "pass":
         raise ValueError("The place of the marks could not be measured, so I-06 cannot be marked 'pass'")
 
@@ -101,7 +101,7 @@ def marks_gate_row(gates: dict) -> tuple:
         tail += f" Not measured, judge by eye: {', '.join(dict.fromkeys(missed[:12]))}" + (f" … ({len(missed)} in all)." if len(missed) > 12 else ".")
     if bad:
         return (label, f"Fail ({len({(b[0], b[1]) for b in bad})})", False,
-                f"Beside or in the letter: {names(bad)}. Each needs an anchor (GPOS mark) or a composed glyph where the font puts its own accents on that letter; a mark that is listed as spaced needs the GDEF mark class and no advance, and fi̍ a lookup before f and i are joined." + tail)
+                f"Beside or in the letter, or not in line with the font's other accents: {names(bad)}. Each needs an anchor (GPOS mark) or a composed glyph where the font puts its own accents on that letter; a mark that is listed as spaced needs the GDEF mark class and no advance, and fi̍ a lookup before f and i are joined." + tail)
     return (label, "Pass", True, "Every tone mark stands where the font puts its own accents, in every input order and every letter feature." + tail)
 
 

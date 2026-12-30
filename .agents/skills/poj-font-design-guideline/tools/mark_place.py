@@ -22,12 +22,25 @@ FAULTS    unplaced  no rule places the mark, and it stands beside its letter (un
           spaced    the mark stands right but its glyph keeps an advance of its own: a hole before the next letter
           joined    f and i are joined before i and its mark are put together (fi̍t in Hakka): the mark is left over behind the joined letters
           low       (advisory) between LOWISH and DEEP too low but not in the ink, such as a ring between the arms of a script Y
+          uneven    the mark is well over its letter but higher or lower than the font puts it elsewhere, by UNEVEN or more: both against
+                    the other marks on this letter and against the same mark on the other letters (a breve that floats on ŏ only).
+                    "In height" is the smaller of the two, so a tall or a swash letter, which carries all its marks high, is no fault
+          aside     in the same way sideways, by ASIDE or more; circumflex, macron, ring, tone-8 bar and breve are compared with each other
+                    only, as they share one middle line (a tone-8 bar set on the middle of a swash, away from the other tones)
+          ink       the mark stands in the ink of the letter, lower than the other marks of this letter, which keep clear of it
+          shifted   with the dot of o͘ or the two dots below, the tone is not where it is on the plain letter (ring of o̊͘ above that of o̊)
+          The scatter of the face itself is allowed for (three times its upper quartile), which keeps handwriting quiet.  A tone that
+          moves left to make room for the dot, or up to clear it, is right, so is a ring that sinks into the top of A, U, M or Y, and so are tones that all move together
+          when the two dots below are added.  On M and N, which have two arms, "aside" is advisory.  A smaller unevenness, from
+          SLIGHT to UNEVEN, is listed under "slight" (advisory), and so is "floating": all marks of a letter stand FLOAT or more higher above
+          its top than on the other letters.  With original= / --original (the designer's file) a mark that stands
+          on a precomposed letter where the designer has it is never uneven, aside or in the ink.
           The dot of o͘ and the two dots below are tested in the same way against their letter.
           A mark no rule places, but which stands right all the same (fixed-pitch faces drawn for it), is only counted.
           Clusters that no orthography writes (breve and double acute on y and behind f, double acute on o̤ / ṳ, ffi̍) are listed apart
           ("unwritten") and are advisory.
 
-    python3 mark_place.py FONT [--json]          exit status 0; import check() for the result
+    python3 mark_place.py FONT [--original DESIGNER_FONT] [--json]          exit status 0; import check() for the result
 """
 import argparse
 import collections
@@ -45,10 +58,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from context_sweep import _row_spans, user_gsub_features  # noqa: E402
 
 TONES = "\u0301\u0300\u0302\u0304\u030a\u030d\u0306\u030b"
+EVEN = "\u0302\u0304\u030a\u030d\u0306"  # the marks that are the same left and right
 LETTERS = "AEIOUMNYaeioumny"
 DOT, LOW = "\u0358", "\u0324"
 OFF, FAR, DEEP, INK = 0.07, 0.25, 0.20, 0.03   # em, em, em, share of the mark's ink on the letter
 WIDE = 0.05                                    # em: advance a mark glyph may keep
+UNEVEN, SLIGHT, ASIDE, SHIFT = 0.08, 0.06, 0.15, 0.12  # em: height, small height (advisory), sideways, sideways in upright faces / against the plain letter
+FLOAT = 0.11                                   # em: all marks of a letter higher above it than elsewhere (advisory)
 LOWISH = 0.10                                  # em: from here to DEEP a placed mark is listed under "low" (advisory)
 
 
@@ -336,14 +352,148 @@ def survey(sh, features=True):
     return out
 
 
-def judge(sv):
+def _spread(v, share=0.75):
+    v = sorted(map(abs, v))
+    return v[int(share * (len(v) - 1))] if v else 0.0
+
+
+def _even(o, d, lean, own, main):
+    """[(advisory?, cluster, input order, kind, mark, em sideways, em in height)]: marks at an uneven height or place (one setting)."""
+    place = lambda m: (midx(m["T"]) - midx(m["B"]) - lean * (midy(m["T"]) - m["B"][3]), m["T"][1] - m["B"][3], m["T"][1])
+    size = lambda m: (m["T"][2] - m["T"][0], m["T"][3] - m["T"][1])
+    full, out = {**d, **o}, []
+    for up in (False, True):
+        val = {n: v[0][1] for n, v in full.items()
+               if len(n) == 2 and n[1] in TONES and n[0].isupper() == up and "T" in v[0][1] and not unwritten(n) and v[0][1]["B"][1] <= 0.25}
+        form = {}
+        for l in {n[0] for n in val}:  # a set that redraws only some of the tones of a letter has no even row to compare with
+            f = collections.Counter(_form(n, m) for n, m in val.items() if n[0] == l).most_common(1)[0]
+            form[l] = f[0] if f[1] >= 5 else None
+        val = {n: m for n, m in val.items() if form[n[0]] == _form(n, m) and (m["how"] == "outline" or m["oT"] < INK and m["T"][1] > m["B"][3])}
+        pos, res, few = {n: place(m) for n, m in val.items()}, {}, []
+        for n in val:
+            tones = [n[0] + t for t in TONES if t != n[1] and n[0] + t in val]
+            peers = [l for l in form if l != n[0] and l + n[1] in val]
+            if len(tones) >= 3 and len(peers) < 3 and n[1] in EVEN:
+                few.append(n)
+            if len(tones) < 3 or len(peers) < 3:
+                continue
+            on = [median(pos[u][i] for u in tones) for i in range(3)]             # the other marks on this letter
+            habit = []
+            for i in range(3):                                                     # what this mark does on the other letters
+                h = [pos[l + n[1]][i] - median(pos[l + u[1]][i] for u in tones if l + u[1] in val) for l in peers if any(l + u[1] in val for u in tones)]
+                habit.append(median(h) if h else 0.0)
+            across = [pos[n][i] - median(pos[l + n[1]][i] for l in peers) for i in range(3)]
+            res[n] = (pos[n][0] - on[0] - habit[0], pos[n][1] - on[1] - habit[1], 0.0 if across[1] * across[2] <= 0 else min(across[1:], key=abs),
+                      pos[n][0] - on[0], median(val[u]["oT"] for u in tones), median(val[u]["T"][1] for u in tones),
+                      pos[n][1] - on[1])
+        if len(res) < 10:
+            continue
+        calm = 3 * max(_spread([r[1] for r in res.values()]), _spread([r[2] for r in res.values()]))
+        for n, r in res.items():
+            if own.get(n) or not (main or n in o):
+                continue
+            m = val[n]
+            e = min(r[1], r[2], key=abs) if r[1] * r[2] > 0 else 0.0
+            if e * r[6] < 0:  # high only because the mark sinks into A, U or M elsewhere, level with the other marks here (ring of E̊)
+                e = 0.0
+            x = min(r[0], r[3], key=abs) if r[0] * r[3] > 0 else 0.0
+            even = [pos[n[0] + t][0] for t in EVEN if t != n[1] and n[0] + t in pos]
+            if n[1] in EVEN and len(even) > 2:  # these stand on one middle line, whatever the mark does on the other letters
+                x = pos[n][0] - median(even)
+            if n[1] == "\u030a" and n[0] in "AaUuMY" and e < 0 and (up or not main or m["B"][3] > 0.6):
+                e = 0.0
+            kind = None
+            sinks = n[1] == "\u030a" and n[0] in "AaUuMY"
+            if m["oT"] > 0.25 and not sinks and r[4] < INK and m["T"][1] < r[5] - UNEVEN:
+                kind = "ink", round(m["T"][1] - r[5], 3)
+            elif abs(e) >= max(UNEVEN, calm):
+                kind = "uneven", round(e, 3)
+            elif abs(x) >= (ASIDE if abs(lean) > 0.06 else SHIFT):
+                if n[0] in "MNmn":  # two arms: a tone may stand over either
+                    out.append((True, n, "NFC", "aside", "tone", round(x, 3), 0.0))
+                else:
+                    kind = "aside", 0.0
+            elif abs(e) >= max(SLIGHT, calm):
+                out.append((True, n, "NFC", "uneven", "tone", round(x, 3), round(e, 3)))
+            if kind and kind[0] == "uneven" and n[0] in "MNmn" and abs(x) >= ASIDE:
+                out.append((True, n, "NFC", "aside", "tone", round(x, 3), kind[1]))
+            elif kind:
+                out.append((False, n, "NFC", kind[0], "tone", round(x, 3), kind[1]))
+        for n in few:  # a stylistic set with too few letters to know the habit of this mark: the marks of one middle line are enough
+            even = [pos[n[0] + t][0] for t in EVEN if t != n[1] and n[0] + t in pos]
+            if not own.get(n) and (main or n in o) and len(even) > 2 and abs(pos[n][0] - median(even)) >= ASIDE:
+                out.append((n[0] in "MNmn", n, "NFC", "aside", "tone", round(pos[n][0] - median(even), 3), 0.0))
+        row = collections.defaultdict(list)  # o͘, o̤, ṳ: how far the tones as a whole have moved against those of the plain letter
+        for n, v in o.items():
+            t = _tone(n)
+            if len(n) == 3 and t and n[0] + t in val and "T" in v[0][1] and not unwritten(n):
+                row[n[0] + n.replace(t, "")[1:]].append(place(v[0][1])[0] - place(val[n[0] + t])[0])
+        for n, v in o.items():
+            if len(n) < 3 or n[0].isupper() != up or unwritten(n) or n[0] + _tone(n) not in val:
+                continue
+            w = val[n[0] + _tone(n)]
+            for order, m in v:
+                if "T" not in m or m["how"] != "outline" or _form(n, m) != _form(n, w):
+                    continue
+                if max(abs(a - b) for a, b in zip(size(m), size(w))) > 0.03:  # another drawing of the mark, or parts not told apart
+                    continue
+                x, y = (place(m)[i] - place(w)[i] for i in (0, 1))
+                if own.get(n[0] + _tone(n)) and calm > UNEVEN / 2:
+                    continue
+                if n[-1] == DOT and x < 0:
+                    x = 0.0
+                if n[-1] == DOT and y > 0 and "D" in m and m["T"][2] > m["D"][0] - 0.02 and m["T"][1] - y < m["D"][3] + 0.02:
+                    y = 0.0  # raised above the dot, which it would touch at its old height
+                q = row[n[0] + n.replace(_tone(n), "")[1:]]
+                if abs(x - median(q)) < 0.03 and len(q) > 4:  # all tones alike
+                    x = 0.0
+                if n[0] in "Uu" and "\u030a" in n and y > 0 and m["B"][3] > 0.6:
+                    y = 0.0
+                if abs(y) >= max(UNEVEN, calm) or abs(x) >= SHIFT:
+                    out.append((False, n, order, "shifted", "tone", round(x, 3), round(y, 3)))
+                elif abs(y) >= max(SLIGHT, calm):
+                    out.append((True, n, order, "shifted", "tone", round(x, 3), round(y, 3)))
+    return out
+
+
+def _floating(o, d, own, main):
+    """[(cluster, input order, em too high)]: marks that stand far above the very top of the letter, all of them alike, so that _even()
+    has nothing to compare: more than on every other letter with this mark but one.  Advisory: a face may be drawn so."""
+    out = []
+    for up in (False, True):
+        gap = {n: v[0][1]["T"][1] - v[0][1]["B"][3] for n, v in {**d, **o}.items()
+               if len(n) == 2 and n[1] in TONES and n[0].isupper() == up and "T" in v[0][1] and not unwritten(n) and v[0][1]["B"][1] <= 0.25}
+        for n, y in gap.items():
+            other = sorted(v for u, v in gap.items() if u[1] == n[1] and u != n)
+            if (main or n in o) and not own.get(n) and len(other) > 3 and y - median(other) >= FLOAT and y - other[-2] >= 0.05:
+                out.append((n, o[n][0][0] if n in o else "NFC", round(y - median(other), 3)))
+    return out
+
+
+def designers(sv, original):
+    """{cluster: True}: tones on precomposed letters that stand where the designer's file has them."""
+    sh = Shaper(Path(original).read_bytes())
+    cmap, out = sh.tt.getBestCmap() or {}, {}
+    if "fvar" in sh.tt:  # another instance than the font under test only means fewer exemptions
+        sh.font.set_variations({a.axisTag: a.defaultValue for a in sh.tt["fvar"].axes})
+    ref = survey(sh, False)[""]
+    off = lambda m: (midx(m["T"]) - midx(m["B"]), m["T"][1] - m["B"][3])
+    for n, v in sv[""].items():
+        c = ud.normalize("NFC", n)
+        if len(n) == 2 and len(c) == 1 and ord(c) in cmap and "T" in v[0][1]:
+            out[n] = any("T" in q and max(abs(a - b) for a, b in zip(off(q), off(v[0][1]))) < 0.012 for _, q in ref.get(n, []))
+    return out
+
+
+def judge(sv, own=None):
     d = sv[""]
     lean = [(midx(m["T"]) - midx(m["B"])) / (midy(m["T"]) - midy(m["B"]))
             for n, v in d.items() if len(n) == 2 and n[1] in "\u0302\u0304\u030d"
             for _, m in v if "T" in m and not m["freeT"] and midy(m["T"]) - midy(m["B"]) > 0.2]
     lean = median(lean) if lean else 0.0
     side = lambda m, k: midx(m[k]) - midx(m["B"]) - lean * (midy(m[k]) - midy(m["B"]))
-    faults, notes, low, free_ok, unmeasured = [], [], [], [], []
+    faults, notes, low, free_ok, unmeasured, slight = [], [], [], [], [], []
     for feat, o in sv.items():
         full, model = {**d, **o}, {}
         for up in (False, True):
@@ -366,7 +516,17 @@ def judge(sv):
                     (low if why[0] == "low" else notes if unwritten(n) else faults).append([feat or "default", ud.normalize("NFC", n), order] + why)
                 if (_tone(n) and "T" not in m) or (DOT in n and "D" not in m) or (LOW in n and "L" not in m):
                     unmeasured.append([feat, n, "mark not separable from the letter"])
-    return {"faults": faults, "unwritten": notes, "low": low, "unplaced_but_right": free_ok, "unmeasured": unmeasured, "lean": round(lean, 3)}
+        known = {(f[0], f[1]) for f in faults}
+        for small, n, order, *why in _even(o, d, lean, (own or {}) if not feat else {}, not feat):
+            c = ud.normalize("NFC", n)
+            if (feat or "default", c) not in known:
+                (slight if small else faults).append([feat or "default", c, order] + why)
+        known |= {(f[0], f[1]) for f in faults + slight}
+        for n, order, y in _floating(o, d, (own or {}) if not feat else {}, not feat):
+            c = ud.normalize("NFC", n)
+            if (feat or "default", c) not in known:
+                slight.append([feat or "default", c, order, "floating", "tone", 0.0, y])
+    return {"faults": faults, "unwritten": notes, "low": low, "slight": slight, "unplaced_but_right": free_ok, "unmeasured": unmeasured, "lean": round(lean, 3)}
 
 
 def _judge_one(n, m, model, side, lean):
@@ -447,10 +607,11 @@ def names(items, limit=12):
     return " ".join(seen[:limit]) + (f" … ({len(seen)} in all)" if len(seen) > limit else "")
 
 
-def check(path, features=True):
+def check(path, features=True, original=None):
     """{"faults": [[feature, cluster, input order, kind, mark, em sideways, em in height]], "unwritten": [...], ...}"""
     sh = Shaper(Path(path).read_bytes())
-    r = judge(survey(sh, features))
+    sv = survey(sh, features)
+    r = judge(sv, designers(sv, original) if original else None)
     for item in joined(sh, features):
         n = ud.normalize("NFD", item[1])
         r["unwritten" if n.startswith("ff") or n[-1] in "\u0306\u030b" else "faults"].append(item)
@@ -458,12 +619,13 @@ def check(path, features=True):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Tone marks that stand beside or in their letter")
+    ap = argparse.ArgumentParser(description="Tone marks that stand beside or in their letter, or higher, lower or further aside than the font's own accents")
     ap.add_argument("font", nargs="+")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--original", help="the designer's file of the same style (static): marks that stand where it has them are right")
     a = ap.parse_args()
     for p in a.font:
-        r = check(p)
+        r = check(p, original=a.original)
         if a.json:
             print(json.dumps({"font": p, **r}, ensure_ascii=False))
             continue

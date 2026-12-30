@@ -490,7 +490,7 @@ def render_en(offline: bool = False) -> str:
     </div>
 
     <h3 id="stage-2">Stage 2: 10 HarfBuzz Plates, `PojTofuTrap` &amp; 2-Part Report</h3>
-    <p>Each audit generates a self-contained two-part HTML report unlocked only when the `evidence.json` SHA-256 hash, all 10 PNG plate hashes, and all 11 deterministic hard gates align. One of them measures every tone mark on every letter against the place of the font's own accents, so a mark that stands beside its letter or runs into it stops the report (`mark_place.py`). Two more rows of the gate table are advisory and never block the report: how far the raised `ⁿ` / `ᴺ` stands from its letter (`sup_near.py`), and how far the dot of `o͘` / `O͘` stands from its letter (`dot_near.py`).</p>
+    <p>Each audit generates a self-contained two-part HTML report unlocked only when the `evidence.json` SHA-256 hash, all 10 PNG plate hashes, and all 11 deterministic hard gates align. One of them measures every tone mark on every letter against the place of the font's own accents, so a mark that stands beside its letter, runs into it, or sits higher, lower or further aside than the other accents stops the report (`mark_place.py`). Two more rows of the gate table are advisory and never block the report: how far the raised `ⁿ` / `ᴺ` stands from its letter (`sup_near.py`), and how far the dot of `o͘` / `O͘` stands from its letter (`dot_near.py`).</p>
     <div class="table-wrapper" tabindex="0" role="region" aria-label="Ten HarfBuzz specimen plates in Part 1 of the audit report">
       <table>
         <thead>
@@ -748,7 +748,7 @@ def render_zh() -> str:
         </tbody>
       </table>
     </div>
-    <p>第一部報告下方隨附由 <code>PojTofuTrap</code> 保護之即時測試區（將拉丁與組合音調區全部對映至交叉豆腐字，置於待測字型正後方作為補字陷阱）與 `letter-spacing` 切換鈕；第二部則包含 11 項確定性自動化檢查表（其中 `mark_place.py` 量測每個聲調符號是否對準字母）、11 類 AI 視覺檢驗卡片、可直接複製之修復提示詞，以及跨輪數 96pt 前後放大對比圖。</p>
+    <p>第一部報告下方隨附由 <code>PojTofuTrap</code> 保護之即時測試區（將拉丁與組合音調區全部對映至交叉豆腐字，置於待測字型正後方作為補字陷阱）與 `letter-spacing` 切換鈕；第二部則包含 11 項確定性自動化檢查表（其中 `mark_place.py` 量測每個聲調符號是否對準字母，高度與左右位置是否與其他符號一致）、11 類 AI 視覺檢驗卡片、可直接複製之修復提示詞，以及跨輪數 96pt 前後放大對比圖。</p>
 
     <h3 id="stage-3">第三階段：閉環實戰範例（`Alkatra` 第 0 輪 → 全數通過）</h3>
     <ol>
