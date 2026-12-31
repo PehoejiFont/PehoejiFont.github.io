@@ -711,7 +711,7 @@ def apply(built_path, out_path, orig_path, variations=None):
         if rname != "full stop" and any(
                 (alt["solid"] < sc.SOLID_HOLLOW) == (d["solid"] < sc.SOLID_HOLLOW)
                 and not (min(alt["solid"], d["solid"]) >= 0.9 and abs((alt.get("boxfill") or 0) - (d.get("boxfill") or 0)) > sc.BOXFILL_GAP)
-                for _n, alt in sc.dot_alternatives(data["own"], case)):
+                for _n, alt in sc.dot_alternatives(data["own"], case, data["glyphs"])):
             continue   # it follows one dot of the font's own diaeresis: as good a model as the dot of i
         o = "o" if case == "lower" else "O"
         mark, _comp = _mark_glyph_of(bface, font, o, 0x358)

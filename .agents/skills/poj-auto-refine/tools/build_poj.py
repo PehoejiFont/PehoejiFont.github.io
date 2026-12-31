@@ -1190,8 +1190,22 @@ def run_style_fit(dst_path: Path, src_path: Path, instantiated=None) -> dict:
         return {"style_fit": f"error: {exc!r}"}
 
 
+def run_finish(dst_path: Path, src_path: Path, instantiated=None, tone6=True) -> dict:
+    """Last pass, in place (finish.py): tone 6, the hyphen after the raised n, the mark lookups behind all others."""
+    try:
+        tools = str(Path(__file__).resolve().parent)
+        if tools not in sys.path:
+            sys.path.insert(0, tools)
+        import finish
+        data, log = finish.run(dst_path.read_bytes(), None if instantiated else src_path, src_path.stem.split("-")[0], tone6=tone6)
+        dst_path.write_bytes(data)
+        return log
+    except Exception as exc:  # the build is still valid without it; prepare.py will name what is left
+        return {"finish": f"error: {exc!r}"}
+
+
 def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, keep_double_hyphen=False, report_path=None,
-              neighbor_kerns=True, style_fit=True, keep_native_overlaps=False):
+              neighbor_kerns=True, style_fit=True, keep_native_overlaps=False, finish=True, tone6=True):
     font = TTFont(str(src_path))
     instantiated = None
     if "fvar" in font:
@@ -2685,7 +2699,8 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
                 sbox = backend.get_bbox(sup_gn)
                 if sbox[1] > hb_box[3] + max(1, u(0.03)):
                     sup_rsb = backend.hmtx[sup_gn][0] - sbox[2]
-                    tuck = min(max(1, u(0.11)), int(round((sup_rsb + max(0, hb_box[0])) * 0.6)))
+                    room = sup_rsb + hb_box[0]
+                    tuck = min(max(1, u(0.11)), int(round((sup_rsb + max(0, hb_box[0])) * 0.6)), room - max(1, u(0.02)))  # never under the raised letter
                     if tuck >= max(1, u(0.025)):
                         pair_map.setdefault(sup_gn, {})[g_hyphen] = -tuck
 
@@ -2747,6 +2762,8 @@ def build_poj(src_path: Path, dst_path: Path, mode="auto", instance_spec=None, k
     # 14. Tone mark vs. neighbouring letter clearance: kern apart the pairs the audit gate would flag (jī, Tī, fì, îⁿ)
     summary["neighbor_clearance"] = (fix_neighbor_clearance(dst_path, keep_native=keep_native_overlaps)
                                      if neighbor_kerns else {"status": "off"})
+    # 15. Running text and Apple's engine: tone 6, hyphen after the raised n, mark lookups last. Nothing may run after it that adds a lookup.
+    summary["finish"] = run_finish(dst_path, src_path, instantiated, tone6) if finish else {"finish": "off"}
     if report_path:
         Path(report_path).parent.mkdir(parents=True, exist_ok=True)
         Path(report_path).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -2874,6 +2891,7 @@ def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: i
     if tools_dir not in sys.path:
         sys.path.insert(0, tools_dir)
     try:
+        import mark_order
         import context_sweep as cs
     except Exception as exc:  # uharfbuzz missing: the build itself must still succeed
         return {"status": "skipped", "reason": f"context_sweep unavailable ({exc})"}
@@ -2901,6 +2919,7 @@ def fix_neighbor_clearance(font_path: Path, out_path: Path = None, max_passes: i
             _append_pair_kerns(font, pair_map)
         if rules:
             _append_context_kerns(font, [(g1, list(after), dx) for (g1, after), dx in rules.items()])
+        mark_order.apply(font)  # Apple's engine attaches a mark at once: every kerning lookup has to come before
         buf = io.BytesIO()
         font.save(buf)
         font.close()
@@ -2990,6 +3009,9 @@ def main():
                         help="Skip the final pass that kerns tone marks clear of the letter beside them")
     parser.add_argument("--no-style-fit", action="store_true",
                         help="Skip the pass that redraws the added marks after the font's own accents of the same case")
+    parser.add_argument("--no-finish", action="store_true",
+                        help="Skip the last pass (finish.py: tone 6, hyphen after the raised n, order of the mark rules)")
+    parser.add_argument("--no-tone6", action="store_true", help="Do not add tone 6 (caron) letters")
     parser.add_argument("--keep-native-overlaps", action="store_true",
                         help="Do not kern a tone mark away from a neighbour that overlaps tall letters by design (swash capitals)")
     parser.add_argument("--neighbor-kerns-only", action="store_true",
@@ -3013,6 +3035,8 @@ def main():
         neighbor_kerns=not args.no_neighbor_kerns,
         style_fit=not args.no_style_fit,
         keep_native_overlaps=args.keep_native_overlaps,
+        finish=not args.no_finish,
+        tone6=not args.no_tone6,
     )
     print(json.dumps(summary, ensure_ascii=False))
 

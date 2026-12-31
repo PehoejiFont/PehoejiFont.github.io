@@ -81,8 +81,8 @@ FAMILIES = [
     ("lxgw-wenkai-tc", "LXGW WenKai TC", "LXGWWenKaiTC-Regular.ttf", "LXGW WenKai TC POJ", "Handwriting", "LXGW", "repaired", "Kai-style Traditional Chinese font repaired with GPOS mark, dotless i̍/i̋, and anchored O͘"),
     ("lxgw-wenkai-mono-tc", "LXGW WenKai Mono TC", "LXGWWenKaiMonoTC-Regular.ttf", "LXGW WenKai Mono TC POJ", "Monospace", "LXGW", "repaired", "Monospace Kai Traditional Chinese font repaired with GPOS mark, dotless i̍/i̋, and anchored O͘"),
     # upstream POJ ready (WDXL was moved to repaired: fork PehoejiFont/WDXL-Lubrifont, entry in data/hanlo_pushed.json)
-    ("huninn", "Huninn", "Huninn-Regular.ttf", "Huninn POJ", "Sans Serif", "justfont", "upstream-ready", "jf open 粉圓 — Taiwan rounded Han-Lo font with native upstream Technique B + A POJ"),
-    ("iansui", "Iansui", "Iansui-Regular.ttf", "Iansui POJ", "Handwriting", "But Ko (ButTaiwan)", "upstream-ready", "芫荽 — Taiwan MoE Kai Han-Lo font with native upstream Technique B + A POJ"),
+    ("huninn", "Huninn", "Huninn-Regular.ttf", "Huninn POJ", "Sans Serif", "justfont", "repaired", "jf open 粉圓 — Taiwan rounded Han-Lo font; upstream POJ extended for Hakka ẙ, coastal marks, all input orders and Apple programs"),
+    ("iansui", "Iansui", "Iansui-Regular.ttf", "Iansui POJ", "Handwriting", "But Ko (ButTaiwan)", "repaired", "芫荽 — Taiwan MoE Kai Han-Lo font; upstream POJ extended for coastal o̤/ṳ, Hakka ů/ẙ, all input orders and Apple programs"),
     ("wdxl-lubrifont-tc", "WDXL Lubrifont TC", "WDXLLubrifontTC-Regular.ttf", "WDXL Lubrifont TC POJ", "Display", "NightFurySL2001", "repaired", "滑油字 — Display Traditional Chinese Han-Lo font repaired for coastal o̤/ṳ, stacked Ŏ̤/O̤̍, and Hakka ů/ẙ"),
 ]
 

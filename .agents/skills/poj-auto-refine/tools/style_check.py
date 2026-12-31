@@ -21,6 +21,10 @@ Result keys (each item is [code, case, detail]):
   style_mismatches   clear-cut breaks of the font's design: a hard gate (prepare.py maps them to I-06, the dot to
                      I-03, the superscript nasals to I-04)
   style_advisory     smaller differences to judge by eye on plate 01 (rows "Style pairs", "STYLE ...")
+  style_notes        advice of the kinds that were nearly always fine by eye on 1,184 faces (136 of 195 faces with advice): raised letters
+                     heavier or lighter than the font's ª º ¹, equally light ⁿ and ᴺ, another size of dots, a macron with other
+                     corners, a bar a little short or thick, whatever rests on a mark that was cut out of its letter.
+                     Only in style.json, not in the report
   style_compared     the added marks that were compared, e.g. "bar (upper)"
   style_not_compared [mark, case, reason]: added marks that could not be isolated or have no relative in the original;
                      no item about them means "not checked", so judge them by eye. The ring U+030A is never compared.
@@ -37,7 +41,7 @@ Measured per mark (font units, HarfBuzz-shaped, default features):
   holes     counters inside the mark (rings against dots)
 
 A mark is isolated as the contours the cluster has and the bare letter has not; where the font fuses mark and letter
-it is cut off above the letter (`how: clipped`), and what rests on such a cut is advisory only. Each mark is measured
+it is cut off above the letter (`how: clipped`), and what rests on such a cut is a note only. Each mark is measured
 on up to three letters and the typical one is kept.
 
 Usage:
@@ -62,13 +66,14 @@ import uharfbuzz as hb
 # ---------------------------------------------------------------------------------------------------------------
 # thresholds (calibrated on 1,108 Google Fonts faces; see references/poj-knowledge-and-issues.md, I-06)
 WEIGHT_LOW, WEIGHT_LOW_ADV = 0.70, 0.80   # added bar / macron thickness against the lighter third of the own acute / grave
-WEIGHT_HIGH, WEIGHT_HIGH_ADV = 1.60, 1.30  # ... against the thickest part of the font's own acute / grave
+WEIGHT_HIGH, WEIGHT_HIGH_ADV, WEIGHT_HIGH_SURE = 1.60, 1.30, 1.42  # ... against the thickest part of the font's own acute / grave
 CURVE_LOW, CURVE_HIGH = 0.60, 1.80         # stroke of an added breve / caron against its nearest relative (hard)
 CURVE_LOW_ADV, CURVE_HIGH_ADV = 0.70, 1.50
 SUP_AGREE_LOW, SUP_AGREE_HIGH = 0.72, 0.95   # middle of the strokes / stems must agree before sup-weight is hard
 SUP_LOW, SUP_HIGH = 0.55, 1.25             # stroke of the superscript nasal against the letter it is drawn from (hard)
 SUP_LOW_ADV, SUP_HIGH_ADV = 0.62, 1.12
 SUP_OWN_LOW, SUP_OWN_HIGH = 0.80, 1.25     # stem share of the raised letter / stem share of the font's own raised forms (advisory; at 1.12 the rule named 100 faces, nearly all fine by eye)
+SUP_PAIR = 0.80                            # one raised letter keeps less than this share of what the other keeps of its stem (advisory)
 SUP_OWN_FULL = 0.88                        # ... "heavier" only for a raised letter that keeps nearly the whole stem
 DOT_SIZE_LOW, DOT_SIZE_HIGH = 0.62, 1.45   # diameter of the U+0358 dot / the font's own dot (advisory)
 DOT_SIZE_HARD_LOW, DOT_SIZE_HARD_HIGH = 0.45, 2.00   # hard, when both dots are cleanly isolated accent dots
@@ -747,15 +752,22 @@ def dot_reference(own_all, glyphs, case):
     return next(((n, r) for n, r in cands if r and r.get("solid") is not None), (None, None))
 
 
-def dot_alternatives(own_all, case):
+def dot_alternatives(own_all, case, glyphs):
     """Other dots of the original that the U+0358 dot may follow just as well, when the font sets no dot accent on
     a letter: one dot of its diaeresis (of that case, then lowercase). Tangerine and Zhi Mang Xing draw the dot of
     i as a slash and the dots of ä round; Hachi Maru Pop draws the dot of i as a ring and the dots of ä solid.
-    Which of the two suits o͘ is for the eye; the checker accepts either. -> [(name, measurements)]"""
+    Which of the two suits o͘ is for the eye; the checker accepts either.
+    A font whose dot accent is the odd one out is the same case: Pavanam draws the dot of i, the diaeresis and the
+    full stop square and only the dot accent round, so o͘ may follow the dot of i. -> [(name, measurements)]"""
+    ok = lambda r: r and r.get("solid") is not None and r.get("contours", 9) <= 6
+    dia = [("diaeresis dot", own_all[c].get("dieresis_dot")) for c in dict.fromkeys((case, "lower"))]
+    dia = [(n, r) for n, r in dia if ok(r)]
     if own_all[case].get("dotaccent") or own_all["lower"].get("dotaccent"):
-        return []
-    out = [("diaeresis dot", own_all[c].get("dieresis_dot")) for c in dict.fromkeys((case, "lower"))]
-    return [(n, r) for n, r in out if r and r.get("solid") is not None and r.get("contours", 9) <= 6]
+        tit = glyphs.get("tittle")
+        same = lambda r: (r["solid"] < SOLID_HOLLOW) == (tit["solid"] < SOLID_HOLLOW) \
+            and abs(r["boxfill"] - tit["boxfill"]) <= BOXFILL_GAP
+        return [("tittle of i", tit)] if ok(tit) and any(same(r) for _, r in dia) else []
+    return dia
 
 
 def exact(m):
@@ -769,13 +781,14 @@ def _pixel(m):
 
 
 def judge(data):
-    """Apply the style rules. -> (mismatches, advisory): lists of [code, case, detail].
+    """Apply the style rules. -> (mismatches, advisory, notes): lists of [code, case, detail].
 
     Every added mark is compared with its nearest relative among the font's own marks of the same case:
     bar and macron with acute / grave, breve with tilde (then circumflex), caron with circumflex,
     the U+0358 dot with the dot accent (then the tittle, then the full stop), U+0324 with the diaeresis,
-    the superscript nasals with the letter they are drawn from and with the font's own superscripts."""
-    hard, soft = [], []
+    the superscript nasals with the letter they are drawn from and with the font's own superscripts.
+    A third list, notes, holds the kinds of advice that were right in fewer than one of five faces on 1,184 faces."""
+    hard, soft, notes = [], [], []
     own_all, built_all, g = data["own"], data["built"], data["glyphs"]
     upm = data["upm"]
     pixel_face = any(_pixel(g.get(k)) for k in ("n", "a", "N", "l"))   # a plain rectangle alone is no pixel face
@@ -809,7 +822,7 @@ def judge(data):
                 continue
             # a reference that could only be cut out of its letter may hold pieces of the letter: advisory only
             sure = all(exact(own[k]) for k in rel) and exact(m)
-            hard_ = hard if sure else soft
+            hard_ = hard if sure else notes
             r_lines, r_fill = _ref(own, rel, "lines"), _ref(own, rel, "fill")
             r_env = _ref(own, rel, "envelope")
             r_sharp = _ref(own, [k for k in rel if k in straight], "sharp")
@@ -825,7 +838,7 @@ def judge(data):
                     hard_.append(["lines", case, f"{tag} is drawn in {m['lines']} lines; the font's own {names} in "
                                                 f"this case is one plain stroke"])
             elif busy and r_fill is not None and abs(m["fill"] - r_fill) > 0.25:
-                soft.append(["lines", case, f"{tag} ink share {m['fill']:.2f} against {r_fill:.2f} on the font's own "
+                notes.append(["lines", case, f"{tag} ink share {m['fill']:.2f} against {r_fill:.2f} on the font's own "
                                             f"{names}: compare the texture by eye"])
             # weight: not lighter than the middle of the font's own stroke, not heavier than its thickest part
             thk = [t for t in (thickness(own[k]) for k in rel if k in own) if t]
@@ -848,14 +861,14 @@ def judge(data):
                 built_up = [x for x in [level] + [own[k] for k in rel] if x and ((x.get("fill") or 1) <= 0.86 or x.get("holes"))]
                 t_lv = thickness(level) if level else None
                 if built_up and t_lv and (t_lv / r_min < WEIGHT_LOW or t_lv / r_max > WEIGHT_HIGH):
-                    hard_ = soft
+                    hard_ = notes
                 lo_, hi_ = m_thk / r_min, m_thk / r_max
                 if lo_ < WEIGHT_LOW_ADV:
-                    (hard_ if lo_ < WEIGHT_LOW else soft).append(
+                    (hard_ if lo_ < WEIGHT_LOW else notes).append(
                         ["weight", case, f"{tag} is {m_thk:.0f} units thick; the lighter part of the font's own "
                                          f"{names} in this case is {r_min:.0f} ({lo_:.2f}x)"])
                 elif hi_ > WEIGHT_HIGH_ADV:
-                    (hard_ if hi_ > WEIGHT_HIGH else soft).append(
+                    (hard_ if hi_ > WEIGHT_HIGH else soft if sure and hi_ > WEIGHT_HIGH_SURE else notes).append(
                         ["weight", case, f"{tag} is {m_thk:.0f} units thick; the thickest part of the font's "
                                          f"own {names} in this case is {r_max:.0f} ({hi_:.2f}x)"])
             elif not busy and name not in ("bar", "macron"):
@@ -863,7 +876,7 @@ def judge(data):
                 if rs and m.get("stroke"):
                     r = m["stroke"] / rs
                     if r < CURVE_LOW_ADV or r > CURVE_HIGH_ADV:
-                        (hard_ if (r < CURVE_LOW or r > CURVE_HIGH) else soft).append(
+                        (hard_ if (r < CURVE_LOW or r > CURVE_HIGH) else notes).append(
                             ["weight", case, f"{tag} strokes are {m['stroke']:.0f} units; the font's own {names} in "
                                              f"this case is {rs:.0f} ({r:.2f}x)"])
             # texture: a clean outline on a font whose own marks have a rough, hand-made or eroded edge
@@ -880,7 +893,8 @@ def judge(data):
             if name in ("bar", "macron") and r_sharp is not None and m.get("sharp") is not None \
                     and abs(m["sharp"] - r_sharp) > SHARP_GAP \
                     and not (hy_sharp is not None and abs(m["sharp"] - hy_sharp) <= SHARP_GAP / 2):
-                soft.append(["terminals", case, f"{tag} corners {m['sharp']:.2f} against {r_sharp:.2f} on the font's "
+                # a round end on a bar whose own marks are cut square is seen; the reverse, and a macron, hardly ever
+                (soft if name == "bar" and m["sharp"] < 0.1 and r_sharp >= 0.75 else notes).append(["terminals", case, f"{tag} corners {m['sharp']:.2f} against {r_sharp:.2f} on the font's "
                                                 f"own {names} (0 = all round, 1 = all angular)"])
         # dot above right against the font's own dot
         d = built.get("dot0358")
@@ -922,13 +936,13 @@ def judge(data):
         if d and d.get("added") and ref and d.get("solid") is not None and d["contours"] <= 6 and ref["contours"] <= 6:
             faults = dot_faults(rname, ref)
             if faults and rname != "full stop":
-                # no dot accent on any letter: the dot may follow one dot of the diaeresis instead of the dot of i
-                for aname, aref in dot_alternatives(own_all, case):
+                # the dot may follow another dot of the font just as well: see dot_alternatives
+                for aname, aref in dot_alternatives(own_all, case, g):
                     if not dot_faults(aname, aref):
                         faults = []
                         break
             for is_hard, item in faults:
-                (hard if is_hard else soft).append(item)
+                (hard if is_hard else notes).append(item)
         # double acute: two of the font's own acutes of this case, side by side
         da, ac = built.get("dblacute"), own.get("acute")
         if da and da.get("added") and ac and not pix and da["contours"] <= 8 and ac["contours"] <= 6 \
@@ -949,12 +963,12 @@ def judge(data):
                 and b["contours"] <= 6 and ref["contours"] <= 6:
             if b.get("holes") is not None and ref.get("holes") is not None and bool(b["holes"]) != bool(ref["holes"]):
                 hollow = bool(b["holes"])   # two dots side by side: counters tell rings from dots
-                (hard if (exact(b) and exact(ref)) else soft).append(["below", case, f"U+0324 dots below ({case}) are {'hollow' if hollow else 'solid'}; the "
+                (hard if (exact(b) and exact(ref)) else notes).append(["below", case, f"U+0324 dots below ({case}) are {'hollow' if hollow else 'solid'}; the "
                                             f"font's own diaeresis of this case is {'solid' if hollow else 'hollow'}"])
             elif b["contours"] != ref["contours"] or abs(b["area"] - ref["area"]) > 0.25 * ref["area"] \
                     or abs(b["w"] - ref["w"]) > 0.25 * ref["w"]:
                 # ink area, not the ink share along the scan: for two dots that share flips with the scan direction
-                soft.append(["below", case, f"U+0324 dots below ({case}) are not the font's own diaeresis of this case "
+                notes.append(["below", case, f"U+0324 dots below ({case}) are not the font's own diaeresis of this case "
                                             f"({b['contours']} contours, {b['w']:.0f} wide, ink {b['area']:.0f}; "
                                             f"own: {ref['contours']}, {ref['w']:.0f}, {ref['area']:.0f})"])
     # size: the bar stands in the height band of the font's own acute / grave of its case, and reads as a bar
@@ -967,11 +981,11 @@ def judge(data):
             ref = hs[0] if hs[-1] > 1.5 * hs[0] else sum(hs) / len(hs)   # one bad isolation must not set the band
             r = m["h"] / ref
             if r < BAND_LOW_ADV or r > BAND_HIGH_ADV:
-                (hard if (r < BAND_LOW or r > BAND_HIGH) else soft).append(
+                (hard if (r < BAND_LOW or r > BAND_HIGH) else notes).append(
                     ["size", case, f"bar ({case}) is {m['h']:.0f} units tall; the font's own acute / grave in this "
                                    f"case is {ref:.0f} ({r:.2f}x)"])
         if m["how"] == "contours" and m["h"] < BAR_ASPECT_ADV * m["w"] and not _pixel(m):
-            (hard if m["h"] < BAR_ASPECT * m["w"] else soft).append(
+            (hard if m["h"] < BAR_ASPECT * m["w"] else notes).append(
                 ["size", case, f"bar ({case}) is {m['w']:.0f} wide and only {m['h']:.0f} tall: it reads as "
                                f"a dot, not as a vertical line"])
     # size class: a font that draws its capital accents larger (or smaller) than its lowercase ones must do the same
@@ -1037,7 +1051,10 @@ def judge(data):
                                                  f"{letter} ({l_['stroke']:.0f}); middle of the strokes {r50:.2f}x, "
                                                  f"stems {rr:.2f}x"])
             elif r < SUP_LOW or r > SUP_HIGH or not (SUP_AGREE_LOW <= r50 <= SUP_AGREE_HIGH):
-                soft.append(["sup-weight", case, f"{tag} strokes differ from {letter}: lighter third {r:.2f}x, "
+                # both raised letters equally light is a style; one of them lighter than the other is seen in SIAᴺ beside siaⁿ
+                os_, ol_ = (g.get("sup_n"), g.get("n")) if sup == "sup_N" else (g.get("sup_N"), g.get("N"))
+                other = os_["hstem"] / ol_["hstem"] if os_ and ol_ and os_.get("hstem") and ol_.get("hstem") else None
+                (soft if other and rr < SUP_PAIR * other else notes).append(["sup-weight", case, f"{tag} strokes differ from {letter}: lighter third {r:.2f}x, "
                                                  f"middle {r50:.2f}x, stems {rr:.2f}x; compare thin and thick "
                                                  f"strokes by eye"])
         # the font's own raised forms say how much of the stem a raised letter keeps: its own ⁿ for an added ᴺ,
@@ -1050,17 +1067,17 @@ def judge(data):
                 ref_ratio, ref_name = sn["hstem"] / ln["hstem"], "ⁿ"
         if ref_ratio and 0.4 <= ref_ratio <= 1.1:
             if rr < SUP_OWN_LOW * ref_ratio and (sup == "sup_n" or ref_name == "ⁿ"):
-                soft.append(["sup-weight", case, f"{tag} stems are {rr:.2f}x those of {letter}; the font's own {ref_name} "
+                (soft if ref_name == "ⁿ" else notes).append(["sup-weight", case, f"{tag} stems are {rr:.2f}x those of {letter}; the font's own {ref_name} "
                                                  f"keep {ref_ratio:.2f}x"])
             elif rr >= SUP_OWN_FULL and rr > SUP_OWN_HIGH * ref_ratio:
-                soft.append(["sup-weight", case, f"{tag} stems are {rr:.2f}x those of {letter}, heavier than the font's "
+                notes.append(["sup-weight", case, f"{tag} stems are {rr:.2f}x those of {letter}, heavier than the font's "
                                                  f"own {ref_name}, which keep {ref_ratio:.2f}x"])
         if l_.get("infl") is not None and s_.get("infl") is not None and l_["infl"] >= 16 and s_["infl"] <= l_["infl"] / 3.0:
             hard.append(["texture", case, f"{tag} has a clean outline ({s_['infl']:.0f} bends); {letter} has a rough "
                                           f"one ({l_['infl']:.0f} bends)"])
         if s_["contours"] != l_["contours"]:
-            soft.append(["sup-shape", case, f"{tag} has {s_['contours']} contours; {letter} has {l_['contours']}"])
-    return hard, soft
+            notes.append(["sup-shape", case, f"{tag} has {s_['contours']} contours; {letter} has {l_['contours']}"])
+    return hard, soft, notes
 
 
 STYLE_ISSUE = {"dot": "I-03", "dot-size": "I-03", "sup-weight": "I-04", "sup-shape": "I-04"}   # the rest: I-06
@@ -1121,10 +1138,10 @@ def style_audit(font, original=None, variations=None):
         variations = auto_variations(font, original)
     orig = Face(original, variations) if original else None
     data = collect(built, orig)
-    hard, soft = judge(data) if orig is not None else ([], [])
+    hard, soft, notes = judge(data) if orig is not None else ([], [], [])
     compared, missed = coverage(built, orig, data)
     return {"font": Path(font).name, "original": Path(original).name if original else None,
-            "variations": variations, "style_mismatches": hard, "style_advisory": soft,
+            "variations": variations, "style_mismatches": hard, "style_advisory": soft, "style_notes": notes,
             "style_compared": compared, "style_not_compared": missed, "measured": data}
 
 
@@ -1146,7 +1163,7 @@ def main():
         print(txt)
     if not a.original:
         print("no --original given: nothing to compare with, measurements only", file=sys.stderr)
-    print(f"{len(res['style_mismatches'])} style mismatch(es), {len(res['style_advisory'])} advisory", file=sys.stderr)
+    print(f"{len(res['style_mismatches'])} style mismatch(es), {len(res['style_advisory'])} advisory, {len(res['style_notes'])} note(s) in the JSON", file=sys.stderr)
     if a.original:
         print(f"{len(res['style_compared'])} added mark(s) compared", file=sys.stderr)
     for name, case, why in res["style_not_compared"]:

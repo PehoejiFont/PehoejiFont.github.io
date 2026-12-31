@@ -10,8 +10,12 @@ Runs HarfBuzz context shaping across POJ + Pha̍k-fa-sṳ prefixes + OpenType GS
   - stale hmtx.lsb on non-POJ upstream glyphs: advisory lsb_mismatches_other_*
   - tone mark vs. neighbouring letter clearance on real syllable pairs (jī, Tī, chiū, īⁿ, o͘h): a mark whose ink
     touches the letter beside it is a hard neighbor_collisions item; a mark closer than NEIGHBOR_TIGHT is advisory
-  - neutral-tone double hyphen `--` & fi̍t/fi̊ ligature shield preservation (I-10)
-  - hmtx.lsb == glyf.xMin, vmtx completeness, monospace cell width, original feature retention (I-09, I-11)
+  - neutral-tone double hyphen `--` & fi̍t/fi̊ ligature shield preservation (I-10); another form of the hyphen is right as long as two
+    strokes with white between them are drawn
+  - hmtx.lsb == glyf.xMin, vmtx completeness, monospace cell width, original feature retention (I-09, I-11); when the original is another
+    version of the font, no feature is called lost: original_differs says so instead
+Clusters that no orthography writes (mark_place.unwritten) never fail the sweep: context_sweep_advisory lists them as "unwritten: ...".
+In joined school hands the joining strokes and writing lines (cnct..., guide..., entr...) are not taken for the letter under a mark.
 """
 import argparse
 import json
@@ -113,6 +117,8 @@ def neighbor_set(text: str) -> str:
         return "special-poj"
     return "poj"
 
+
+JOINING = ("cnct", "guide", "entr")  # glyphs of joined school hands that are drawn between a letter and its marks
 
 SKIP_FEATS = {
     "aalt", "frac", "numr", "dnom", "sups", "subs", "sinf", "ordn", "zero", "tnum", "pnum", "lnum", "onum",
@@ -340,6 +346,16 @@ def _sub_spans(a, b, pad, rows=1):
     return out
 
 
+def _without_guide_lines(contours, upm):
+    """Leave out printed guide lines ('Guides' school fonts): three or more flat bars that start at the glyph's origin.
+    They are paper, not ink: they run on under the next letter, so they would count as a touch everywhere."""
+    def rule(c):
+        xs, ys = [p[0] for p in c], [p[1] for p in c]
+        return max(xs) - min(xs) > 0.1 * upm and max(ys) - min(ys) < 0.03 * upm and min(xs) <= 0.01 * upm
+    lines = [bool(c) and rule(c) for c in contours]
+    return [c for c, line in zip(contours, lines) if not line] if sum(lines) >= 3 else contours
+
+
 class NeighborScan:
     """Tone mark vs. neighbouring letter clearance on one built font, default features (I-03, I-04, I-06, I-07).
 
@@ -390,7 +406,7 @@ class NeighborScan:
                 self.gs[self.order[gid]].draw(pen)
             except Exception:
                 pass
-            self._rows[gid] = _row_spans(pen.contours, self.rh)
+            self._rows[gid] = _row_spans(_without_guide_lines(pen.contours, self.upm), self.rh)
         return self._rows[gid]
 
     def placed(self, glyphs, min_y=None, min_x=None):
@@ -646,6 +662,8 @@ class NeighborScan:
 
 
 def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
+    from mark_place import unwritten  # here, because mark_place.py imports this module
+
     data = Path(path).read_bytes()
     ft = TTFont(str(path), lazy=True)
     cmap = ft.getBestCmap() or {}
@@ -775,6 +793,31 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
         and all(g[0] == h1_gid for g in dh_seq)
         and sum(1 for g in dh_word if g[0] == h1_gid) >= 2
     )
+    if h1_gid != 0 and not double_hyphen_ok:
+        # two hyphens drawn in another way (closer together, one glyph for both, a second form): right if two strokes with white between them remain
+        def strokes(glyphs):
+            """Sideways extent of every separate piece of ink."""
+            pieces = []
+            for g in glyphs:
+                pen = _FlattenPen(gs)
+                gs[order[g[0]]].draw(pen)
+                pieces += [(min(p[0] for p in c) + g[2], max(p[0] for p in c) + g[2]) for c in pen.contours]
+            merged = []
+            for a, b in sorted(pieces):
+                if merged and a <= merged[-1][1] + 0.01 * ft["head"].unitsPerEm:
+                    merged[-1][1] = max(merged[-1][1], b)
+                else:
+                    merged.append([a, b])
+            return merged
+
+        word = "o\u030dh--o\u0358h"
+        start = word.index("-")
+        one = strokes(h1)
+        double_hyphen_ok = all(
+            not any(g[0] == 0 for g in run) and len(strokes(run)) == 2 * len(one) > 0
+            and all(b - a > 0.5 * (one[0][1] - one[0][0]) for a, b in strokes(run)[::max(1, len(one))])
+            for run in (dh_seq, [g for g in shape(word) if start <= g[1] < start + 2])
+        )
 
     # 4. Monospace cell-width check (I-11)
     mono_mismatches = {}
@@ -786,7 +829,7 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
             "ṳ", "Ṳ", "ṳ̊", "Ṳ̊", "ṳ̍", "Ṳ̍", "å", "ů", "i̊", "e̊", "ẙ",
         ]:
             sh = shape(ch)
-            if any(g[0] == 0 for g in sh):
+            if unwritten(ch) or any(g[0] == 0 for g in sh):
                 continue
             w = sum(g[4] for g in sh)
             if w != mono_cell:
@@ -843,6 +886,7 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
             vmtx_missing = [f"vmtx_decompile_error: {exc}"]
 
     lost_features = []
+    original_differs = None
     if original and original.is_file():
         orig_ft = TTFont(str(original), lazy=True)
         orig_gsub = all_gsub_features(orig_ft)
@@ -853,6 +897,14 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
         for tag in ("GSUB", "GPOS"):  # still listed somewhere, but no longer reached by Latin text
             lost |= {f"{tag}:{t}" for t in (_latin_text_features(orig_ft, tag) - _latin_text_features(ft, tag))}
         lost_features = sorted(lost)
+        # Another version of the font (its number, or glyphs that this font never had: a build adds glyphs and removes none) has other features of its own
+        revision = [round(f["head"].fontRevision, 3) for f in (ft, orig_ft)]
+        names = set(orig_ft.getGlyphOrder())
+        gone = len(names - set(order))
+        renamed = gone > 0.5 * len(names)  # glyph names were not kept: nothing to learn from them
+        if revision[0] != revision[1] or (lost and gone and not renamed):
+            original_differs = {"font": f"{revision[0]:.3f}", "original": f"{revision[1]:.3f}", "glyphs_only_in_original": 0 if renamed else gone, "features_not_compared": len(lost)}
+            lost_features = []
         orig_ft.close()
 
     # 6. Context x feature sweep (I-05, I-07, I-10)
@@ -867,7 +919,12 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
                 gs[order[gid]].draw(pen)
             except Exception:
                 pass
-            ink_cache[gid] = _raster_cells(pen.contours, cell)
+            adv = hb_font.get_glyph_h_advance(gid)
+            box = lambda c: (min(p[1] for p in c), max(p[1] for p in c), max(p[0] for p in c) - min(p[0] for p in c))
+            rules = [c for c in pen.contours if adv > 0 and box(c)[1] - box(c)[0] < 0.03 * upm and box(c)[2] >= 0.9 * adv]
+            if not any(abs(box(c)[0]) < 0.03 * upm for c in rules):
+                rules = []  # writing lines of a ruled school hand always include the base line
+            ink_cache[gid] = _raster_cells([c for c in pen.contours if c not in rules], cell)
         return ink_cache[gid]
 
     def truly_inside(bgid, bx, by, mgid, mx, my, key=None):
@@ -897,6 +954,9 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
     advisory = {}
 
     def flag(feat, text, cluster, reason):
+        if unwritten(cluster):
+            advisory.setdefault((feat or "default", cluster, "unwritten: " + reason), text)
+            return
         flags.setdefault((feat or "default", cluster, reason), text)
 
     for feat in feats:
@@ -928,6 +988,8 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
                         base = None
                         for gid, cl, x, y, adv in g:
                             e = ext(gid)
+                            if order[gid].startswith(JOINING):
+                                continue  # neither the letter nor a mark
                             if not is_mark(gid, adv):
                                 base = (gid, x, y, e)
                                 continue
@@ -943,7 +1005,8 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
                             ov = min(my1, by1) - max(my0, by0)
                             hov = min(mx1, bx1) - max(mx0, bx0)
                             if (ov > 0.6 * mh and hov > 0.5 * max(mx1 - mx0, 1) and my1 > by0 + 1
-                                    and (feat or "default", t, "inside") not in flags):
+                                    and (feat or "default", t, "inside") not in flags
+                                    and (feat or "default", t, "unwritten: inside") not in advisory):
                                 if truly_inside(base[0], base[1], base[2], gid, x, y, (feat or "default", text)):
                                     flag(feat, text, t, "inside")
                                 else:
@@ -996,6 +1059,7 @@ def audit_font(path: Path, original: Path = None, deep_prefixes: bool = False):
         "vmtx_missing_count": len(vmtx_missing),
         "vmtx_missing_sample": vmtx_missing[:10],
         "lost_original_features": lost_features,
+        "original_differs": original_differs,
         "context_sweep_flags": sweep_flags,
         "context_sweep_advisory": sweep_advisory,
         "neighbor_pairs_checked": neighbor_pairs,

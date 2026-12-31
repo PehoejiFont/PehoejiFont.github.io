@@ -27,7 +27,7 @@
     "woff2_name": "LXGWMarkerGothic-Regular.woff2",
     "spec_name": "LXGWMarkerGothic-Regular.png",
     "ttf_size_mb": 3.0,
-    "woff2_size_kb": 57,
+    "woff2_size_kb": 58,
     "ttf_url": "https://github.com/PehoejiFont/LxgwMarkerGothic/raw/main/fonts/poj/LXGWMarkerGothic-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/LxgwMarkerGothic"
   },
@@ -58,8 +58,8 @@
     "ttf_name": "NotoSerifTC-Regular.ttf",
     "woff2_name": "NotoSerifTC-Regular.woff2",
     "spec_name": "NotoSerifTC-Regular.png",
-    "ttf_size_mb": 9.5,
-    "woff2_size_kb": 131,
+    "ttf_size_mb": 9.6,
+    "woff2_size_kb": 132,
     "ttf_url": "https://github.com/PehoejiFont/noto-cjk/raw/main/fonts/poj/NotoSerifTC-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/noto-cjk"
   },
@@ -75,7 +75,7 @@
     "woff2_name": "UoqMunThenKhung-Regular.woff2",
     "spec_name": "UoqMunThenKhung-Regular.png",
     "ttf_size_mb": 4.7,
-    "woff2_size_kb": 172,
+    "woff2_size_kb": 173,
     "ttf_url": "https://github.com/PehoejiFont/ThenKhung/raw/main/fonts/poj/UoqMunThenKhung-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/ThenKhung"
   },
@@ -91,7 +91,7 @@
     "woff2_name": "CactusClassicalSerif-Regular.woff2",
     "spec_name": "CactusClassicalSerif-Regular.png",
     "ttf_size_mb": 27.2,
-    "woff2_size_kb": 117,
+    "woff2_size_kb": 118,
     "ttf_url": "https://github.com/PehoejiFont/CactusSerif/raw/main/fonts/poj/CactusClassicalSerif-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/CactusSerif"
   },
@@ -138,7 +138,7 @@
     "ttf_name": "ChocolateClassicalSans-Regular.ttf",
     "woff2_name": "ChocolateClassicalSans-Regular.woff2",
     "spec_name": "ChocolateClassicalSans-Regular.png",
-    "ttf_size_mb": 11.6,
+    "ttf_size_mb": 11.7,
     "woff2_size_kb": 118,
     "ttf_url": "https://github.com/PehoejiFont/ChocolateSans/raw/main/fonts/poj/ChocolateClassicalSans-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/ChocolateSans"
@@ -155,7 +155,7 @@
     "woff2_name": "LXGWWenKaiTC-Regular.woff2",
     "spec_name": "LXGWWenKaiTC-Regular.png",
     "ttf_size_mb": 12.5,
-    "woff2_size_kb": 152,
+    "woff2_size_kb": 153,
     "ttf_url": "https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiTC-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/LxgwWenkaiTC"
   },
@@ -171,7 +171,7 @@
     "woff2_name": "LXGWWenKaiMonoTC-Regular.woff2",
     "spec_name": "LXGWWenKaiMonoTC-Regular.png",
     "ttf_size_mb": 12.5,
-    "woff2_size_kb": 156,
+    "woff2_size_kb": 157,
     "ttf_url": "https://github.com/PehoejiFont/LxgwWenkaiTC/raw/main/fonts/poj/LXGWWenKaiMonoTC-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/LxgwWenkaiTC"
   },
@@ -181,15 +181,15 @@
     "css_name": "Huninn POJ",
     "category": "Sans Serif",
     "designer": "justfont",
-    "mode": "upstream-ready",
-    "desc": "jf open 粉圓 — Taiwan rounded Han-Lo font with native upstream Technique B + A POJ",
+    "mode": "repaired",
+    "desc": "jf open 粉圓 — Taiwan rounded Han-Lo font; upstream POJ extended for Hakka ẙ, coastal marks, all input orders and Apple programs",
     "ttf_name": "Huninn-Regular.ttf",
     "woff2_name": "Huninn-Regular.woff2",
     "spec_name": "Huninn-Regular.png",
     "ttf_size_mb": 4.5,
-    "woff2_size_kb": 97,
-    "ttf_url": "https://github.com/google/fonts/raw/main/ofl/huninn/Huninn-Regular.ttf",
-    "repo_url": "https://github.com/justfont/Huninn"
+    "woff2_size_kb": 101,
+    "ttf_url": "https://github.com/PehoejiFont/Huninn/raw/main/fonts/poj/Huninn-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/Huninn"
   },
   {
     "id": "iansui",
@@ -197,15 +197,15 @@
     "css_name": "Iansui POJ",
     "category": "Handwriting",
     "designer": "But Ko (ButTaiwan)",
-    "mode": "upstream-ready",
-    "desc": "芫荽 — Taiwan MoE Kai Han-Lo font with native upstream Technique B + A POJ",
+    "mode": "repaired",
+    "desc": "芫荽 — Taiwan MoE Kai Han-Lo font; upstream POJ extended for coastal o̤/ṳ, Hakka ů/ẙ, all input orders and Apple programs",
     "ttf_name": "Iansui-Regular.ttf",
     "woff2_name": "Iansui-Regular.woff2",
     "spec_name": "Iansui-Regular.png",
     "ttf_size_mb": 9.0,
-    "woff2_size_kb": 246,
-    "ttf_url": "https://github.com/google/fonts/raw/main/ofl/iansui/Iansui-Regular.ttf",
-    "repo_url": "https://github.com/ButTaiwan/iansui"
+    "woff2_size_kb": 247,
+    "ttf_url": "https://github.com/PehoejiFont/iansui/raw/main/fonts/poj/Iansui-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/iansui"
   },
   {
     "id": "wdxl-lubrifont-tc",

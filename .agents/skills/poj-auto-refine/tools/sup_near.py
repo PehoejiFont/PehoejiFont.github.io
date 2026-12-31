@@ -62,6 +62,8 @@ FIT       sup_near.py FONT --out DST    a pair that touches moves right until it
           letter before a second contextual lookup (that letter as backtrack).  In pixel faces the moves are whole
           pixels.  Monospaced fonts are measured and never changed: there the cell is the rule, and designers
           centre their own raised n in it (10 of 10 in the collection).
+          The lookups that attach marks are put behind the new kerning (mark_order.py), or Apple's engine would leave the
+          marks where they were before it.  No rule is written for the raised letter before a hyphen: hyphen.py sets that white.
           After the fit the font is measured again: if a mark has moved against its letter, the pair that carried
           it is taken out and the fit is done again (log: "carried").
 """
@@ -70,6 +72,8 @@ from math import gcd, sqrt
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.basePen import BasePen
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mark_order
 
 LIMIT, CLEAR, MINMOVE, MAXMOVE, AIM_XH = 0.05, 0.035, 0.02, 0.30, 0.20      # em (AIM_XH: of the x-height)
 MAXRIGHT = 0.35     # em: the most a touching pair is moved apart (0.30 left the raised n of Fleur De Leah on its capital A, which needs 0.33)
@@ -842,7 +846,7 @@ def fit(src, dst):
             if carried: log["carried"] = carried[:12]
             if not nfill: return stop("the kerning would carry a mark off its letter" if carried else None)
             new = data; m2 = Meter(new); sv2 = m2.survey(); break          # only the filler rules were added
-        add_kern(m.f, pl)
+        add_kern(m.f, pl); mark_order.apply(m.f)        # Apple's engine attaches a mark at once: every kerning lookup has to come before
         buf = io.BytesIO(); m.f.save(buf); new = buf.getvalue()
         m2 = Meter(new); sv2 = m2.survey()
         # no mark may have moved against its letter: a mark that no rule places hangs on the advance that was changed

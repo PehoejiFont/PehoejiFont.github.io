@@ -8,7 +8,8 @@ next letter.  Coverage tests do not see it (the glyphs exist), nor does a compar
 MEASURE   every tone mark on every letter that Taigi and Hakka Roman Orthography write a tone on
           (A E I O U M N Y a e i o u m n y, o with the dot, o and u with the two dots below), in every input order, in the
           default setting and in every letter feature of the font (small capitals, stylistic sets ...).
-          Tone 9 is the breve in POJ and the double acute in KPL.  Tone 6 (caron) is optional and is not tested.
+          Tone 9 is the breve in POJ and the double acute in KPL.  Tone 6 (caron) is optional: it is measured apart, after all
+          others, and its faults are listed under "tone6" (advisory), so it changes no other result.
           The letter is found again in the composed glyph by its outline; what is left are the marks.  The lean of the face
           is taken from its own circumflex, macron and tone-8 bar and removed.
           expected place = place the font gives its marks on this letter + what is particular to this mark, both as middle
@@ -37,8 +38,9 @@ FAULTS    unplaced  no rule places the mark, and it stands beside its letter (un
           on a precomposed letter where the designer has it is never uneven, aside or in the ink.
           The dot of o͘ and the two dots below are tested in the same way against their letter.
           A mark no rule places, but which stands right all the same (fixed-pitch faces drawn for it), is only counted.
-          Clusters that no orthography writes (breve and double acute on y and behind f, double acute on o̤ / ṳ, ffi̍) are listed apart
-          ("unwritten") and are advisory.
+          Clusters that no orthography writes (breve and double acute on y and behind f, double acute on o̤ / ṳ, ring on o̤, ring or double
+          acute on o͘, double acute or ring before a raised n, ffi̍) are listed apart ("unwritten") and are advisory.  unwritten() is the one
+          list of them; the other tools ask it too.
 
     python3 mark_place.py FONT [--original DESIGNER_FONT] [--json]          exit status 0; import check() for the result
 """
@@ -57,8 +59,9 @@ from fontTools.ttLib import TTFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from context_sweep import _row_spans, user_gsub_features  # noqa: E402
 
-TONES = "\u0301\u0300\u0302\u0304\u030a\u030d\u0306\u030b"
-EVEN = "\u0302\u0304\u030a\u030d\u0306"  # the marks that are the same left and right
+TONES = "\u0301\u0300\u0302\u0304\u030a\u030d\u0306\u030b\u030c"
+CARON = "\u030c"  # tone 6, optional
+EVEN = "\u0302\u0304\u030a\u030d\u0306\u030c"  # the marks that are the same left and right
 LETTERS = "AEIOUMNYaeioumny"
 DOT, LOW = "\u0358", "\u0324"
 OFF, FAR, DEEP, INK = 0.07, 0.25, 0.20, 0.03   # em, em, em, share of the mark's ink on the letter
@@ -80,8 +83,19 @@ def clusters():
 
 
 def unwritten(n):
-    """True for a cluster (NFD) that is in none of the orthographies."""
-    return (n[0] in "Yy" and n[1:] in ("\u0306", "\u030b")) or (LOW in n and "\u030b" in n)
+    """True for a cluster (or a word) with a combination that no orthography writes."""
+    n = ud.normalize("NFD", n).lower()
+    for i, c in enumerate(n):
+        if ud.combining(c) or (i and n[i - 1] == c == "f"):
+            continue
+        j = i + 1
+        while j < len(n) and ud.combining(n[j]):
+            j += 1
+        m, after = set(n[i + 1:j]), n[j:j + 1]
+        if (c == "y" and m & set("\u0306\u030b\u030c") or "\u030b" in m and m & {LOW, DOT} or CARON in m and LOW in m or "\u030a" in m and (DOT in m or c == "o" and LOW in m)
+                or m & set("\u030a\u030b") and after in ("\u207f", "\u1d3a")):
+            return True
+    return False
 
 
 def orders(n):
@@ -608,12 +622,18 @@ def names(items, limit=12):
 
 
 def check(path, features=True, original=None):
-    """{"faults": [[feature, cluster, input order, kind, mark, em sideways, em in height]], "unwritten": [...], ...}"""
+    """{"faults": [[feature, cluster, input order, kind, mark, em sideways, em in height]], "unwritten": [...], "tone6": [...], ...}"""
     sh = Shaper(Path(path).read_bytes())
     sv = survey(sh, features)
-    r = judge(sv, designers(sv, original) if original else None)
+    own = designers(sv, original) if original else None
+    r = judge({f: {n: v for n, v in o.items() if CARON not in n} for f, o in sv.items()}, own)
+    r["tone6"] = []
+    if ord(CARON) in (sh.tt.getBestCmap() or {}):
+        r["tone6"] = [i for i in judge(sv, own)["faults"] if CARON in ud.normalize("NFD", i[1]) and not unwritten(i[1])]
     for item in joined(sh, features):
         n = ud.normalize("NFD", item[1])
+        if CARON in n:
+            continue  # no orthography writes a caron behind f
         r["unwritten" if n.startswith("ff") or n[-1] in "\u0306\u030b" else "faults"].append(item)
     return r
 

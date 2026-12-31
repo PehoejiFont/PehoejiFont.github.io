@@ -31,6 +31,15 @@ To check whether every tone mark stands on its letter (tones on `A E I O U M N Y
 python3 <SKILL_DIR>/tools/mark_place.py FONT [--original ORIG_FONT] [--json]
 ```
 
+To check what only shows in running text (the hyphen after `ⁿ`, marks on the forms a letter takes inside words, the dot and the raised letters, tone 6), and whether Apple's engine sets the text as HarfBuzz does (macOS with the Swift compiler; elsewhere it says `not checked`, which is not a pass):
+
+```sh
+python3 <SKILL_DIR>/tools/text_check.py FONT [--original ORIG_FONT] [--json]
+python3 <SKILL_DIR>/tools/apple_check.py FONT [--json]
+```
+
+In `sweep.json`, `original_differs` means that the original is another version of the font: get the designer's file of the same version before you call a feature lost.
+
 ## 2. Generate visual plates & targeted zooms
 
 When `sweep.json` flags a defect, shows `normalization_warnings`, or you need visual proof of spacing/style behavior (requires `Pillow` plus `hb-view`/`hb-shape` on `PATH`):
@@ -49,6 +58,6 @@ When comparing HarfBuzz against CoreText or DirectWrite, normalize test strings 
 
 ## 3. Completion criteria
 
-1. Inspect `sweep.json` (checking all 9 gate fields plus `normalization_warnings`, the faults of `mark_place.py`, the tenth gate, and `style_mismatches` from `style_check.py`, the eleventh, whenever the original font is at hand) and account for every flagged item.
+1. Inspect `sweep.json` (checking all 9 gate fields plus `normalization_warnings`, the faults of `mark_place.py`, the tenth gate, and `style_mismatches` from `style_check.py`, the eleventh, whenever the original font is at hand, and the output of `text_check.py` and `apple_check.py`) and account for every flagged item.
 2. Inspect rendered `prepare.py` plates (`01-alphabet.png`–`10-pfs.png`) or targeted `hb-view` zoom PNGs with your image-reading tool whenever defects or visual warnings are investigated.
 3. Report every unresolved failure with its failing cluster, OpenType feature, gate field, and visual observation.

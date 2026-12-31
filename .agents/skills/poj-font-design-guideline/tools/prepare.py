@@ -17,6 +17,14 @@ The white between o / O and the dot above right drawn beside it is measured agai
 (dot_near.py): gate "dot_far" (advisory) lists the glyphs whose dot stands too far, "dot_held" (advisory) those
 that a tone mark or a stroke keeps further off, and "dot_touch" (advisory) those with less than 0.02 em left.
 
+What only shows in running text (text_check.py), gate "text": the hyphen that starts under the raised n (hard from 0.04 em on), marks that stand elsewhere
+on the forms a letter takes inside words (hard), a caron beside its letter (hard, named by letter); advisory: a dot of o͘ that an anchor sets
+too far off, a dot of another shape than the font's own dots or over the middle of the letter, a raised n of full height, a raised N
+with thin strokes, gaps in printed writing lines, and the other faults of tone 6, which is optional.
+
+The same text in Apple's engine (apple_check.py), gate "apple": hard when a mark, the white or a glyph differs from HarfBuzz by 0.05 em or more.  On other
+systems than macOS, or without the Swift compiler, the gate says that it was not checked; it never passes silently.
+
 With --original, the added marks are also measured against the font's own marks of the same
 case (style_check.py): gates "style_mismatches" / "style_advisory", the full measurements in
 style.json, and on plate 01 the rows "Style pairs", "Original marks" and one "STYLE ..." row
@@ -51,6 +59,14 @@ try:
     from dot_near import check as dot_check
 except ImportError:  # a skill package without the tool: the gate is skipped, see "dot_checked"
     dot_check = None
+try:
+    import text_check
+except ImportError:  # a skill package without the tool: the gate is skipped, see gates["text"]["checked"]
+    text_check = None
+try:
+    import apple_check
+except ImportError:
+    apple_check = None
 
 
 def find_specimens_path() -> Path:
@@ -202,6 +218,47 @@ def inspect_architecture(font_path: Path, mono_cell):
     return arch
 
 
+def text_faults(gates: dict) -> list[tuple]:
+    """Hard items of the gates "text" and "apple": [(kind for a scope entry, category, what is wrong, [texts])]."""
+    out = []
+    t = gates.get("text") or {}
+    nasal = lambda s: ud.normalize("NFD", s)[0] in "mnMN"
+    under = [x[0] for x in t.get("hyphen_under") or [] if x[1] <= t.get("under", -0.04)]
+    if under:
+        out.append(("hyphen", "I-04", "the hyphen starts under the raised letter", under))
+    words = t.get("word_marks") or []
+    tittle, place = [x[0] for x in words if x[1] == "tittle"], [x[0] for x in words if x[1] != "tittle"]
+    if tittle:
+        out.append(("word", "I-05", "inside a word the dot of i stays under the mark, or the mark is lost behind joined letters", tittle))
+    if place:
+        out.append(("word", "I-06", "inside a word the mark stands elsewhere on its letter than the font's own accents", place))
+    for gid, items in (("I-06", [x[0] for x in t.get("tone6_beside") or [] if not nasal(x[0])]), ("I-07", [x[0] for x in t.get("tone6_beside") or [] if nasal(x[0])])):
+        if items:
+            out.append(("tone6", gid, "the caron (tone 6) stands beside its letter", items))
+    a = gates.get("apple") or {}
+    if a.get("checked"):
+        far = [m[0] for m in a["marks"] if max(abs(m[2]), abs(m[3])) >= a["hard"]] + [w[0] for w in a["white"] if abs(w[1]) >= a["hard"]] + a["glyphs"] + a["fallback"]
+        if far:
+            out.append(("apple", "I-06", "in Apple's engine (Safari, Pages, iPhone) the text looks different", list(dict.fromkeys(far))))
+    return out
+
+
+def text_flag_rows(gates: dict, font: Path, set_name: str, size: int = 44) -> list:
+    """Zoom rows for the findings in running text, each in the plate of its writing system."""
+    t = gates.get("text") or {}
+    acute = lambda s: ud.normalize("NFC", re.sub("[\u0300-\u0304\u0306\u030a-\u030d]", "\u0301", ud.normalize("NFD", s)))
+    rows = []
+    for key, label, cap, show in (
+            ("hyphen_under", "HYPHEN under", 4, lambda x: f"{x[0]}im   {x[0][:-2]}-im"), ("word_marks", "MARK in word", 6, lambda x: f"{x[0]}   {acute(x[0])}"),
+            ("tone6_beside", "TONE 6 beside", 6, lambda x: f"{x[0]}   {acute(x[0])}"), ("tone6_touch", "tone 6 touches?", 4, lambda x: f"{x[0]}   {acute(x[0])}"),
+            ("tone6_faults", "tone 6 place?", 4, lambda x: f"{x[0]}   {acute(x[0])}"), ("dot_anchored", "dot far?", 3, lambda x: f"{x[0]}   ho͘"),
+            ("dot_shape", "dot shape?", 2, lambda x: f"{x[0]}   i ü ."), ("dot_middle", "dot over middle?", 3, lambda x: x[0]),
+            ("raised_n_size", "raised letter?", 2, lambda x: "siaⁿ   nⁿ   SIAᴺ   Nᴺ")):
+        items = [x for x in t.get(key) or [] if neighbor_set(x[0]) == set_name]
+        rows += [(font, label, size, show(x), None) for x in items[:cap]]
+    return rows
+
+
 def compute_hard_failures(gates: dict) -> list[str]:
     """Hard deterministic gate failures (also re-run by report.py after --scope exclusions)."""
     hard_failures = []
@@ -244,6 +301,11 @@ def compute_hard_failures(gates: dict) -> list[str]:
         hard_failures.append(f"{ids}: tone mark(s) standing beside or in the letter: {mark_names(mp)}")
     if gates.get("marks_error"):
         hard_failures.append(f"I-06: the place of the marks could not be measured ({gates['marks_error']})")
+    for _key, gid, what, items in text_faults(gates):
+        hard_failures.append(f"{gid}: {what}: {', '.join(items[:8])}" + (f" ... ({len(items)} in all)" if len(items) > 8 else ""))
+    for key, what in (("text", "running text"), ("apple", "Apple's engine")):
+        if (gates.get(key) or {}).get("error"):
+            hard_failures.append(f"I-06: {what} could not be measured ({gates[key]['error']})")
     sm = gates.get("style_mismatches") or []
     if sm:
         ids = "/".join(sorted({issue_of(code) for code, _case, _detail in sm}))
@@ -415,6 +477,27 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         except Exception as exc:
             gates["dot_error"] = repr(exc)
 
+    # Running text (text_check.py) and Apple's engine (apple_check.py).  The lists are explained in the docstrings of the two tools; they are cut at
+    # 40 rows each, "counts" has the full numbers.  text_faults() says which of them are hard.
+    for key, tool, args in (("text", text_check, (font, original if original and original.is_file() else None)), ("apple", apple_check, (font,))):
+        if tool is None:
+            gates[key] = {"checked": False, "why": f"{key}_check.py is not part of this package"}
+            continue
+        try:
+            found = tool.check(*args)
+            found["counts"] = {k: len(v) for k, v in found.items() if isinstance(v, list)}
+            if key == "text":  # the worst first, before the lists are cut
+                found["checked"], found["under"] = True, tool.UNDER
+                found["hyphen_under"].sort(key=lambda x: x[1])
+            else:
+                found["hard"] = tool.HARD
+                if found["checked"]:
+                    found["marks"].sort(key=lambda x: -max(abs(x[2]), abs(x[3])))
+                    found["white"].sort(key=lambda x: -abs(x[1]))
+            gates[key] = {k: v[:40] if isinstance(v, list) else v for k, v in found.items()}
+        except Exception as exc:  # must not stop the other gates; compute_hard_failures() reports it
+            gates[key] = {"checked": False, "error": repr(exc)}
+
     images = []
     image_dims = {}
     rows_meta = {}
@@ -510,7 +593,7 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         p7_specs.append((font, f"FLAG {feat} ({reason})", 40, txt, farg))
     if not gates["features"]:
         p7_specs.append((font, "double-hyphen check", p7_cfg["size"], "siá--lo̍h-lâi  chē--ê  chhui--loeh  o̍h--o͘h", None))
-    p7_specs += mark_flag_rows(gates, font, "poj") + neighbor_flag_rows(gates, font, "poj")
+    p7_specs += mark_flag_rows(gates, font, "poj") + neighbor_flag_rows(gates, font, "poj") + text_flag_rows(gates, font, "poj")
     build_plate("07-features", p7_specs)
 
     # Plates 8-10: separate test sets (special POJ, KPL, PFS), only what differs from POJ
@@ -525,7 +608,7 @@ def prepare_evidence(font: Path, original: Path | None, dest: Path, deep_sweep: 
         specs += normalization_specs(cfg["strings"], cfg["strings_size"])
         for tag in gates["features"]:
             specs.append((font, f"feat: {tag}", p7_cfg["size"], cfg["feature_sample"], tag))
-        specs += mark_flag_rows(gates, font, cfg["set"]) + neighbor_flag_rows(gates, font, cfg["set"])
+        specs += mark_flag_rows(gates, font, cfg["set"]) + neighbor_flag_rows(gates, font, cfg["set"]) + text_flag_rows(gates, font, cfg["set"])
         if original and original.is_file():
             specs += [(original, r["label"], 36, r["text"], None) for r in cfg.get("original_rows", [])]
         build_plate(name, specs)

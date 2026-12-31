@@ -70,5 +70,17 @@
     "branch": "release",
     "raw_url": "https://github.com/PehoejiFont/WDXL-Lubrifont/raw/release/fonts/poj/WDXLLubrifontTC-Regular.ttf",
     "repo_url": "https://github.com/PehoejiFont/WDXL-Lubrifont"
+  },
+  "Huninn-Regular.ttf": {
+    "repo": "Huninn",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/Huninn/raw/main/fonts/poj/Huninn-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/Huninn"
+  },
+  "Iansui-Regular.ttf": {
+    "repo": "iansui",
+    "branch": "main",
+    "raw_url": "https://github.com/PehoejiFont/iansui/raw/main/fonts/poj/Iansui-Regular.ttf",
+    "repo_url": "https://github.com/PehoejiFont/iansui"
   }
 }

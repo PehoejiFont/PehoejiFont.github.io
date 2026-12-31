@@ -96,6 +96,7 @@ FIT       dot_near.py FONT --out DST    every form of o and O whose dot is far g
 import sys, io, json, os, re
 from math import sqrt, atan2, degrees
 from fontTools.ttLib import TTFont
+import mark_order
 import sup_near as S
 
 AIM, AIM_UP = 0.056, 0.07                 # em: the middle of what designers leave after o / after O ...
@@ -1110,6 +1111,7 @@ def fit(src, dst):
         if "kern" in f and not any(fr.FeatureTag == "kern" for fr in (f["GPOS"].table.FeatureList.FeatureRecord if f["GPOS"].table.FeatureList else [])):
             return stop("kerning is needed and the font has only a legacy kern table: a GPOS kern feature would switch the font's own kerning off")
         S.add_kern(f, {"bare": {k: -v for k, v in pairs.items()}, "marked": {}})
+    mark_order.apply(f)        # the lookups that attach marks stay behind all kerning (Apple's engine)
     buf = io.BytesIO(); f.save(buf); new = buf.getvalue()
     # measured again on the new font before it is written: the dot stands where it was planned, and nothing else moved
     d2 = Dot(new); fs2 = d2.forms(); bad = []

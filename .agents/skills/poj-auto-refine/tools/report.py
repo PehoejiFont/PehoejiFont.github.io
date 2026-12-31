@@ -105,6 +105,76 @@ def marks_gate_row(gates: dict) -> tuple:
     return (label, "Pass", True, "Every tone mark stands where the font puts its own accents, in every input order and every letter feature." + tail)
 
 
+def validate_text_gate(gates: dict, checks: dict) -> None:
+    """Hard findings in running text and in Apple's engine must surface as an 'issue' in their category."""
+    from prepare import text_faults
+    for _kind, gid, what, items in text_faults(gates):
+        if checks[gid]["status"] != "issue":
+            raise ValueError(f"{what} ({', '.join(items[:5])}), so {gid} must be marked 'issue'")
+    for key in ("text", "apple"):
+        if (gates.get(key) or {}).get("error") and checks["I-06"]["status"] == "pass":
+            raise ValueError(f"The gate '{key}' could not be measured, so I-06 cannot be marked 'pass'")
+
+
+def text_gate_rows(gates: dict) -> list:
+    """Gate-table rows for running text (text_check.py) and Apple's engine (apple_check.py)."""
+    from prepare import text_faults
+    hyphen, inside, six, drawn, apple = ("Hyphen after the raised ⁿ / ᴺ (I-04)", "Tone marks inside words (I-05/I-06)", "Tone 6, caron (I-06/I-07, optional tone)",
+                                         "Dot of o͘ and raised letters drawn like the font (I-03/I-04, advisory)", "Same text in Apple's engine (I-06)")
+    old = "Not measured: this evidence predates the check; run prepare.py again."
+    hard = {}
+    for kind, _gid, what, items in text_faults(gates):
+        hard.setdefault(kind, []).append(f"{what}: {', '.join(items[:8])}" + (f" … ({len(items)})" if len(items) > 8 else ""))
+    rows = []
+    t = gates.get("text")
+    if not t or not t.get("checked"):
+        why = old if not t else f"The measure stopped with an error: {t['error']}" if t.get("error") else "Not measured: " + t.get("why", "")
+        rows += [(label, "Not run" if t and t.get("error") else "N/A", not (t and t.get("error")), why) for label in (hyphen, inside, six, drawn)]
+    else:
+        n = t.get("counts") or {}
+        names = lambda key, f=lambda x: str(x[0]): ", ".join(f(x) for x in t[key][:8]) + (" …" if n.get(key, 0) > 8 else "")
+        first = lambda s: s[:1].upper() + s[1:]
+        if "hyphen" in hard:
+            rows.append((hyphen, f"Fail ({n.get('hyphen_under', len(t['hyphen_under']))})", False, first(hard["hyphen"][0]) + f", up to {-t['hyphen_under'][0][1]:.3f} em. finish.py gives the hyphen its room."))
+        elif t["hyphen_under"]:
+            rows.append((hyphen, "Review", True, f"The hyphen starts up to {-t['hyphen_under'][0][1]:.3f} em before the raised letter ends: {names('hyphen_under')}."))
+        else:
+            rows.append((hyphen, "Pass", True, "After every letter the hyphen starts beside the raised letter (siaⁿ-im, SIAᴺ-IM)."))
+        if "word" in hard:
+            rows.append((inside, f"Fail ({n.get('word_marks', len(t['word_marks']))})", False, ". ".join(map(first, hard["word"])) + ". The form that the letter takes in the word needs an anchor of its own."))
+        else:
+            rows.append((inside, "Pass", True, "Every mark stands on the forms its letter takes inside words (fi, joined and alternate forms) as the font's own accents do."))
+        notes = [f"The caron may run into its letter: {names('tone6_touch')}."] if t["tone6_touch"] else []
+        notes += [f"Other place than the circumflex: {names('tone6_faults', lambda x: f'{x[0]} ({x[1]})')}."] if t["tone6_faults"] else []
+        notes += [f"Cannot be shown: {names('tone6_missing', str)}."] if t["tone6_missing"] else []
+        notes += [f"The caron comes too close to the raised letter: {names('tone6_raised_n')}."] if t.get("tone6_raised_n") else []
+        notes += [f"In optional forms the dot of ǒ͘ has no place: {names('tone6_optional', lambda x: f'{x[1]} ({x[0]})')}."] if t.get("tone6_optional") else []
+        own = f" The designer's own ready-made letters, not judged: {names('tone6_designers')}." if t["tone6_designers"] else ""
+        if "tone6" in hard:
+            rows.append((six, f"Fail ({n.get('tone6_beside', len(t['tone6_beside']))})", False, " ".join([". ".join(map(first, hard["tone6"])) + ". The letter has no anchor for the caron."] + notes) + own))
+        else:
+            rows.append((six, "Review" if notes else "Pass", True, (" ".join(notes) or "Every caron stands on its letter, clear of it, where the circumflex stands.") + own))
+        notes = [f"The dot is set by an anchor and stands too far off: {names('dot_anchored', lambda x: f'{x[0]} {x[1]:.3f} em')}."] if t["dot_anchored"] else []
+        notes += [f"The dot has another shape than the full stop and the dots of i and ü: {names('dot_shape')}."] if t["dot_shape"] else []
+        notes += [f"The dot stands over the middle of the letter, not at its right: {names('dot_middle')}."] if t["dot_middle"] else []
+        size, thin = ([x for x in t["raised_n_size"] if x[1] == k] for k in ("size", "thin"))
+        notes += [f"Raised letter of nearly full height: {', '.join(x[0] for x in size)}."] if size else []
+        notes += [f"The strokes of ᴺ have {thin[0][2]:.0%} of the width of those of ⁿ."] if thin else []
+        notes += [f"The printed writing lines have gaps: {names('line_breaks', lambda x: f'{x[0]} {x[1]:.3f} em')}."] if t.get("line_breaks") else []
+        rows.append((drawn, "Review" if notes else "Pass", True, " ".join(notes) or "The dot has the shape of the font's dots and stands at the right; ⁿ and ᴺ are small and of one weight."))
+    a = gates.get("apple")
+    if not a or not a.get("checked"):
+        err = bool(a and a.get("error"))
+        rows.append((apple, "Not run", not err, old if not a else f"The measure stopped with an error: {a['error']}" if err else f"Not checked: {a.get('why', '')}. Look at the font in Safari or Pages on a Mac before it is published."))
+    elif "apple" in hard:
+        rows.append((apple, "Fail", False, f"{hard['apple'][0][:1].upper() + hard['apple'][0][1:]}, up to {a['worst']:.3f} em. Mark lookups have to come after all lookups that change a width (mark_order.py), and every written letter needs an anchor."))
+    elif a["marks"] or a["white"]:
+        rows.append((apple, "Review", True, f"Small differences, up to {a['worst']:.3f} em: " + ", ".join(list(dict.fromkeys(x[0] for x in a["marks"] + a["white"]))[:8]) + "."))
+    else:
+        rows.append((apple, "Pass", True, f"{a['strings']} letters and words look the same in Apple's engine and in HarfBuzz."))
+    return rows
+
+
 def validate_style_gate(gates: dict, checks: dict) -> None:
     """An added mark that is not drawn like the font's own marks must surface as an 'issue' in its category."""
     from style_check import issue_of
@@ -263,6 +333,8 @@ def apply_scope(gates: dict, scope: dict) -> dict:
                                  neighbor_collisions item, feature "mark" with the cluster as text (e.g. "M̋") for a
                                  verified marks_misplaced item, and feature "style" with the style code as text
                                  (e.g. "weight") for a verified style_mismatches item.
+                                 The items of the gates "text" and "apple" have the features "hyphen", "word", "tone6"
+                                 and "apple", with the text as it is listed.
     out_of_scope_chars also drops neighbor_collisions / neighbor_advisory pairs that contain them.
     Existing gates['scope_exclusions'] (e.g. written by an earlier scope script) are kept and merged."""
     import unicodedata as ud
@@ -322,6 +394,21 @@ def apply_scope(gates: dict, scope: dict) -> dict:
         gates["marks_misplaced"] = mp_kept
     if mp_oos:
         ex.setdefault("marks_misplaced", []).extend(mp_oos)
+    for feat, gate, keys in (("hyphen", "text", ("hyphen_under",)), ("word", "text", ("word_marks",)), ("tone6", "text", ("tone6_beside",)),
+                             ("apple", "apple", ("marks", "white", "glyphs", "fallback"))):
+        for key in keys:
+            rows, kept = (gates.get(gate) or {}).get(key), []
+            for item in rows or []:
+                text = item if isinstance(item, str) else item[0]
+                hit = next((fp for fp in fps if fp.get("feature") == feat and fp.get("text", text) == text), None)
+                if hit:
+                    moved_fp.append({"flag": [feat, text, key], "reason": hit["reason"], "evidence": hit.get("evidence", "")})
+                elif oos_text(text):
+                    ex.setdefault(gate, []).append([key, text])
+                else:
+                    kept.append(item)
+            if rows:
+                gates[gate][key] = kept
     st_kept = []
     for item in gates.get("style_mismatches") or []:
         hit = next((fp for fp in fps if fp.get("feature") == "style" and fp.get("text", item[0]) == item[0]), None)
@@ -364,6 +451,9 @@ def scope_note(gates: dict) -> str:
         parts.append(f"{len(ex['neighbor_collisions'])} out-of-scope tone-mark/neighbour pair(s) excluded")
     if ex.get("marks_misplaced"):
         parts.append(f"{len(ex['marks_misplaced'])} out-of-scope mark place item(s) excluded")
+    for key, label in (("text", "running-text"), ("apple", "Apple-engine")):
+        if ex.get(key):
+            parts.append(f"{len(ex[key])} out-of-scope {label} item(s) excluded")
     for key, label in (("normalization_failures", "normalization"), ("monospace_mismatches", "monospace")):
         if ex.get(key):
             parts.append(f"{len(ex[key])} out-of-scope {label} item(s) excluded")
@@ -405,8 +495,9 @@ def build_deterministic_table(gates: dict, meta: dict | None = None) -> str:
         style_gate_row(gates),
         raised_n_gate_row(gates),
         dot_gate_row(gates),
+        *text_gate_rows(gates),
         ("Composite hmtx.lsb == xMin (I-09)", ("N/A" if not is_glyf else ("Pass" if not gates["lsb_mismatches"] else f"Fail ({len(gates['lsb_mismatches'])})")), not gates["lsb_mismatches"], "Non-glyf (CFF) font (N/A)." if not is_glyf else ("All POJ glyphs aligned to actual bounds." if not gates["lsb_mismatches"] else str(gates["lsb_mismatches"][:4]))),
-        ("Original latn features kept (I-10)", ("N/A" if not has_orig else ("Pass" if not gates["lost_original_features"] else "Fail")), not gates["lost_original_features"], "No --original reference provided (N/A)." if not has_orig else ("All original GSUB/GPOS features intact." if not gates["lost_original_features"] else ", ".join(gates["lost_original_features"]))),
+        ("Original latn features kept (I-10)", ("N/A" if not has_orig else ("Review" if gates.get("original_differs") else "Pass" if not gates["lost_original_features"] else "Fail")), not gates["lost_original_features"], "No --original reference provided (N/A)." if not has_orig else (f"The original is another version of this font ({gates['original_differs']['original']}, here {gates['original_differs']['font']}; {gates['original_differs']['glyphs_only_in_original']} glyph(s) only in the original): its features cannot be called lost. Compare with the designer's file of the same version." if gates.get("original_differs") else "All original GSUB/GPOS features intact." if not gates["lost_original_features"] else ", ".join(gates["lost_original_features"]))),
         ("Monospace cell width (I-11)", "Pass" if not gates["monospace_mismatches"] else "Fail", not gates["monospace_mismatches"], (f"Fixed {gates['monospace_cell']} units." if gates["monospace_cell"] else "Proportional font (N/A).") if not gates["monospace_mismatches"] else str(gates["monospace_mismatches"])),
         ("CJK vmtx coverage (I-11)", "Pass" if not gates["vmtx_missing_count"] else f"Fail ({gates['vmtx_missing_count']})", not gates["vmtx_missing_count"], "All glyphs have vertical metrics (or non-CJK font)." if not gates["vmtx_missing_count"] else str(gates["vmtx_missing_sample"])),
     ]
@@ -599,6 +690,7 @@ def render(evidence_path: Path, review_path: Path, font_override: Path = None, r
             raise ValueError(f"Hard deterministic gate '{key}' failed, so {issue_id} must be marked 'issue'")
     validate_sweep_gate_flags(gates.get("context_sweep_flags", []), checks)
     validate_marks_gate(gates, checks)
+    validate_text_gate(gates, checks)
     validate_neighbor_gate(gates, checks)
     validate_style_gate(gates, checks)
 
